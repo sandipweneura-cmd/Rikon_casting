@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Pending Returnable Gatepass Report List View -->
+    <record id="view_casting_pending_returnable_gatepass_report_list" model="ir.ui.view">
+        <field name="name">casting.pending.returnable.gatepass.report.list</field>
+        <field name="model">casting.pending.returnable.gatepass.report</field>
+        <field name="arch" type="xml">
+            <list string="Pending Returnable Gatepass Report" create="false" edit="false" delete="false">
+                <field name="sr_no" string="SrNo"/>
+                <field name="challan_no" string="ChallanNo"/>
+                <field name="challan_date" string="Challan Date" widget="date"/>
+                <field name="partner_name" string="Supplier / Issue To"/>
+                <field name="item_code" string="Item Code"/>
+                <field name="item_name" string="Item Name"/>
+                <field name="uom_id" string="UOM"/>
+                <field name="qty" string="Qty" sum="Total Qty"/>
+                <field name="inward_qty" string="Inward Qty" sum="Total Inward Qty"/>
+                <field name="pending_qty" string="Pending Qty" sum="Total Pending Qty"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Pending Returnable Gatepass Report Search View -->
+    <record id="view_casting_pending_returnable_gatepass_report_search" model="ir.ui.view">
+        <field name="name">casting.pending.returnable.gatepass.report.search</field>
+        <field name="model">casting.pending.returnable.gatepass.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Gatepasses">
+                <field name="challan_no" string="ChallanNo"/>
+                <field name="partner_name" string="Supplier / Issue To"/>
+                <field name="item_name" string="Item Name"/>
+                <field name="item_code" string="Item Code"/>
+            </search>
+        </field>
+    </record>
+</odoo>

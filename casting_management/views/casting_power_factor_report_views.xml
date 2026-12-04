@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Power Factor Report List View -->
+    <record id="view_casting_power_factor_report_list" model="ir.ui.view">
+        <field name="name">casting.power.factor.report.list</field>
+        <field name="model">casting.power.factor.report</field>
+        <field name="arch" type="xml">
+            <list string="Power Factor Report" create="false" edit="false" delete="false">
+                <field name="sequence_display" string="SrNo" optional="show"/>
+                <field name="date" string="Date"/>
+                <field name="type" string="Source"/>
+                <field name="starting_kwh" string="Starting KWH"/>
+                <field name="ending_kwh" string="Ending KWH"/>
+                <field name="starting_kvah" string="Starting KVAH"/>
+                <field name="ending_kvah" string="Ending KVAH"/>
+                <field name="active_power" string="Active Power Consumed (KWH)" sum="Total Active Power"/>
+                <field name="apparent_power" string="Apparent Power Consumed (KVAH)" sum="Total Apparent Power"/>
+                <field name="power_factor" string="Power Factor"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Power Factor Report Search View -->
+    <record id="view_casting_power_factor_report_search" model="ir.ui.view">
+        <field name="name">casting.power.factor.report.search</field>
+        <field name="model">casting.power.factor.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Power Factor Report">
+                <field name="date"/>
+                <field name="type" string="Source"/>
+                <filter string="Furnace" name="filter_furnace" domain="[('type', '=', 'furnace')]"/>
+                <filter string="Auxillary" name="filter_auxillary" domain="[('type', '=', 'auxillary')]"/>
+                <filter string="VF-1" name="filter_vf1" domain="[('type', '=', 'vf1')]"/>
+                <group>
+                    <filter string="Date" name="group_by_date" context="{'group_by': 'date:day'}"/>
+                    <filter string="Source" name="group_by_type" context="{'group_by': 'type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

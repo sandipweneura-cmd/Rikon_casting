@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Equipment Pareto Analysis List View -->
+    <record id="view_casting_equipment_pareto_report_list" model="ir.ui.view">
+        <field name="name">casting.equipment.pareto.report.list</field>
+        <field name="model">casting.equipment.pareto.report</field>
+        <field name="arch" type="xml">
+            <list string="Equipment Pareto Analysis" create="0" edit="0" delete="0">
+                <field name="sr_no" string="SrNo"/>
+                <field name="equipment_name" string="Equipment Name"/>
+                <field name="total_bd_duration" string="Total B.D. Duration (min)" sum="Total B.D. Duration"/>
+                <field name="cumulative_percentage" string="Cumulative B.D. (%)"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Equipment Pareto Analysis Pivot View -->
+    <record id="view_casting_equipment_pareto_report_pivot" model="ir.ui.view">
+        <field name="name">casting.equipment.pareto.report.pivot</field>
+        <field name="model">casting.equipment.pareto.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Equipment Pareto Analysis">
+                <field name="equipment_name" type="row"/>
+                <field name="total_bd_duration" type="measure"/>
+                <field name="cumulative_percentage" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Equipment Pareto Analysis Graph View -->
+    <record id="view_casting_equipment_pareto_report_graph" model="ir.ui.view">
+        <field name="name">casting.equipment.pareto.report.graph</field>
+        <field name="model">casting.equipment.pareto.report</field>
+        <field name="arch" type="xml">
+            <graph string="Equipment Pareto Analysis" type="bar">
+                <field name="equipment_name"/>
+                <field name="total_bd_duration" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Equipment Pareto Analysis Search View -->
+    <record id="view_casting_equipment_pareto_report_search" model="ir.ui.view">
+        <field name="name">casting.equipment.pareto.report.search</field>
+        <field name="model">casting.equipment.pareto.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Equipment Pareto Analysis">
+                <field name="equipment_name"/>
+            </search>
+        </field>
+    </record>
+</odoo>

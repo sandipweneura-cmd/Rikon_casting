@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Reason Wise Rejection Report List View -->
+    <record id="view_casting_reason_rejection_report_list" model="ir.ui.view">
+        <field name="name">casting.reason.rejection.report.list</field>
+        <field name="model">casting.reason.rejection.report</field>
+        <field name="arch" type="xml">
+            <list string="Reason Wise Rejection" create="false" edit="false" delete="false">
+                <field name="reason" string="Reason"/>
+                <field name="casting_id" string="Casting Name"/>
+                <field name="casting_code" string="Casting Code"/>
+                <field name="rej_qty" string="Reject Qty" sum="Total Reject Qty"/>
+                <field name="rej_weight" string="Rejected Qty Weight" sum="Total Rejected Weight"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Reason Wise Rejection Report Search View -->
+    <record id="view_casting_reason_rejection_report_search" model="ir.ui.view">
+        <field name="name">casting.reason.rejection.report.search</field>
+        <field name="model">casting.reason.rejection.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Report">
+                <field name="reason" string="Reason"/>
+                <field name="casting_id" string="Casting Name"/>
+                <field name="casting_code" string="Casting Code"/>
+                <filter string="Group By Reason" name="group_by_reason" context="{'group_by': 'reason'}"/>
+            </search>
+        </field>
+    </record>
+</odoo>

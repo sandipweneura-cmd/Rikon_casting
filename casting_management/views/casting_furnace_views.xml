@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ==================== FURNACE MASTER VIEWS ==================== -->
+
+    <!-- Furnace List View -->
+    <record id="view_casting_furnace_list" model="ir.ui.view">
+        <field name="name">casting.furnace.list</field>
+        <field name="model">casting.furnace</field>
+        <field name="arch" type="xml">
+            <list string="Furnace Master">
+                <field name="name" string="Furnace Name"/>
+                <field name="short_code" string="Short Code"/>
+                <field name="furnace_capacity" string="Furnace Capacity (Kg)"/>
+                <field name="furnace_size" string="Furnace Size"/>
+                <field name="avg_heat_time_min" string="Avg. Heat time Min (min)"/>
+                <field name="avg_heat_time_max" string="Avg. Heat time Max (min)"/>
+                <field name="molten_metal_wt" string="Molten Metal Wt"/>
+                <field name="life_of_lining" string="Life of Lining (Nos.)"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Furnace Form View -->
+    <record id="view_casting_furnace_form" model="ir.ui.view">
+        <field name="name">casting.furnace.form</field>
+        <field name="model">casting.furnace</field>
+        <field name="arch" type="xml">
+            <form string="Furnace Master">
+                <sheet>
+<!--                    <div class="oe_button_box" name="button_box">-->
+<!--                        <button name="action_view_registers" type="object" class="oe_stat_button" icon="fa-list-alt" string="Register"/>-->
+<!--                    </div>-->
+                    <div class="oe_title">
+                        <h1>Furnace Master</h1>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <group>
+                                <field name="name" string="Furnace Name" required="1"/>
+                                <field name="short_code" string="Short Code" required="1"/>
+                                <label for="furnace_capacity" string="Furnace Capacity"/>
+                                <div class="o_row">
+                                    <field name="furnace_capacity" class="oe_inline"/>
+                                    <span class="o_form_label oe_inline"> Per Kg</span>
+                                </div>
+                                <field name="furnace_size" string="Furnace Size"/>
+                                <label for="avg_heat_time_min" string="Avg. Heat time Min"/>
+                                <div class="o_row">
+                                    <field name="avg_heat_time_min" class="oe_inline"/>
+                                    <span class="o_form_label oe_inline"> min</span>
+                                </div>
+                                <label for="avg_heat_time_max" string="Avg. Heat time Max"/>
+                                <div class="o_row">
+                                    <field name="avg_heat_time_max" class="oe_inline"/>
+                                    <span class="o_form_label oe_inline"> min</span>
+                                </div>
+                            </group>
+                        </div>
+                        <!-- Right Column -->
+                        <div class="col-md-6">
+                            <group>
+                                <field name="molten_metal_wt" string="Molten Metal Wt"/>
+                                <label for="life_of_lining" string="Life of Lining"/>
+                                <div class="o_row">
+                                    <field name="life_of_lining" class="oe_inline"/>
+                                    <span class="o_form_label oe_inline"> Nos.</span>
+                                </div>
+                            </group>
+                        </div>
+                    </div>
+                    <separator string="Coat Master List"/>
+                    <field name="all_furnace_ids" readonly="1" nolabel="1">
+                        <list create="false" delete="false" edit="false">
+                            <field name="name" string="Furnace Code"/>
+                            <field name="short_code" string="Short Code"/>
+                            <field name="furnace_capacity" string="Furnace Capacity"/>
+                            <field name="furnace_size" string="Furnace Size"/>
+                            <field name="avg_heat_time_min" string="Avg. Heat time Min"/>
+                            <field name="avg_heat_time_max" string="Avg. Heat time Max"/>
+                            <field name="molten_metal_wt" string="Molten Metal Wt"/>
+                            <field name="life_of_lining" string="Life of Lining"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action: full-page form+list -->
+    <record id="action_casting_furnace_form_view" model="ir.actions.act_window">
+        <field name="name">Furnace Master</field>
+        <field name="res_model">casting.furnace</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Register view (list first) -->
+    <record id="action_casting_furnace_register_view" model="ir.actions.act_window">
+        <field name="name">Furnace Register</field>
+        <field name="res_model">casting.furnace</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

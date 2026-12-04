@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="casting_management.NavBarSearch" t-inherit="web.NavBar" t-inherit-mode="extension">
+        <xpath expr="//div[contains(@class, 'o_menu_systray')]" position="before">
+            <div t-if="isMCastApp" class="o_navbar_search_container position-relative d-flex align-items-center mx-3 my-1" style="width: 260px;">
+                <div class="input-group input-group-sm">
+                    <span class="input-group-text border-end-0 bg-transparent" style="border-color: rgba(255, 255, 255, 0.3);">
+                        <i class="fa fa-search text-white-50"/>
+                    </span>
+                    <input type="text"
+                           class="form-control border-start-0 o_navbar_search_input text-white"
+                           placeholder="Search menus..."
+                           t-att-value="searchState.query"
+                           t-on-input="onSearchInput"
+                           t-on-keydown="onKeyDown"
+                           style="border-color: rgba(255, 255, 255, 0.3); background-color: rgba(255, 255, 255, 0.15);"
+                    />
+                </div>
+                
+                <div t-if="searchState.results.length" class="o_navbar_search_results position-absolute start-0 w-100 shadow rounded mt-1 overflow-auto" style="top: 100%; max-height: 300px; z-index: 1050; background-color: white;">
+                    <t t-foreach="searchState.results" t-as="result" t-key="result.id">
+                        <button class="dropdown-item d-flex flex-column text-start py-2 px-3 border-0 w-100" 
+                                t-att-class="{'focus bg-light text-primary': searchState.selectedIndex === result_index}"
+                                t-att-style="searchState.selectedIndex === result_index ? 'background-color: #f1f5f9 !important;' : 'background-color: transparent;'"
+                                t-on-click="() => this.onSearchResultClick(result.menu)">
+                            <span class="fw-bold" style="color: #334155;"><t t-esc="result.name"/></span>
+                            <span class="text-muted small" style="font-size: 0.75rem;"><t t-esc="result.path"/></span>
+                        </button>
+                    </t>
+                </div>
+            </div>
+        </xpath>
+    </t>
+</templates>

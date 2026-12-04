@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Knockout Entry Views -->
+    <record id="view_casting_knockout_entry_list" model="ir.ui.view">
+        <field name="name">casting.knockout.entry.list</field>
+        <field name="model">casting.knockout.entry</field>
+        <field name="arch" type="xml">
+            <list string="Knockout Entries">
+                <field name="name" string="Entry No"/>
+                <field name="date" string="Start Date"/>
+                <field name="casting_id" string="Casting Name"/>
+                <field name="metal_grade_id" string="Metal Grade"/>
+                <field name="qty" string="Qty"/>
+                <field name="prev_process" string="Prev Process"/>
+                <field name="next_process" string="Next Process"/>
+                <field name="state" string="Status"
+                    decoration-success="state == 'registered'"
+                    decoration-muted="state == 'draft'"
+                    widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_casting_knockout_entry_form" model="ir.ui.view">
+        <field name="name">casting.knockout.entry.form</field>
+        <field name="model">casting.knockout.entry</field>
+        <field name="arch" type="xml">
+            <form string="Knockout Entry">
+                <sheet>
+                    <div class="oe_title">
+                        <span class="o_form_label">Entry No</span>
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+
+                    <!-- Notebook for Tabs -->
+                    <notebook>
+                        <!-- Tab 1: Process Perform -->
+                        <page string="Process Perform" name="process_perform">
+                            <group>
+                                <group>
+                                    <field name="casting_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="metal_grade_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="weight"/>
+                                </group>
+                                <group>
+                                    <field name="casting_code_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="prev_process"/>
+                                    <field name="qty"/>
+                                    <field name="available_stock_display"/>
+                                    <button name="action_open_heatwise_wizard" string="Heatwise Entry" type="object" class="btn-secondary"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <!-- Tab 2: Item Details -->
+                        <page string="Item Details" name="item_details">
+                            <field name="item_line_ids" nolabel="1">
+                                <list editable="bottom">
+                                    <field name="item_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="item_code_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="available_stock" string="Available Stock"/>
+                                    <field name="qty" string="Qty"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <!-- Tab 3: Time Details -->
+                        <page string="Time Details" name="time_details">
+                            <group>
+                                <group>
+                                    <field name="shift_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="date"/>
+                                    <field name="end_date"/>
+                                </group>
+                                <group>
+                                    <field name="start_time"/>
+                                    <field name="end_time"/>
+                                    <field name="time_duration"/>
+                                </group>
+                            </group>
+                            
+                            <group string="Load/Unload (Per Casting)">
+                                <group>
+                                    <field name="ideal_time"/>
+                                    <field name="act_time"/>
+                                    <field name="time_diff" style="color: red; font-weight: bold;"/>
+                                </group>
+                                <group>
+                                    <field name="casting_should_be_produced"/>
+                                    <field name="actual_production"/>
+                                    <field name="difference"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+
+                    <!-- Bottom Panel (Other Detail) -->
+                    <group string="Other Detail">
+                        <group>
+                            <field name="machine_id" options="{'no_create': True, 'no_open': True}"/>
+                        </group>
+                        <group>
+                            <field name="employee_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="remark" placeholder="Enter remarks..."/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_casting_knockout_entry_search" model="ir.ui.view">
+        <field name="name">casting.knockout.entry.search</field>
+        <field name="model">casting.knockout.entry</field>
+        <field name="arch" type="xml">
+            <search string="Search Knockout Entries">
+                <field name="name" string="Entry No"/>
+                <field name="casting_id"/>
+                <field name="shift_id"/>
+                <field name="employee_id"/>
+                <group>
+                    <filter string="Casting Name" name="group_by_casting" context="{'group_by': 'casting_id'}"/>
+                    <filter string="Shift" name="group_by_shift" context="{'group_by': 'shift_id'}"/>
+                    <filter string="Contractor/Emp" name="group_by_employee" context="{'group_by': 'employee_id'}"/>
+                    <filter string="Date" name="group_by_date" context="{'group_by': 'date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <!-- Wizard View -->
+    <record id="view_casting_knockout_heatwise_wizard_form" model="ir.ui.view">
+        <field name="name">casting.knockout.heatwise.wizard.form</field>
+        <field name="model">casting.knockout.heatwise.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Heatwise Entry">
+                <sheet>
+                    <field name="line_ids" nolabel="1">
+                        <list editable="bottom" create="false" delete="false">
+                            <field name="heat_no_id" string="Heat No" readonly="1"/>
+                            <field name="process_name" string="Stock In KNOCKOUT" readonly="1"/>
+                            <field name="metal_name" string="Metal Name" readonly="1"/>
+                            <field name="batch_stock" string="Batch Stock" readonly="1"/>
+                            <field name="transfer_qty" string="Transfer Qty"/>
+                        </list>
+                    </field>
+                </sheet>
+                <footer>
+                    <button name="action_apply" string="Apply" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

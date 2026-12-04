@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Melting Entry Form View -->
+    <record id="view_casting_melting_entry_form" model="ir.ui.view">
+        <field name="name">casting.melting.entry.form</field>
+        <field name="model">casting.melting.entry</field>
+        <field name="arch" type="xml">
+            <form string="Melting Entry">
+                <header>
+                    <button name="action_save_and_verify" string="SAVE" type="object" class="oe_highlight" invisible="state == 'registered'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,registered"/>
+                </header>
+                <sheet>
+                    <div class="text-center mb-4">
+                        <h2 class="fw-bold">Entry No <field name="name" class="oe_inline"/></h2>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="date" string="Melting Date"/>
+                            <field name="heat_no" string="Heat No"/>
+                        </group>
+                        <group>
+                            <field name="furnace_id" string="Furnace" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="metal_grade_id" string="Metal" options="{'no_create': True, 'no_open': True}"/>
+                        </group>
+                        <group>
+                            <field name="shift_id" string="Shift" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="melter_id" string="Melter"
+                                   domain="[('department_id.name', '=', 'Melting/Pouring')]"
+                                   options="{'no_create': True}"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <!-- Tab 1: Heat Property Details -->
+                        <page string="Heat Property Details">
+                            <group>
+                                <group>
+                                    <field name="logsheet_no"/>
+                                    <field name="start_time"/>
+                                    <field name="end_time"/>
+                                    <field name="super_heat_time"/>
+                                    <field name="time_duration"/>
+                                    <field name="start_meter"/>
+                                    <field name="end_meter"/>
+                                    <field name="meter_difference"/>
+                                </group>
+                                <group>
+                                    <field name="melting_temp"/>
+                                    <field name="first_box_pouring_temp"/>
+                                    <field name="last_box_pouring_temp"/>
+                                    <button name="action_tapping_detail" string="Tapping Detail" type="object" class="btn btn-secondary" colspan="2"/>
+                                    <field name="multiplication_factor"/>
+                                    <field name="unit_consumed"/>
+                                </group>
+                            </group>
+                            <group string="Lining Details">
+                                <group>
+                                    <field name="new_lining" string="New Lining from this Heat"/>
+                                </group>
+                                <group>
+                                    <field name="heats_after_lining" readonly="1" class="fw-bold" decoration-danger="heats_after_lining &gt; life_of_lining" decoration-success="heats_after_lining &lt;= life_of_lining"/>
+                                    <field name="life_of_lining" class="fw-bold"/>
+                                </group>
+                            </group>
+                            <div class="mt-3" invisible="not tapping_line_ids">
+                                <h5 class="fw-bold border-bottom pb-2">Tapping Details</h5>
+                                <field name="tapping_line_ids" readonly="1">
+                                    <list>
+                                        <field name="tap_seq" string="Tap Seq."/>
+                                        <field name="ladle_id" string="Ladle"/>
+                                        <field name="start_temp" string="Start Temp"/>
+                                        <field name="end_temp" string="End Temp"/>
+                                        <field name="tapping_time" string="Tapping Time"/>
+                                        <field name="firing_time" string="Firing Time (min)"/>
+                                        <field name="hanging_sec" string="Hanging Sec"/>
+                                    </list>
+                                </field>
+                            </div>
+                        </page>
+
+                        <!-- Tab 2: Consumption Details -->
+                        <page string="Consumption Details">
+                            <group string="Charging Entry">
+                                <group>
+                                    <field name="select_metal_charge_id" string="Select Metal Charge" options="{'no_create': True, 'no_open': True}"/>
+                                </group>
+                                <group>
+                                    <field name="total_charging_qty" string="Total Charging Qty (KG)"/>
+                                </group>
+                            </group>
+                            <div class="mt-3">
+                                <div class="d-flex justify-content-between align-items-center w-100 mb-2 pb-2">
+                                    <span class="h5 mb-0 fw-bold">Charging Material Consumption</span>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="fw-bold">Diff with Total</span>
+                                        <field name="diff_with_total" readonly="1" class="fw-bold oe_inline"/>
+                                    </div>
+                                </div>
+                                <field name="consumption_line_ids" nolabel="1">
+                                    <list editable="bottom" create="true" delete="true" decoration-danger="avail_stock &lt; consumption_qty">
+                                        <field name="raw_material_id" string="Item Name" options="{'no_create': True, 'no_open': True}"/>
+                                        <field name="ratio" string="Ratio"/>
+                                        <field name="consumption_qty" string="Consumption Qty"/>
+                                        <field name="lot_id" string="Lot/Batch" domain="[('product_id.product_tmpl_id', '=', raw_material_id)]" options="{'no_create': True, 'no_open': True}"/>
+                                        <button name="action_open_lot_wizard" type="object" icon="fa-barcode" title="Select Lot/Batch Wizard"/>
+                                        <field name="avail_stock" string="Stock" readonly="1"/>
+                                        <field name="is_metal_charge" string="Metal Charge" readonly="1" force_save="1"/>
+                                    </list>
+                                </field>
+                            </div>
+                            <group>
+                                <field name="melt_convert_to_rr" string="Melt Convert To RR"/>
+                            </group>
+                             <div class="row mt-3 mb-3 ms-1 me-1" invisible="not melt_convert_to_rr">
+                                 <div class="col-md-3">
+                                     <div class="d-flex align-items-center justify-content-between mb-2">
+                                         <span class="fw-bold" style="color: #4c4c4c; font-size: 0.95em;">Ttl Pour (Kg) :</span>
+                                         <field name="total_pour" readonly="1" force_save="1" class="fw-bold oe_inline" style="text-align: right; width: 80px;"/>
+                                     </div>
+                                     <div class="d-flex align-items-center justify-content-between">
+                                         <span class="fw-bold" style="color: #4c4c4c; font-size: 0.95em;">Nt Wt. (Kg) :</span>
+                                         <field name="net_wt" readonly="1" force_save="1" class="fw-bold oe_inline" style="text-align: right; width: 80px;"/>
+                                     </div>
+                                 </div>
+                                 <div class="col-md-3">
+                                     <div class="d-flex align-items-center justify-content-between mb-2">
+                                         <span class="fw-bold" style="color: #4c4c4c; font-size: 0.95em;">Loss (Kg) :</span>
+                                         <field name="loss" readonly="1" force_save="1" class="fw-bold oe_inline" style="text-align: right; width: 80px;"/>
+                                     </div>
+                                     <div class="d-flex align-items-center justify-content-between">
+                                         <field name="loss_percent" readonly="1" force_save="1" class="fw-bold oe_inline" style="text-align: right; width: 80px;"/>
+                                         <span class="fw-bold ms-1" style="color: #4c4c4c; font-size: 0.95em;">%</span>
+                                     </div>
+                                 </div>
+                                 <div class="col-md-3">
+                                     <div class="d-flex align-items-center justify-content-between mb-2">
+                                         <span class="fw-bold" style="color: #4c4c4c; font-size: 0.95em;">RR :</span>
+                                         <field name="rr" readonly="1" force_save="1" class="fw-bold text-primary oe_inline" style="text-align: right; width: 80px;"/>
+                                     </div>
+                                 </div>
+                             </div>
+                        </page>
+
+                        <!-- Tab 3: Ref Doc -->
+                        <page string="Ref Doc">
+                            <group>
+                                <field name="ref_doc_filename" invisible="1"/>
+                                <field name="ref_doc" filename="ref_doc_filename" widget="binary" string="Upload Document"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <!-- Melting Entry List View -->
+    <record id="view_casting_melting_entry_list" model="ir.ui.view">
+        <field name="name">casting.melting.entry.list</field>
+        <field name="model">casting.melting.entry</field>
+        <field name="arch" type="xml">
+            <list string="Melting Entries">
+                <field name="name" string="Entry No"/>
+                <field name="heat_no" string="Heat No"/>
+                <field name="date" string="Production Date"/>
+                <field name="metal_grade_id" string="Metal Name"/>
+                <field name="furnace_id" string="Furnace"/>
+                <field name="shift_id" string="Shift"/>
+                <field name="total_charging_qty" string="Molten Metal Qty" sum="Total Molten Metal Qty"/>
+                <field name="shift_short_code" string="ShortCode"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Melting Summary Report List View -->
+    <record id="view_casting_melting_summary_report_list" model="ir.ui.view">
+        <field name="name">casting.melting.entry.summary.report.list</field>
+        <field name="model">casting.melting.entry</field>
+        <field name="arch" type="xml">
+            <list string="Melting Summary Report" create="false" edit="false" delete="false">
+                <field name="sequence_display" string="SrNo"/>
+                <field name="date" string="Date"/>
+                <field name="heat_no" string="HeatNo"/>
+                <field name="furnace_id" string="Furnace"/>
+                <field name="heats_after_lining" string="Lining No"/>
+                <field name="shift_id" string="Shift"/>
+                <field name="melter_id" string="Melter"/>
+                <field name="metal_grade_id" string="MetalName"/>
+                <field name="total_charging_qty" string="Total Melting" sum="Total Melting"/>
+                <field name="lm_qty" string="LM Qty" sum="Total LM Qty"/>
+                <field name="total_pouring" string="Total Pouring" sum="Total Pouring"/>
+                <field name="ok_weight" string="OK Weight" sum="Total OK Weight"/>
+                <field name="rej_weight" string="Rej. Wt." sum="Total Rej. Wt."/>
+                <field name="rej_percent" string="Rej. Per."/>
+                <field name="unit_consumed" string="Total Unit" sum="Total Unit"/>
+                <field name="unit_per_ton" string="Unit/Ton"/>
+                <field name="rr" string="RR Qty" sum="Total RR Qty"/>
+                <field name="ingot_qty" string="Ingot Qty" sum="Total Ingot Qty"/>
+                <field name="back_to_furnace" string="Back To Furnace" sum="Total Back To Furnace"/>
+                <field name="loss" string="Loss Qty" sum="Total Loss Qty"/>
+                <field name="loss_percent" string="Loss Qty %"/>
+                <field name="yield_percent" string="Yield (%)"/>
+                <field name="time_duration" string="Time"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Melting Entry Search View -->
+    <record id="view_casting_melting_entry_search" model="ir.ui.view">
+        <field name="name">casting.melting.entry.search</field>
+        <field name="model">casting.melting.entry</field>
+        <field name="arch" type="xml">
+            <search string="Search Melting Entries">
+                <field name="name" string="Entry No"/>
+                <field name="heat_no" string="Heat No"/>
+                <field name="metal_grade_id" string="Metal"/>
+                <field name="furnace_id" string="Furnace"/>
+                <field name="shift_id" string="Shift"/>
+                <group>
+                    <filter string="Metal" name="group_by_metal" context="{'group_by': 'metal_grade_id'}"/>
+                    <filter string="Furnace" name="group_by_furnace" context="{'group_by': 'furnace_id'}"/>
+                    <filter string="Shift" name="group_by_shift" context="{'group_by': 'shift_id'}"/>
+                    <filter string="Date" name="group_by_date" context="{'group_by': 'date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Inherit Product Form to add Charging Product checkbox -->
+    <record id="product_template_only_form_view_inherit_casting_melting" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.casting.melting</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='options']" position="inside">
+                <span class="d-inline-flex" invisible="type == 'combo'">
+                    <field name="charging_material" string="Charging Product"/>
+                    <label for="charging_material" string="Charging Product"/>
+                </span>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Tapping Details Wizard Form View -->
+    <record id="view_casting_melting_tapping_wizard_form" model="ir.ui.view">
+        <field name="name">casting.melting.tapping.wizard.form</field>
+        <field name="model">casting.melting.tapping.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Tapping Details">
+                <sheet>
+                    <group string="Tapping Details">
+                        <group>
+                            <field name="tap_seq" required="1"/>
+                            <field name="ladle_id" options="{'no_create': True}"/>
+                            <field name="start_temp"/>
+                            <field name="tapping_time"/>
+                        </group>
+                        <group>
+                            <field name="firing_time"/>
+                            <field name="hanging_sec"/>
+                            <field name="end_temp"/>
+                        </group>
+                    </group>
+                    
+                    <div class="text-center my-3">
+                        <button name="action_add_line" string="Add" type="object" class="btn btn-primary me-2"/>
+                    </div>
+
+                    <field name="line_ids" nolabel="1" class="mb-4">
+                        <list create="0" delete="0" edit="0">
+                            <button name="action_delete_line" string="DELETE" type="object" class="btn btn-danger btn-sm"/>
+                            <field name="tap_seq" string="Tap Seq." readonly="1"/>
+                            <field name="ladle_id" string="Ladle Name" readonly="1"/>
+                            <field name="start_temp" string="Start Temp" readonly="1"/>
+                            <field name="end_temp" string="End Temp" readonly="1"/>
+                            <field name="tapping_time" string="Tapping Time" readonly="1"/>
+                            <field name="firing_time" string="Firing Time (min)" readonly="1"/>
+                            <field name="hanging_sec" string="Hanging Sec" readonly="1"/>
+                        </list>
+                    </field>
+
+                    <group string="Lining Details" class="mt-4">
+                        <group>
+                            <field name="new_lining"/>
+                        </group>
+                        <group>
+                            <field name="no_of_tapping_after_last_lining" readonly="1" class="text-success fw-bold"/>
+                            <field name="life_of_lining" readonly="1" class="fw-bold"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_save" string="Save" type="object" class="btn btn-primary"/>
+                    <button string="Close" class="btn btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Melting Verify Stock Wizard Form View -->
+    <record id="view_casting_melting_verify_stock_wizard_form" model="ir.ui.view">
+        <field name="name">casting.melting.verify.stock.wizard.form</field>
+        <field name="model">casting.melting.verify.stock.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Verify Stock">
+                <sheet>
+                    <div class="oe_title mb-3">
+                        <h2 class="mb-0 text-info">
+                            <i class="fa fa-cubes me-2"/>
+                            Verify Stock (Melting)
+                        </h2>
+                    </div>
+                    <separator string="Melting Material Stock Details"/>
+                    <field name="line_ids" nolabel="1">
+                        <list create="false" edit="false" delete="false" decoration-danger="available_stock &lt; consumed_qty">
+                            <field name="item_name" string="Item Name"/>
+                            <field name="item_code" string="Item Code"/>
+                            <field name="available_stock" string="Available Stock"/>
+                            <field name="consumed_qty" string="Consumed Qty"/>
+                        </list>
+                    </field>
+                </sheet>
+                <footer>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Melting Heat Reason Wizard Form View -->
+    <record id="view_casting_melting_heat_reason_wizard_form" model="ir.ui.view">
+        <field name="name">casting.melting.heat.reason.wizard.form</field>
+        <field name="model">casting.melting.heat.reason.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Melting Time Warning">
+                <sheet>
+                    <div class="oe_title mb-3">
+                        <h2 class="mb-0 text-danger">
+                            <i class="fa fa-exclamation-triangle me-2"/>
+                            Melting Time Warning
+                        </h2>
+                    </div>
+                    <p class="text-muted">
+                        The actual melting time duration exceeds the allowed melting time for the selected metal grade. Please specify a reason to proceed.
+                    </p>
+                    <group>
+                        <group>
+                            <field name="start_time" string="Start Time"/>
+                            <field name="end_time" string="End Time"/>
+                            <field name="allowed_melting_time" string="Allowed Melting Time (min)"/>
+                            <field name="time_duration" string="Time Duration"/>
+                            <field name="time_difference" string="Excess Time"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="reason" placeholder="Enter reason here..." required="1"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_confirm" string="Submit &amp; Register" type="object" class="btn btn-danger"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

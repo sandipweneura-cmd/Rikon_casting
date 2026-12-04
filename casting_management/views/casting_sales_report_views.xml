@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sales Report List View -->
+    <record id="view_casting_sales_report_list" model="ir.ui.view">
+        <field name="name">casting.sales.report.list</field>
+        <field name="model">casting.sales.report</field>
+        <field name="arch" type="xml">
+            <list string="Sales Report" create="0" edit="0" delete="0">
+                <field name="sr_no" string="Sr No"/>
+                <field name="invoice_no" string="Invoice No."/>
+                <field name="date" string="Date"/>
+                <field name="customer_name" string="Customer Name"/>
+                <field name="gstin_recipient" string="GSTIN of Recipient" optional="show"/>
+                <field name="item_name" string="Item Name"/>
+                <field name="item_code" string="Item Code"/>
+                <field name="metal_name" string="Metal Name" optional="show"/>
+                <field name="metal_group" string="Metal Group" optional="show"/>
+                <field name="component" string="Component" optional="show"/>
+                <field name="cond_of_supply" string="Cond Of Supply" optional="show"/>
+                <field name="hsn_code" string="HSN Code"/>
+                <field name="order_no" string="Order No" optional="show"/>
+                <field name="order_date" string="Order Date" optional="show"/>
+                <field name="item_description" string="Item Description" optional="show"/>
+                <field name="quantity" string="Quantity" sum="Total Quantity"/>
+                <field name="rate" string="Rate"/>
+                <field name="amount" string="Amount" sum="Total Amount"/>
+                <field name="special_req_charges" string="Special Requi. Charges" sum="Total Special Charges" optional="show"/>
+                <field name="sub_total" string="Sub Total" sum="Total Sub Total" optional="show"/>
+                <field name="wt_pc" string="Wt./Pc." optional="show"/>
+                <field name="total_wt" string="Total Wt." sum="Total Weight" optional="show"/>
+                <field name="gst_rate" string="GST Rate" optional="show"/>
+                <field name="cgst" string="CGST" sum="Total CGST" optional="show"/>
+                <field name="sgst" string="SGST" sum="Total SGST" optional="show"/>
+                <field name="igst" string="IGST" sum="Total IGST" optional="show"/>
+                <field name="other_charges" string="Other Charges" sum="Total Other Charges" optional="show"/>
+                <field name="grand_total" string="Grand Total" sum="Total Grand Total"/>
+                <field name="transporter_id" string="Transporter Id" optional="hide"/>
+                <field name="transporter_name" string="Transporter Name" optional="hide"/>
+                <field name="mode_of_transport" string="Mode Of Transport" optional="hide"/>
+                <field name="vehicle_type" string="Vehicle Type" optional="hide"/>
+                <field name="vehicle_no" string="Vehicle No" optional="hide"/>
+                <field name="distance" string="Distance" optional="hide"/>
+                <field name="lr_rr_doc_no" string="LR/RR/Doc No" optional="hide"/>
+                <field name="eway_bill_no" string="E-Way Bill No" optional="hide"/>
+                <field name="remark" string="Remark" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Sales Report Pivot View -->
+    <record id="view_casting_sales_report_pivot" model="ir.ui.view">
+        <field name="name">casting.sales.report.pivot</field>
+        <field name="model">casting.sales.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Sales Report">
+                <field name="customer_name" type="row"/>
+                <field name="item_name" type="row"/>
+                <field name="grand_total" type="measure"/>
+                <field name="quantity" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Sales Report Graph View -->
+    <record id="view_casting_sales_report_graph" model="ir.ui.view">
+        <field name="name">casting.sales.report.graph</field>
+        <field name="model">casting.sales.report</field>
+        <field name="arch" type="xml">
+            <graph string="Sales Report" type="bar">
+                <field name="customer_name"/>
+                <field name="grand_total" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Sales Report Search View -->
+    <record id="view_casting_sales_report_search" model="ir.ui.view">
+        <field name="name">casting.sales.report.search</field>
+        <field name="model">casting.sales.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Sales Report">
+                <field name="invoice_no"/>
+                <field name="customer_name"/>
+                <field name="item_name"/>
+                <field name="item_code"/>
+                <field name="order_no"/>
+                <filter string="Customer" name="group_by_customer" context="{'group_by': 'customer_name'}"/>
+                <filter string="Casting" name="group_by_casting" context="{'group_by': 'item_code'}"/>
+                <filter string="Invoice Date" name="group_by_date" context="{'group_by': 'date'}"/>
+            </search>
+        </field>
+    </record>
+</odoo>

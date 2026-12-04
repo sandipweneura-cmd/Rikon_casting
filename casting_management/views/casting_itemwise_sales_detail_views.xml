@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Item Wise Sales Detail List View -->
+    <record id="view_casting_itemwise_sales_detail_list" model="ir.ui.view">
+        <field name="name">casting.itemwise.sales.detail.list</field>
+        <field name="model">casting.itemwise.sales.detail</field>
+        <field name="arch" type="xml">
+            <list string="Item Wise Sales Detail" create="0" edit="0" delete="0">
+                <field name="sr_no" string="Sr No"/>
+                <field name="casting_name" string="Casting Name"/>
+                <field name="casting_code" string="Casting Code"/>
+                <field name="dispatch_qty" string="Dispatch Qty" sum="Total Dispatch Qty"/>
+                <field name="total_weight" string="Total Weight" sum="Total Weight"/>
+                <field name="total_sales_inr" string="Total Sales (INR)" sum="Total Sales (INR)"/>
+                <field name="export_total_amount" string="Export Total Amount" sum="Total Export Amount"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Item Wise Sales Detail Pivot View -->
+    <record id="view_casting_itemwise_sales_detail_pivot" model="ir.ui.view">
+        <field name="name">casting.itemwise.sales.detail.pivot</field>
+        <field name="model">casting.itemwise.sales.detail</field>
+        <field name="arch" type="xml">
+            <pivot string="Item Wise Sales Detail">
+                <field name="casting_name" type="row"/>
+                <field name="total_sales_inr" type="measure"/>
+                <field name="dispatch_qty" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Item Wise Sales Detail Graph View -->
+    <record id="view_casting_itemwise_sales_detail_graph" model="ir.ui.view">
+        <field name="name">casting.itemwise.sales.detail.graph</field>
+        <field name="model">casting.itemwise.sales.detail</field>
+        <field name="arch" type="xml">
+            <graph string="Item Wise Sales Detail" type="bar">
+                <field name="casting_name"/>
+                <field name="total_sales_inr" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Item Wise Sales Detail Search View -->
+    <record id="view_casting_itemwise_sales_detail_search" model="ir.ui.view">
+        <field name="name">casting.itemwise.sales.detail.search</field>
+        <field name="model">casting.itemwise.sales.detail</field>
+        <field name="arch" type="xml">
+            <search string="Search Item Wise Sales Detail">
+                <field name="casting_name"/>
+                <field name="casting_code"/>
+                <filter string="Casting Code" name="group_by_code" context="{'group_by': 'casting_code'}"/>
+            </search>
+        </field>
+    </record>
+</odoo>

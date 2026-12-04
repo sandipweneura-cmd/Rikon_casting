@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Avg Purchase Rate List View -->
+    <record id="view_casting_avg_purchase_rate_list" model="ir.ui.view">
+        <field name="name">casting.avg.purchase.rate.list</field>
+        <field name="model">casting.avg.purchase.rate</field>
+        <field name="arch" type="xml">
+            <list string="Avg Purchase Rate" create="false" edit="false" delete="false">
+                <field name="sr_no" string="Sr No"/>
+                <field name="product_tmpl_id" string="Item Name"/>
+                <field name="item_code" string="Item Code"/>
+                <field name="item_type_id" string="Item Type"/>
+                <field name="qty" string="Qty" sum="Total Qty"/>
+                <field name="casting_uom_id" string="UOM"/>
+                <field name="rate" string="Rate"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Avg Purchase Rate Search View -->
+    <record id="view_casting_avg_purchase_rate_search" model="ir.ui.view">
+        <field name="name">casting.avg.purchase.rate.search</field>
+        <field name="model">casting.avg.purchase.rate</field>
+        <field name="arch" type="xml">
+            <search string="Search Avg Purchase Rate">
+                <field name="product_tmpl_id" string="Item Name"/>
+                <field name="item_code" string="Item Code"/>
+                <field name="item_type_id" string="Item Type"/>
+                <group>
+                    <filter string="Item Type" name="group_by_item_type" context="{'group_by': 'item_type_id'}"/>
+                    <filter string="UOM" name="group_by_uom" context="{'group_by': 'casting_uom_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

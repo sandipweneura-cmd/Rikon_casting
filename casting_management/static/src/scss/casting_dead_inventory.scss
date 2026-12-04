@@ -1,0 +1,138 @@
+.o_di_container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    background: #f8f9fa;
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+// ── Title Banner (Orange theme like screenshot) ──────────────────────────────
+.o_di_title_banner {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #3b82f6 100%);
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+    flex-shrink: 0;
+}
+
+// ── Filter bar (matches the white/light theme of the screenshot) ─────────────
+.o_di_filter_bar {
+    background: #ffffff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    flex-shrink: 0;
+    border-bottom: 2px solid #1e3a8a;
+    padding: 8px 16px;
+}
+
+.o_di_filter_info {
+    font-size: 13px;
+    color: #2c3e50;
+}
+
+.o_di_days_select {
+    cursor: pointer;
+    font-size: 13px;
+    text-decoration: underline;
+    outline: none;
+    option {
+        color: #000;
+        background: #fff;
+    }
+}
+
+.o_di_search_input_wrap {
+    border: 1px solid #ced4da;
+    padding: 3px 8px;
+    input {
+        border: none;
+        outline: none;
+        font-size: 12px;
+        width: 170px;
+    }
+}
+
+// ── Loading & Empty States ───────────────────────────────────────────────────
+.o_di_state_wrap {
+    height: 100%;
+}
+
+// ── Table wrap ────────────────────────────────────────────────────────────────
+.o_di_table_wrap {
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+
+    &::-webkit-scrollbar { width: 6px; height: 6px; }
+    &::-webkit-scrollbar-track { background: #f1f3f5; }
+    &::-webkit-scrollbar-thumb { background: #ced4da; border-radius: 3px; }
+}
+
+// ── Table (Ledger Spreadsheet Style) ──────────────────────────────────────────
+.o_di_table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 12px;
+
+    thead tr {
+        position: sticky;
+        top: 0;
+        z-index: 3;
+    }
+
+    th {
+        background: #337ab7; // Royal blue header like in the screenshot
+        color: #fff;
+        font-weight: 600;
+        padding: 8px 10px;
+        border: 1px solid rgba(255,255,255,0.15);
+        white-space: nowrap;
+        text-align: left;
+    }
+
+    tbody tr {
+        border-bottom: 1px solid #e9ecef;
+        transition: background 0.12s;
+
+        &:nth-child(even) { background: #f8f9fa; }
+        &:hover { background: #e8f5e9; } // Soft green highlight on hover
+    }
+
+    td {
+        padding: 7px 10px;
+        color: #495057;
+        border: 1px solid #dee2e6;
+        vertical-align: middle;
+        white-space: nowrap;
+    }
+
+    .o_di_item_code {
+        font-weight: 600;
+        color: #1a237e;
+        code {
+            background: #e8eaf6;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+    }
+
+    .o_di_item_name {
+        font-weight: 600;
+        color: #2c3e50;
+    }
+
+    // Grand Totals row style
+    .o_di_total_row {
+        position: sticky;
+        bottom: 0;
+        z-index: 2;
+        background: #e9ecef !important;
+        border-top: 2px solid #adb5bd;
+
+        td {
+            font-weight: 700;
+            color: #2c3e50;
+            padding: 8px 10px;
+        }
+    }
+}

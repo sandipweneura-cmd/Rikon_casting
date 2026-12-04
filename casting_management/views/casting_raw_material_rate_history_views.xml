@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Raw Material Rate History List View -->
+    <record id="view_casting_raw_material_rate_history_list" model="ir.ui.view">
+        <field name="name">casting.raw.material.rate.history.list</field>
+        <field name="model">casting.raw.material.rate.history</field>
+        <field name="arch" type="xml">
+            <list string="Raw Material Rate History" create="false" edit="false" delete="false">
+                <field name="sr_no" string="Sr. No."/>
+                <field name="partner_id" string="Supplier Name"/>
+                <field name="product_tmpl_id" string="Item Name"/>
+                <field name="item_code" string="Item Code"/>
+                <field name="rate" string="Rate"/>
+                <field name="discount" string="Discount (%)"/>
+                <field name="effective_date" string="Effective Date"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Raw Material Rate History Search View -->
+    <record id="view_casting_raw_material_rate_history_search" model="ir.ui.view">
+        <field name="name">casting.raw.material.rate.history.search</field>
+        <field name="model">casting.raw.material.rate.history</field>
+        <field name="arch" type="xml">
+            <search string="Search Raw Material Rate History">
+                <field name="partner_id" string="Supplier Name"/>
+                <field name="product_tmpl_id" string="Item Name"/>
+                <field name="item_code" string="Item Code"/>
+                <group>
+                    <filter string="Supplier" name="group_by_supplier" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Item" name="group_by_item" context="{'group_by': 'product_tmpl_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

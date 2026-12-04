@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Production Process Master Search View -->
+    <record id="view_casting_production_process_search" model="ir.ui.view">
+        <field name="name">casting.production.process.search</field>
+        <field name="model">casting.production.process</field>
+        <field name="arch" type="xml">
+            <search string="Search Production Process">
+                <field name="name" string="Process"/>
+                <field name="short_code" string="Short Code"/>
+                <filter name="inspection_process" string="Inspection Process" domain="[('is_inspection_process', '=', True)]"/>
+                <filter name="separate_menu" string="Separate Menu" domain="[('create_separate_menu', '=', True)]"/>
+                <group>
+                    <filter string="Inspection Process" name="group_by_inspection" context="{'group_by': 'is_inspection_process'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Production Process Master List View -->
+    <record id="view_casting_production_process_list" model="ir.ui.view">
+        <field name="name">casting.production.process.list</field>
+        <field name="model">casting.production.process</field>
+        <field name="arch" type="xml">
+            <list string="Production Processes">
+                <field name="name" string="Process"/>
+                <field name="short_code" string="Short Code"/>
+                <field name="is_machine_shop_process" string="MachineShop Process"/>
+                <field name="is_inspection_process" string="Inspection Process"/>
+                <field name="create_separate_menu" string="Separate Menu"/>
+                <field name="remarks" string="Remarks"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Production Process Master Form View -->
+    <record id="view_casting_production_process_form" model="ir.ui.view">
+        <field name="name">casting.production.process.form</field>
+        <field name="model">casting.production.process</field>
+        <field name="arch" type="xml">
+            <form string="Production Process Master">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Process Name" required="1"/>
+                        </h1>
+                    </div>
+                    <group string="Production Process Master">
+                        <field name="name" string="Process" required="1"/>
+                        <field name="short_code" string="Short Code" required="1"/>
+                        <field name="remarks" string="Remarks"/>
+
+                        <div colspan="2" class="o_row">
+                            <field name="is_machine_shop_process" class="oe_inline"/>
+                            <label for="is_machine_shop_process" string="MachineShop Process" class="oe_inline"/>
+                            <field name="machine_shop_type" widget="radio" options="{'horizontal': true}" class="oe_inline" invisible="not is_machine_shop_process" nolabel="1"/>
+                        </div>
+
+                        <div colspan="2" class="o_row">
+                            <field name="create_separate_menu" class="oe_inline"/>
+                            <label for="create_separate_menu" string="Create Separate Menu" class="oe_inline"/>
+                            <div class="o_row" invisible="not create_separate_menu">
+                                <field name="hr" class="oe_inline" style="width: 50px;"/>
+                                <span class="o_form_label oe_inline">Hr</span>
+                                <field name="min" class="oe_inline" style="width: 50px;"/>
+                                <span class="o_form_label oe_inline">Min</span>
+                                <field name="sec" class="oe_inline" style="width: 50px;"/>
+                                <span class="o_form_label oe_inline">Sec</span>
+                                <span class="o_form_label oe_inline">Per</span>
+                                <field name="per_ton" class="oe_inline" style="width: 50px;"/>
+                                <span class="o_form_label oe_inline">Ton</span>
+                            </div>
+                        </div>
+                        <field name="menu_display_name" string="Menu Display Name" invisible="not create_separate_menu"/>
+
+                        <div colspan="2" class="o_row">
+                            <field name="is_inspection_process" class="oe_inline"/>
+                            <label for="is_inspection_process" string="Inspection Process" class="oe_inline"/>
+                        </div>
+                        <field name="insp_stage_level" string="Insp Stage level"/>
+                    </group>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <!-- Production Process Master Action -->
+    <record id="action_casting_production_process" model="ir.actions.act_window">
+        <field name="name">Production Process Master</field>
+        <field name="res_model">casting.production.process</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_casting_production_process_search"/>
+    </record>
+</odoo>

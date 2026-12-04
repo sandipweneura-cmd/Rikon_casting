@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+
+<t t-name="casting_management.CastingWiseComparison">
+    <div class="o_cwc_container">
+
+        <!-- Print-only header -->
+        <div class="o_report_print_header d-none d-print-block w-100 mb-4 text-center">
+            <h2 class="m-0 font-weight-bold" style="font-family: Arial, sans-serif; font-size: 20pt; color: #111;"><t t-esc="state.companyName"/></h2>
+            <p class="m-0 text-muted" style="font-family: Arial, sans-serif; font-size: 10pt;">
+                <t t-if="state.companyAddress"><t t-esc="state.companyAddress"/></t>
+                <t t-if="state.companyPhone"> | Ph: <t t-esc="state.companyPhone"/></t>
+                <t t-if="state.companyEmail"> | Email: <t t-esc="state.companyEmail"/></t>
+                <t t-if="state.companyGstin"> | GSTIN: <t t-esc="state.companyGstin"/></t>
+            </p>
+            <hr class="my-2" style="border-top: 2px solid #000;"/>
+            <h3 class="font-weight-bold text-uppercase" style="font-family: Arial, sans-serif; font-size: 14pt; margin-top: 10px;"><t t-esc="reportName"/></h3>
+            <p class="text-muted small" style="font-family: Arial, sans-serif; font-size: 9pt;">Generated on: <t t-esc="currentDate"/></p>
+        </div>
+
+        <!-- Header Banner with Company details & Download Buttons -->
+        <div class="o_report_header_banner d-flex align-items-center justify-content-between p-3 bg-white border-bottom no-print">
+            <div class="d-flex align-items-center gap-3">
+                <div class="o_report_logo_wrap bg-primary text-white d-flex align-items-center justify-content-center rounded" style="width: 40px; height: 40px;">
+                    <i class="fa fa-building fa-lg"/>
+                </div>
+                <div>
+                    <h4 class="m-0 font-weight-bold text-dark" style="font-size: 14px;"><t t-esc="state.companyName"/></h4>
+                    <p class="m-0 text-muted small" style="font-size: 11px;">
+                        <t t-if="state.companyAddress"><t t-esc="state.companyAddress"/></t>
+                        <t t-if="state.companyGstin"> | GSTIN: <t t-esc="state.companyGstin"/></t>
+                    </p>
+                </div>
+            </div>
+            <div class="text-center">
+                <h3 class="m-0 font-weight-bold text-primary text-uppercase" style="font-size: 18px; letter-spacing: 0.5px;"><t t-esc="reportName"/></h3>
+            </div>
+            <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-success d-flex align-items-center gap-1" t-on-click="exportExcel" style="font-weight: 600; border-radius: 6px; padding: 6px 12px;">
+                    <i class="fa fa-file-excel-o"/> Download Excel
+                </button>
+                <button class="btn btn-sm btn-danger d-flex align-items-center gap-1" t-on-click="exportPDF" style="font-weight: 600; border-radius: 6px; padding: 6px 12px;">
+                    <i class="fa fa-file-pdf-o"/> Download PDF
+                </button>
+            </div>
+        </div>
+
+        <!-- Controls Header Bar (secondary filter controls) -->
+        <header class="o_cwc_header d-flex align-items-center justify-content-between no-print px-3 py-2" style="background: #e2e8f0; border-radius: 8px; margin: 10px 0;">
+            <div class="text-dark font-weight-bold">
+                Filter By Year and Search Query
+            </div>
+            
+            <div class="d-flex align-items-center gap-3">
+                <!-- Year filter -->
+                <div class="o_cwc_filter_wrap d-flex align-items-center gap-2 bg-white rounded px-2" style="height: 34px;">
+                    <i class="fa fa-calendar text-muted"/>
+                    <select class="o_cwc_year_select border-0 bg-transparent text-dark" t-on-change="onYearChange">
+                        <t t-foreach="availableYears" t-as="yr" t-key="yr">
+                            <option t-att-value="yr"
+                                    t-att-selected="yr === state.yearFilter ? 'selected' : undefined">
+                                <t t-esc="yr"/>
+                            </option>
+                        </t>
+                    </select>
+                </div>
+                <!-- Search -->
+                <div class="o_cwc_search_wrap d-flex align-items-center gap-2 bg-white rounded px-2" style="height: 34px;">
+                    <i class="fa fa-search text-muted"/>
+                    <input type="text"
+                           class="border-0 bg-transparent text-dark"
+                           placeholder="Search casting..."
+                           t-model="state.searchQuery"/>
+                </div>
+            </div>
+        </header>
+
+        <!-- Loading / Error -->
+        <t t-if="state.loading">
+            <div class="o_cwc_loading d-flex align-items-center justify-content-center">
+                <i class="fa fa-spinner fa-spin fa-2x text-primary me-3"/>
+                <span class="fs-5 text-muted">Loading comparison data...</span>
+            </div>
+        </t>
+        <t t-elif="state.error">
+            <div class="alert alert-danger m-4" t-esc="state.error"/>
+        </t>
+        <t t-elif="state.months.length === 0">
+            <div class="o_cwc_empty d-flex flex-column align-items-center justify-content-center">
+                <i class="fa fa-inbox fa-3x text-muted mb-3"/>
+                <p class="text-muted fs-5">No data available for <t t-esc="state.yearFilter"/></p>
+            </div>
+        </t>
+        <t t-else="">
+            <div class="o_cwc_body">
+                <!-- Stats bar -->
+                <div class="o_cwc_stats_bar">
+                    <div class="o_cwc_stat">
+                        <span class="o_cwc_stat_val"><t t-esc="filteredRows.length"/></span>
+                        <span class="o_cwc_stat_lbl">Castings</span>
+                    </div>
+                    <div class="o_cwc_stat">
+                        <span class="o_cwc_stat_val"><t t-esc="state.months.length"/></span>
+                        <span class="o_cwc_stat_lbl">Months</span>
+                    </div>
+                    <div class="o_cwc_stat">
+                        <span class="o_cwc_stat_val"><t t-esc="state.yearFilter"/></span>
+                        <span class="o_cwc_stat_lbl">Year</span>
+                    </div>
+                </div>
+
+                <!-- Table -->
+                <div class="o_cwc_table_wrap">
+                    <table class="o_cwc_table">
+                        <thead>
+                            <!-- Row 1: fixed headers + month group headers -->
+                            <tr class="o_cwc_thead_group">
+                                <th rowspan="2" class="o_cwc_th_fixed o_th_srno">Sr.No.</th>
+                                <th rowspan="2" class="o_cwc_th_fixed o_th_name">Casting Name</th>
+                                <th rowspan="2" class="o_cwc_th_fixed o_th_code">Casting Code</th>
+                                <t t-foreach="state.months" t-as="mon" t-key="mon">
+                                    <th colspan="9" class="o_cwc_th_month">
+                                        <t t-esc="mon"/>
+                                    </th>
+                                </t>
+                            </tr>
+                            <!-- Row 2: sub-column headers per month -->
+                            <tr class="o_cwc_thead_sub">
+                                <t t-foreach="state.months" t-as="mon" t-key="'sub_' + mon">
+                                    <th class="o_cwc_th_sub o_sub_prod">Prod. Qty</th>
+                                    <th class="o_cwc_th_sub o_sub_prod">Prod. Wt</th>
+                                    <th class="o_cwc_th_sub o_sub_rej">Rej. Qty</th>
+                                    <th class="o_cwc_th_sub o_sub_rej">Rej. Wt</th>
+                                    <th class="o_cwc_th_sub o_sub_crej">Cust. Rej Qty</th>
+                                    <th class="o_cwc_th_sub o_sub_crej">Cust. Rej Wt</th>
+                                    <th class="o_cwc_th_sub o_sub_disp">Disp. Qty</th>
+                                    <th class="o_cwc_th_sub o_sub_disp">Disp. Wt</th>
+                                    <th class="o_cwc_th_sub o_sub_amt">Total Amt</th>
+                                </t>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-if="filteredRows.length === 0">
+                                <tr>
+                                    <td t-att-colspan="3 + state.months.length * 9"
+                                        class="text-center text-muted py-5">
+                                        No castings match your search.
+                                    </td>
+                                </tr>
+                            </t>
+                            <t t-foreach="filteredRows" t-as="row" t-key="row.casting_id">
+                                <tr class="o_cwc_row">
+                                    <td class="o_cwc_td_fixed o_td_srno"><t t-esc="row.sr_no"/></td>
+                                    <td class="o_cwc_td_fixed o_td_name" t-att-title="row.casting_name">
+                                        <t t-esc="row.casting_name"/>
+                                    </td>
+                                    <td class="o_cwc_td_fixed o_td_code">
+                                        <code class="o_casting_code"><t t-esc="row.casting_code"/></code>
+                                    </td>
+                                    <t t-foreach="state.months" t-as="mon" t-key="'data_' + row.casting_id + '_' + mon">
+                                        <t t-set="md" t-value="row.months[mon] || {}"/>
+                                        <td class="o_cwc_td o_td_prod"><t t-esc="md.prod_qty ? md.prod_qty.toFixed(2) : '—'"/></td>
+                                        <td class="o_cwc_td o_td_prod"><t t-esc="md.prod_wt ? md.prod_wt.toFixed(3) : '—'"/></td>
+                                        <td class="o_cwc_td o_td_rej"><t t-esc="md.rej_qty ? md.rej_qty.toFixed(2) : '—'"/></td>
+                                        <td class="o_cwc_td o_td_rej"><t t-esc="md.rej_wt ? md.rej_wt.toFixed(3) : '—'"/></td>
+                                        <td class="o_cwc_td o_td_crej"><t t-esc="md.cust_rej_qty ? md.cust_rej_qty.toFixed(2) : '—'"/></td>
+                                        <td class="o_cwc_td o_td_crej"><t t-esc="md.cust_rej_wt ? md.cust_rej_wt.toFixed(3) : '—'"/></td>
+                                        <td class="o_cwc_td o_td_disp"><t t-esc="md.dispatch_qty ? md.dispatch_qty.toFixed(2) : '—'"/></td>
+                                        <td class="o_cwc_td o_td_disp"><t t-esc="md.dispatch_wt ? md.dispatch_wt.toFixed(3) : '—'"/></td>
+                                        <td class="o_cwc_td o_td_amt">
+                                            <t t-if="md.total_amount">
+                                                ₹<t t-esc="md.total_amount.toLocaleString('en-IN', {minimumFractionDigits: 0, maximumFractionDigits: 0})"/>
+                                            </t>
+                                            <t t-else="">—</t>
+                                        </td>
+                                    </t>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </t>
+
+    </div>
+</t>
+
+</templates>

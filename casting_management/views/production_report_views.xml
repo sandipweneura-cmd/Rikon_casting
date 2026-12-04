@@ -1,0 +1,643 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Avg Heat Time -->
+    <record id="action_production_avg_heat_time" model="ir.actions.act_window">
+        <field name="name">Avg Heat Time</field>
+        <field name="res_model">casting.melting.entry</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+
+    <!-- Casting Traceability Report -->
+
+    <record id="action_production_casting_traceability" model="ir.actions.act_window">
+        <field name="name">Casting Traceability Report</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('stage', '=', 'knockout')]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+
+
+    <!-- Casting Traceability Report Views -->
+    <record id="view_casting_traceability_report_list" model="ir.ui.view">
+        <field name="name">casting.production.entry.traceability.list</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <list string="Casting Traceability Report" create="false" edit="false" delete="false">
+                <field name="casting_id" string="Casting Name"/>
+                <field name="casting_code_id" string="Casting Code"/>
+                <field name="heat_no_display" string="Heat No"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_casting_traceability_report_form" model="ir.ui.view">
+        <field name="name">casting.production.entry.traceability.form</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <form string="Casting Traceability Report" create="false" edit="false" delete="false">
+                <sheet>
+                    <!-- Dependency fields for computed properties -->
+                    <field name="heat_line_ids" invisible="1"/>
+                    <field name="pattern_id" invisible="1"/>
+
+                    <!-- Header Title -->
+                    <div style="background-color: #3b6bbf; color: white; padding: 12px; text-align: center; font-weight: bold; font-size: 24px; border-radius: 4px 4px 0 0; margin-bottom: 0px;">
+                        <field name="company_name" readonly="1" nolabel="1"/>
+                    </div>
+                    <div style="background-color: #e67e22; color: white; padding: 8px; text-align: center; font-weight: bold; font-size: 16px; margin-bottom: 15px;">
+                        CASTING TRACEABILITY REPORT
+                    </div>
+
+                    <!-- Filter By block -->
+                    <div style="padding: 15px; border: 1px solid #ddd; background-color: #fcfcfc; margin-bottom: 20px; border-radius: 4px;">
+                        <span style="font-weight: bold; font-size: 14px; display: inline-block; margin-bottom: 10px; color: #555;">Filter By :</span>
+                        <group col="3">
+                            <field name="casting_code_id" string="Casting Code" readonly="1" options="{'no_open': True}"/>
+                            <field name="casting_id" string="Casting Name" readonly="1" options="{'no_open': True}"/>
+                            <field name="heat_no_display" string="Heat No" readonly="1"/>
+                        </group>
+                    </div>
+
+                    <!-- Production Detail Section -->
+                    <div style="margin-bottom: 30px;">
+                        <h3 style="font-weight: bold; color: #2c3e50; margin-bottom: 10px; border-bottom: 2px solid #3b6bbf; padding-bottom: 5px;">PRODUCTION DETAIL</h3>
+                        <div style="border: 1px solid #ccc; padding: 15px; background-color: #fdfefe; border-radius: 4px;">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td style="width: 15%; padding: 6px; font-weight: bold; color: #555;">Heat No</td>
+                                    <td style="width: 18%; padding: 6px;"><field name="heat_no_display" readonly="1" nolabel="1"/></td>
+                                    <td style="width: 15%; padding: 6px; font-weight: bold; color: #555;">Metal Name</td>
+                                    <td style="width: 18%; padding: 6px;"><field name="metal_grade_id" readonly="1" nolabel="1" options="{'no_open': True}"/></td>
+                                    <td style="width: 15%; padding: 6px; font-weight: bold; color: #555;">Pattern Code</td>
+                                    <td style="width: 19%; padding: 6px;"><field name="pattern_code" readonly="1" nolabel="1"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 6px; font-weight: bold; color: #555;">Production Date</td>
+                                    <td style="padding: 6px;"><field name="date" readonly="1" nolabel="1"/></td>
+                                    <td style="padding: 6px; font-weight: bold; color: #555;">Production Qty</td>
+                                    <td style="padding: 6px;"><field name="qty" readonly="1" nolabel="1"/></td>
+                                    <td style="padding: 6px; font-weight: bold; color: #555;">Total Weight</td>
+                                    <td style="padding: 6px;"><field name="total_weight_computed" readonly="1" nolabel="1"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 6px; font-weight: bold; color: #555;">Gross Weight</td>
+                                    <td style="padding: 6px;"><field name="gross_weight_per_pc" readonly="1" nolabel="1"/></td>
+                                    <td style="padding: 6px; font-weight: bold; color: #555;">Per pc Weight</td>
+                                    <td style="padding: 6px;"><field name="per_pc_weight" readonly="1" nolabel="1"/></td>
+                                    <td style="padding: 6px; font-weight: bold; color: #555;">Yield</td>
+                                    <td style="padding: 6px;">
+                                        <div style="background-color: #2ecc71; color: white; padding: 2px 8px; text-align: center; font-weight: bold; border-radius: 3px; display: inline-block; min-width: 80px;">
+                                            <field name="yield_percentage_display" readonly="1" nolabel="1"/>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Side-by-Side Consumption & Rejection Details -->
+                    <div class="row" style="margin-bottom: 30px;">
+                        <div class="col-7" style="padding-right: 15px;">
+                            <h3 style="font-weight: bold; color: #2c3e50; margin-bottom: 10px; border-bottom: 2px solid #3b6bbf; padding-bottom: 5px;">CONSUMPTION DETAIL</h3>
+                            <field name="traceability_consumption_ids" readonly="1">
+                                <list create="false" delete="false" edit="false">
+                                    <field name="batch_no" string="Batch No"/>
+                                    <field name="supplier_name" string="Supplier Name"/>
+                                    <field name="item_name" string="Item Name"/>
+                                    <field name="qty" string="Qty(In Kg)" sum="Total Qty"/>
+                                    <field name="rate" string="Rate"/>
+                                </list>
+                            </field>
+                        </div>
+                        <div class="col-5" style="padding-left: 15px;">
+                            <h3 style="font-weight: bold; color: #2c3e50; margin-bottom: 10px; border-bottom: 2px solid #e74c3c; padding-bottom: 5px;">REJECTION DETAIL</h3>
+                            <field name="traceability_rejection_ids" readonly="1">
+                                <list create="false" delete="false" edit="false">
+                                    <field name="rej_qty" string="Rej Qty" decoration-danger="1" widget="badge"/>
+                                    <field name="reason" string="Reason"/>
+                                    <field name="rejected_date" string="Rejected Date"/>
+                                </list>
+                            </field>
+                        </div>
+                    </div>
+
+                    <!-- Production Process Detail Section -->
+                    <div style="margin-bottom: 30px;">
+                        <h3 style="font-weight: bold; color: #2c3e50; margin-bottom: 10px; border-bottom: 2px solid #3b6bbf; padding-bottom: 5px;">PRODUCTION PROCESS DETAIL</h3>
+                        <field name="traceability_process_ids" readonly="1">
+                            <list create="false" delete="false" edit="false">
+                                <field name="process_name" string="Process Name"/>
+                                <field name="process_date" string="Process Date"/>
+                                <field name="process_qty" string="Process Qty"/>
+                                <field name="operator" string="Operator"/>
+                            </list>
+                        </field>
+                    </div>
+
+                    <!-- Invoice Detail Section -->
+                    <div style="margin-bottom: 20px;">
+                        <h3 style="font-weight: bold; color: #2c3e50; margin-bottom: 10px; border-bottom: 2px solid #3b6bbf; padding-bottom: 5px;">INVOICE DETAIL</h3>
+                        <field name="traceability_invoice_ids" readonly="1">
+                            <list create="false" delete="false" edit="false">
+                                <field name="customer_name" string="Customer Name"/>
+                                <field name="invoice_no" string="Invoice No"/>
+                                <field name="qty" string="Qty" sum="Total Qty"/>
+                                <field name="invoice_date" string="Invoice Date"/>
+                                <field name="dispatch_as" string="Dispatch As"/>
+                            </list>
+                        </field>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- Action-View Mappings -->
+    <record id="action_production_casting_traceability_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_casting_traceability_report_list"/>
+        <field name="act_window_id" ref="action_production_casting_traceability"/>
+    </record>
+
+    <record id="action_production_casting_traceability_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_casting_traceability_report_form"/>
+        <field name="act_window_id" ref="action_production_casting_traceability"/>
+    </record>
+
+    <!-- Casting Wise Melting Consumption -->
+    <record id="action_production_casting_melting_cons" model="ir.actions.act_window">
+        <field name="name">Casting Wise Melting Consumption</field>
+        <field name="res_model">casting.wise.melting.consumption.report</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'search_default_group_by_casting': 1}</field>
+        <field name="view_id" ref="view_casting_wise_melting_consumption_report_list"/>
+    </record>
+
+    <!-- CED Coating Report -->
+    <record id="action_production_ced_coating" model="ir.actions.act_window">
+        <field name="name">CED Coating Report</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('stage', '=', 'ced_coating')]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_production_ced_coating_report_list"/>
+    </record>
+
+    <!-- Chemical Analysis Report -->
+    <record id="action_production_chemical_analysis" model="ir.actions.act_window">
+        <field name="name">Chemical Analysis Report</field>
+        <field name="res_model">casting.chemical.analysis.report</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_chemical_analysis_report_list"/>
+    </record>
+
+    <!-- Core Required For Production -->
+    <record id="action_production_core_required" model="ir.actions.act_window">
+        <field name="name">Core Required For Production</field>
+        <field name="res_model">casting.core.required.report</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_core_required_report_list"/>
+    </record>
+
+    <!-- Fettling Report -->
+    <record id="action_production_fettling" model="ir.actions.act_window">
+        <field name="name">Fettling Report</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('stage', '=', 'fettling')]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_production_fettling_report_list"/>
+    </record>
+
+    <!-- Finish Goods Report -->
+    <record id="action_production_finish_goods" model="ir.actions.act_window">
+        <field name="name">Finish Goods Report</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('stage', '=', 'finish_goods')]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_production_finish_goods_report_list"/>
+    </record>
+
+    <!-- First Stage Inspection Report -->
+    <record id="action_production_first_stage_inspection" model="ir.actions.act_window">
+        <field name="name">First Stage Inspection Report</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('stage', '=', 'first_stage_inspection')]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_production_fsi_report_list"/>
+    </record>
+
+    <!-- Furnace Lining Report -->
+    <record id="action_production_furnace_lining" model="ir.actions.act_window">
+        <field name="name">Furnace Lining Report</field>
+        <field name="res_model">casting.furnace.lining.report</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_furnace_lining_report_list"/>
+    </record>
+
+    <!-- Galvanize Report -->
+    <record id="action_production_galvanize" model="ir.actions.act_window">
+        <field name="name">Galvanize Report</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('stage', '=', 'galvanize')]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_production_galvanize_report_list"/>
+    </record>
+
+    <!-- Grade Wise Production Chart -->
+    <record id="action_production_grade_wise" model="ir.actions.act_window">
+        <field name="name">Grade Wise Production Chart</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+
+    <!-- Grinder Report -->
+    <record id="action_production_grinder" model="ir.actions.act_window">
+        <field name="name">Grinder Report</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('stage', '=', 'grinder')]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_production_grinder_report_list"/>
+    </record>
+
+    <!-- Heat Code Transaction -->
+    <record id="action_production_heat_code_trans" model="ir.actions.act_window">
+        <field name="name">Heat Code Transaction</field>
+        <field name="res_model">casting.melting.entry</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+
+    <!-- Heat Properties Report (kept for backward compat) -->
+    <record id="action_production_heat_properties" model="ir.actions.act_window">
+        <field name="name">Heat Properties Report</field>
+        <field name="res_model">casting.heat.properties.report</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_heat_properties_report_list"/>
+    </record>
+
+    <!-- Heat Properties Report Client Action (grouped headers) -->
+    <record id="action_production_heat_properties_client" model="ir.actions.client">
+        <field name="name">Heat Properties Report</field>
+        <field name="tag">casting_management.heat_properties_report</field>
+    </record>
+
+    <!-- Heat Treatment Report -->
+    <record id="action_production_heat_treatment" model="ir.actions.act_window">
+        <field name="name">Heat Treatment Report</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('stage', '=', 'heat_treatment_entry')]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_production_heat_treatment_report_list"/>
+    </record>
+
+    <!-- Highest And No Rejection Chart -->
+    <record id="action_production_highest_rejection" model="ir.actions.act_window">
+        <field name="name">Highest And No Rejection Chart</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+
+    <!-- Itemwise Production Report -->
+    <record id="action_production_itemwise" model="ir.actions.act_window">
+        <field name="name">Itemwise Production Report</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_production_itemwise_report_list"/>
+    </record>
+
+    <!-- Knockout Report -->
+    <record id="action_production_knockout" model="ir.actions.act_window">
+        <field name="name">Knockout Report</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('stage', '=', 'knockout')]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_production_knockout_report_list"/>
+    </record>
+
+    <!-- Machining Report -->
+    <record id="action_production_machining" model="ir.actions.act_window">
+        <field name="name">Machining Report</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('stage', '=', 'machining')]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_production_machining_report_list"/>
+    </record>
+
+    <!-- Mechanical Analysis Report -->
+    <record id="action_production_mechanical_analysis" model="ir.actions.act_window">
+        <field name="name">Mechanical Analysis Report</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('stage', '=', 'mechanical_analysis')]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_production_mechanical_analysis_report_list"/>
+    </record>
+
+    <!-- Melting Summary Report -->
+    <record id="action_production_melting_summary" model="ir.actions.act_window">
+        <field name="name">Melting Summary Report</field>
+        <field name="res_model">casting.melting.entry</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_melting_summary_report_list"/>
+    </record>
+
+    <!-- Micro Structure Analysis Report -->
+    <record id="action_production_micro_structure" model="ir.actions.act_window">
+        <field name="name">Micro Structure Analysis Report</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('stage', '=', 'micro_analysis')]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_production_micro_structure_report_list"/>
+    </record>
+
+    <!-- Moldline Wise Production Analysis -->
+    <record id="action_production_moldline_wise" model="ir.actions.act_window">
+        <field name="name">Moldline Wise Production Analysis</field>
+        <field name="res_model">casting.molding.production</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_molding_production_moldline_wise_list"/>
+    </record>
+
+    <!-- Month Wise Loss(%) -->
+    <record id="action_production_month_wise_loss" model="ir.actions.act_window">
+        <field name="name">Month Wise Loss(%)</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+
+    <!-- Month Wise Production Detail Report -->
+    <record id="action_production_month_wise_detail" model="ir.actions.act_window">
+        <field name="name">Month Wise Production Detail Report</field>
+        <field name="res_model">casting.production.month.wise.detail.report</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_production_month_wise_detail_report_list"/>
+    </record>
+
+    <!-- OEE Report -->
+    <record id="action_production_oee" model="ir.actions.act_window">
+        <field name="name">OEE Report</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_production_oee_report_list"/>
+    </record>
+
+    <!-- Oil Deeping Report -->
+    <record id="action_production_oil_deeping" model="ir.actions.act_window">
+        <field name="name">Oil Deeping Report</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('stage', '=', 'oil_deeping')]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_production_oil_deeping_report_list"/>
+    </record>
+
+    <!-- Painting Report -->
+    <record id="action_production_painting" model="ir.actions.act_window">
+        <field name="name">Painting Report</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('stage', '=', 'painting')]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_production_painting_report_list"/>
+    </record>
+
+    <!-- Pending Production -->
+    <record id="action_production_pending_production" model="ir.actions.act_window">
+        <field name="name">Pending Production</field>
+        <field name="res_model">casting.pending.production.report</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_pending_production_report_list"/>
+    </record>
+
+    <!-- Pending Production Processes -->
+    <record id="action_production_pending_processes" model="ir.actions.act_window">
+        <field name="name">Pending Production Processes</field>
+        <field name="res_model">casting.pending.production.process.report</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_pending_production_process_report_list"/>
+    </record>
+
+    <!-- Power Factor Report -->
+    <record id="action_production_power_factor" model="ir.actions.act_window">
+        <field name="name">Power Factor Report</field>
+        <field name="res_model">casting.power.factor.report</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_power_factor_report_list"/>
+    </record>
+
+    <!-- Production Difference List View -->
+    <record id="view_production_difference_list" model="ir.ui.view">
+        <field name="name">casting.production.entry.difference.list</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <list string="Production Difference" create="false" edit="false" delete="false">
+                <field name="sequence_display" string="SrNo" optional="show"/>
+                <field name="match_plate_code" string="Match Plate Code"/>
+                <field name="casting_id" string="Casting Name"/>
+                <field name="casting_code_id" string="Casting Code"/>
+                <field name="furnace_id" string="Furnace"/>
+                <field name="casting_should_be_produced" string="To Be Produced" sum="Total To Be Produced"/>
+                <field name="actual_production" string="Production Qty" sum="Total Production Qty"/>
+                <field name="difference" string="Difference" sum="Total Difference"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Production Difference -->
+    <record id="action_production_difference" model="ir.actions.act_window">
+        <field name="name">Production Difference</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_production_difference_list"/>
+    </record>
+
+    <!-- Production Report -->
+    <record id="action_production_production_report" model="ir.actions.act_window">
+        <field name="name">Production Report</field>
+        <field name="res_model">casting.production.report.view</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_production_report_view_list"/>
+    </record>
+
+    <!-- Production Summary -->
+    <record id="action_production_production_summary" model="ir.actions.act_window">
+        <field name="name">Production Summary</field>
+        <field name="res_model">casting.production.summary.report</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_production_summary_report_list"/>
+    </record>
+
+    <!-- Production Target Vs Actual List View -->
+    <record id="view_casting_production_target_vs_actual_list" model="ir.ui.view">
+        <field name="name">casting.production.entry.target_vs_actual.list</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <list string="Production Target Vs Actual Report" create="false" edit="false" delete="false">
+                <field name="sequence_display" string="Sr No" optional="show"/>
+                <field name="date" string="Process Date"/>
+                <field name="casting_id" string="Casting Name"/>
+                <field name="time_duration" string="Prod. Time"/>
+                <field name="casting_should_be_produced" string="Target Qty" sum="Total Target Qty"/>
+                <field name="actual_production" string="Prod. Qty" sum="Total Prod. Qty"/>
+                <field name="difference" string="Diff Qty" sum="Total Diff Qty"/>
+                <field name="reason" string="Reason For Loss"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Production Target Vs Actual Report -->
+    <record id="action_production_target_vs_actual" model="ir.actions.act_window">
+        <field name="name">Production Target Vs Actual Report</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_production_target_vs_actual_list"/>
+    </record>
+
+    <!-- Production Vs Dispatch -->
+    <record id="action_production_production_vs_dispatch" model="ir.actions.act_window">
+        <field name="name">Production Vs Dispatch</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+
+    <!-- Second Stage Inspection Report List View -->
+    <record id="view_production_second_stage_inspection_list" model="ir.ui.view">
+        <field name="name">casting.production.entry.second_stage_inspection.list</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <list string="Second Stage Inspection Report" create="false" edit="false" delete="false">
+                <field name="sequence_display" string="Sr No" optional="show"/>
+                <field name="casting_id" string="Casting Name"/>
+                <field name="metal_grade_id" string="Metal Name"/>
+                <field name="date" string="Process Start Date"/>
+                <field name="employee_id" string="Contractor/Emp Name"/>
+                <field name="heat_no_display" string="Heat No"/>
+                <field name="qty" string="Qty" sum="Total Qty"/>
+                <field name="pre_ssi_weight" string="Pre SSI Wt" sum="Total Pre SSI Wt"/>
+                <field name="ssi_weight" string="SSI Wt" sum="Total SSI Wt"/>
+                <field name="next_process" string="Next Process"/>
+                <field name="ssi_process_loss" string="Process Loss" sum="Total Process Loss"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Second Stage Inspection Report -->
+    <record id="action_production_second_stage_inspection" model="ir.actions.act_window">
+        <field name="name">Second Stage Inspection Report</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('stage', '=', 'second_stage_inspection')]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_production_second_stage_inspection_list"/>
+    </record>
+
+    <!-- Shotblast Report List View -->
+    <record id="view_production_shotblast_list" model="ir.ui.view">
+        <field name="name">casting.production.entry.shotblast.list</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <list string="Shotblast Report" create="false" edit="false" delete="false">
+                <field name="sequence_display" string="Sr No" optional="show"/>
+                <field name="casting_id" string="Casting Name"/>
+                <field name="metal_grade_id" string="Metal Name"/>
+                <field name="date" string="Process Start Date"/>
+                <field name="employee_id" string="Contractor/Emp Name"/>
+                <field name="heat_no_display" string="Heat No"/>
+                <field name="qty" string="Qty" sum="Total Qty"/>
+                <field name="pre_sb_weight" string="Pre SB Wt" sum="Total Pre SB Wt"/>
+                <field name="sb_weight" string="SB Wt" sum="Total SB Wt"/>
+                <field name="next_process" string="Next Process"/>
+                <field name="sb_process_loss" string="Process Loss" sum="Total Process Loss"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Shotblast Report -->
+    <record id="action_production_shotblast" model="ir.actions.act_window">
+        <field name="name">Shotblast Report</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('stage', '=', 'shotblast')]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_production_shotblast_list"/>
+    </record>
+
+    <!-- Standard Recipe Vs Actual Material Consumption Report -->
+    <record id="action_production_standard_recipe_cons" model="ir.actions.act_window">
+        <field name="name">Standard Recipe Vs Actual Material Consumption Report</field>
+        <field name="res_model">casting.standard.recipe.actual.report</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_standard_recipe_actual_report_list"/>
+    </record>
+
+    <!-- Visual Inspection Report List View -->
+    <record id="view_production_visual_inspection_list" model="ir.ui.view">
+        <field name="name">casting.production.entry.visual_inspection.list</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <list string="Visual Inspection Report" create="false" edit="false" delete="false">
+                <field name="sequence_display" string="Sr No" optional="show"/>
+                <field name="casting_id" string="Casting Name"/>
+                <field name="metal_grade_id" string="Metal Name"/>
+                <field name="date" string="Process Start Date"/>
+                <field name="employee_id" string="Contractor/Emp Name"/>
+                <field name="heat_no_display" string="Heat No"/>
+                <field name="qty" string="Qty" sum="Total Qty"/>
+                <field name="pre_vi_weight" string="Pre VIS. INSP. Wt" sum="Total Pre VIS. INSP. Wt"/>
+                <field name="vi_weight" string="VIS. INSP. Wt" sum="Total VIS. INSP. Wt"/>
+                <field name="next_process" string="Next Process"/>
+                <field name="vi_process_loss" string="Process Loss" sum="Total Process Loss"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Visual Inspection Report -->
+    <record id="action_production_visual_inspection" model="ir.actions.act_window">
+        <field name="name">Visual Inspection Report</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('stage', '=', 'visual_inspection')]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_production_visual_inspection_list"/>
+    </record>
+</odoo>

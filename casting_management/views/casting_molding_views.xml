@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Mold Line Views -->
+    <record id="view_casting_mold_line_list" model="ir.ui.view">
+        <field name="name">casting.mold.line.list</field>
+        <field name="model">casting.mold.line</field>
+        <field name="arch" type="xml">
+            <list string="Mold Lines">
+                <field name="status" string="Status"/>
+                <field name="name" string="Mold Line"/>
+                <field name="sand_type_ids" string="Sand Type" widget="many2many_tags"/>
+                <field name="moldbox_set_ids" string="Default MoldBox Set" widget="many2many_tags"/>
+                <field name="no_of_mold" string="No Of Mold"/>
+                <field name="mold_time" string="Mold Time"/>
+                <field name="max_production" string="Max Mold Production"/>
+                <field name="max_pattern_change" string="Max Pattern Change"/>
+                <field name="description" string="Description"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_casting_mold_line_form" model="ir.ui.view">
+        <field name="name">casting.mold.line.form</field>
+        <field name="model">casting.mold.line</field>
+        <field name="arch" type="xml">
+            <form string="Moldline Master">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Moldline Master</h1>
+                    </div>
+                    <div class="row">
+                        <!-- Left Column -->
+                        <div class="col-md-6">
+                            <group>
+                                 <field name="name" string="Mold Line"/>
+                                 <field name="sand_type_ids" string="Sand Type" widget="many2many_checkboxes" style="max-height: 120px; overflow-y: auto; border: 1px solid #ced4da; padding: 6px; background-color: #fff; border-radius: 4px; display: block;"/>
+                                 <field name="moldbox_set_ids" string="Default MoldBox Set" widget="many2many_checkboxes" style="max-height: 120px; overflow-y: auto; border: 1px solid #ced4da; padding: 6px; background-color: #fff; border-radius: 4px; display: block;"/>
+                            </group>
+                        </div>
+                        
+                        <!-- Right Column -->
+                        <div class="col-md-6">
+                            <group>
+                                <field name="description" string="Description" style="height: 100px;"/>
+                                <label for="no_of_mold" string="No of Mold"/>
+                                <div class="o_row">
+                                    <field name="no_of_mold" class="oe_inline"/>
+                                    <span class="o_form_label oe_inline">Per</span>
+                                    <field name="mold_time" class="oe_inline"/>
+                                    <span class="o_form_label oe_inline">Hr</span>
+                                </div>
+                                <field name="max_production" string="Max Production per Shift"/>
+                                <field name="max_pattern_change" string="Max Pattern Change per Shift"/>
+                                <field name="status" string="Status"/>
+                            </group>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Grid -->
+                    <separator string="Moldline Master List"/>
+                    <group>
+                        <field name="status_filter" widget="radio" options="{'horizontal': true}" string="Status"/>
+                    </group>
+                    <field name="all_mold_line_ids" readonly="1" nolabel="1">
+                        <list create="false" delete="false" edit="false">
+                            <field name="status" string="Status"/>
+                            <field name="name" string="Mold Line"/>
+                            <field name="sand_type_ids" string="Sand Type" widget="many2many_tags"/>
+                            <field name="moldbox_set_ids" string="Default MoldBox Set" widget="many2many_tags"/>
+                            <field name="no_of_mold" string="No Of Mold"/>
+                            <field name="mold_time" string="Mold Time"/>
+                            <field name="max_production" string="Max Mold Production"/>
+                            <field name="max_pattern_change" string="Max Pattern Change"/>
+                            <field name="description" string="Description"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <!-- Molding Process Views -->
+    <record id="view_casting_molding_process_list" model="ir.ui.view">
+        <field name="name">casting.molding.process.list</field>
+        <field name="model">casting.molding.process</field>
+        <field name="arch" type="xml">
+            <list string="Molding Processes">
+                <field name="code" string="Process Code"/>
+                <field name="name" string="Process Name"/>
+                <field name="short_code" string="Short Code"/>
+                <field name="mold_line_id" string="Mold Line"/>
+                <field name="report_short_code" string="Report Short Code"/>
+                <field name="remarks" string="Remarks"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_casting_molding_process_form" model="ir.ui.view">
+        <field name="name">casting.molding.process.form</field>
+        <field name="model">casting.molding.process</field>
+        <field name="arch" type="xml">
+            <form string="Molding Process Master">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Molding Process Master</h1>
+                    </div>
+                    <group style="max-width: 600px;">
+                        <field name="code" string="Process Code" readonly="1"/>
+                        <field name="name" string="Process Name" placeholder="e.g. HIGH PRESSURE MOLDING LINE"/>
+                        <field name="short_code" string="Short Code"/>
+                        <field name="mold_line_id" string="Mold Line" options="{'no_open': True}"/>
+                        <field name="report_short_code" string="Report Short Code"/>
+                        <field name="remarks" string="Remarks"/>
+                    </group>
+
+                    <!-- Grid of all existing molding processes at the bottom of the form -->
+                    <separator string="Molding Process List"/>
+                    <field name="all_process_ids" readonly="1" nolabel="1">
+                        <list create="false" delete="false" edit="false">
+                            <field name="code" string="Process Code"/>
+                            <field name="name" string="Process Name"/>
+                            <field name="short_code" string="Short Code"/>
+                            <field name="mold_line_id" string="Mold Line"/>
+                            <field name="report_short_code" string="Report Short Code"/>
+                            <field name="remarks" string="Remarks"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <!-- Actions -->
+    <record id="action_casting_molding_process_form_view" model="ir.actions.act_window">
+        <field name="name">Molding Process Master</field>
+        <field name="res_model">casting.molding.process</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    
+    <record id="action_casting_molding_process_register_view" model="ir.actions.act_window">
+        <field name="name">Molding Process Register</field>
+        <field name="res_model">casting.molding.process</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_casting_mold_line_form_view" model="ir.actions.act_window">
+        <field name="name">Mold Line Master</field>
+        <field name="res_model">casting.mold.line</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_casting_mold_line_register_view" model="ir.actions.act_window">
+        <field name="name">Mold Line Register</field>
+        <field name="res_model">casting.mold.line</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Coat Master Views -->
+    <record id="view_casting_coat_list" model="ir.ui.view">
+        <field name="name">casting.coat.list</field>
+        <field name="model">casting.coat</field>
+        <field name="arch" type="xml">
+            <list string="Coats">
+                <field name="code" string="Coat Code"/>
+                <field name="name" string="Coat Name"/>
+                <field name="short_code" string="Short Code"/>
+                <field name="remarks" string="Remarks"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_casting_coat_form" model="ir.ui.view">
+        <field name="name">casting.coat.form</field>
+        <field name="model">casting.coat</field>
+        <field name="arch" type="xml">
+            <form string="Coat Master">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Coat Master</h1>
+                    </div>
+                    <group style="max-width: 600px;">
+                        <field name="code" string="Coat Code" readonly="1"/>
+                        <field name="name" string="Coat Name" placeholder="e.g. GRAPHITE POWDER"/>
+                        <field name="short_code" string="Short Code"/>
+                        <field name="remarks" string="Remarks"/>
+                    </group>
+
+                    <!-- Bottom Grid -->
+                    <separator string="Coat Master List"/>
+                    <field name="all_coat_ids" readonly="1" nolabel="1">
+                        <list create="false" delete="false" edit="false">
+                            <field name="code" string="Coat Code"/>
+                            <field name="name" string="Coat Name"/>
+                            <field name="short_code" string="Short Code"/>
+                            <field name="remarks" string="Remarks"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_casting_coat_form_view" model="ir.actions.act_window">
+        <field name="name">Coat Master</field>
+        <field name="res_model">casting.coat</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_casting_coat_register_view" model="ir.actions.act_window">
+        <field name="name">Coat Register</field>
+        <field name="res_model">casting.coat</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- WIP Report Value Wise List View -->
+    <record id="view_casting_wip_value_report_list" model="ir.ui.view">
+        <field name="name">casting.wip.value.report.list</field>
+        <field name="model">casting.wip.value.report</field>
+        <field name="arch" type="xml">
+            <list string="Wip Report Value Wise" create="false" edit="false" delete="false">
+                <field name="sr_no" string="Sr. No."/>
+                <field name="product_tmpl_id" string="Casting Name"/>
+                <field name="metal_grade_id" string="Metal Name"/>
+                <field name="inhouse_total" string="Inhouse Total" sum="Total Inhouse WIP"/>
+                <field name="on_hold" string="On Hold" sum="Total On Hold"/>
+                <field name="value" string="Value" sum="Total Value"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- WIP Report Value Wise Search View -->
+    <record id="view_casting_wip_value_report_search" model="ir.ui.view">
+        <field name="name">casting.wip.value.report.search</field>
+        <field name="model">casting.wip.value.report</field>
+        <field name="arch" type="xml">
+            <search string="Search WIP Value Wise">
+                <field name="casting_name" string="Casting Name"/>
+                <field name="metal_grade_id" string="Metal Name"/>
+            </search>
+        </field>
+    </record>
+</odoo>

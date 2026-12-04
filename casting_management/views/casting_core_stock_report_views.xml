@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Core Stock Report List View -->
+    <record id="view_casting_core_stock_report_list" model="ir.ui.view">
+        <field name="name">casting.core.stock.report.list</field>
+        <field name="model">casting.core.stock.report</field>
+        <field name="arch" type="xml">
+            <list string="Core Stock Report" create="false" edit="false" delete="false">
+                <field name="sr_no" string="SrNo"/>
+                <field name="product_tmpl_id" string="Core Box Name"/>
+                <field name="opening_qty" string="Opening Stock" sum="Total Opening"/>
+                <field name="opening_wt" string="Opening Wt" sum="Total Opening Wt"/>
+                <field name="prod_qty" string="Prod./Inw Qty" sum="Total Prod./Inw Qty"/>
+                <field name="prod_wt" string="Prod./Inw Wt" sum="Total Prod./Inw Wt"/>
+                <field name="rej_qty" string="Rejection Qty" sum="Total Rejection Qty"/>
+                <field name="rej_wt" string="Rejection Wt" sum="Total Rejection Wt"/>
+                <field name="adj_qty" string="Stock Adjustment" sum="Total Adjustment"/>
+                <field name="adj_wt" string="Stock Adjustment Wt" sum="Total Adjustment Wt"/>
+                <field name="consumed_qty" string="Consumed Qty" sum="Total Consumed Qty"/>
+                <field name="consumed_wt" string="Consumed Wt" sum="Total Consumed Wt"/>
+                <field name="balance_qty" string="Balance Stock Qty" sum="Total Balance Stock Qty"/>
+                <field name="balance_wt" string="Balance Wt" sum="Total Balance Wt"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Core Stock Report Search View -->
+    <record id="view_casting_core_stock_report_search" model="ir.ui.view">
+        <field name="name">casting.core.stock.report.search</field>
+        <field name="model">casting.core.stock.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Core Stock">
+                <field name="product_tmpl_id" string="Core Box Name"/>
+            </search>
+        </field>
+    </record>
+</odoo>

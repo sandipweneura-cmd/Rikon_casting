@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+
+<t t-name="casting_management.CastingDeadInventory">
+    <div class="o_di_container">
+
+        <!-- Print-only header -->
+        <div class="o_report_print_header d-none d-print-block w-100 mb-4 text-center">
+            <h2 class="m-0 font-weight-bold" style="font-family: Arial, sans-serif; font-size: 20pt; color: #111;"><t t-esc="state.companyName"/></h2>
+            <p class="m-0 text-muted" style="font-family: Arial, sans-serif; font-size: 10pt;">
+                <t t-if="state.companyAddress"><t t-esc="state.companyAddress"/></t>
+                <t t-if="state.companyPhone"> | Ph: <t t-esc="state.companyPhone"/></t>
+                <t t-if="state.companyEmail"> | Email: <t t-esc="state.companyEmail"/></t>
+                <t t-if="state.companyGstin"> | GSTIN: <t t-esc="state.companyGstin"/></t>
+            </p>
+            <hr class="my-2" style="border-top: 2px solid #000;"/>
+            <h3 class="font-weight-bold text-uppercase" style="font-family: Arial, sans-serif; font-size: 14pt; margin-top: 10px;"><t t-esc="reportName"/></h3>
+            <p class="text-muted small" style="font-family: Arial, sans-serif; font-size: 9pt;">Generated on: <t t-esc="currentDate"/></p>
+        </div>
+
+        <!-- Header Banner with Company details & Download Buttons -->
+        <div class="o_report_header_banner d-flex align-items-center justify-content-between p-3 bg-white border-bottom no-print">
+            <div class="d-flex align-items-center gap-3">
+                <div class="o_report_logo_wrap bg-primary text-white d-flex align-items-center justify-content-center rounded" style="width: 40px; height: 40px;">
+                    <i class="fa fa-building fa-lg"/>
+                </div>
+                <div>
+                    <h4 class="m-0 font-weight-bold text-dark" style="font-size: 14px;"><t t-esc="state.companyName"/></h4>
+                    <p class="m-0 text-muted small" style="font-size: 11px;">
+                        <t t-if="state.companyAddress"><t t-esc="state.companyAddress"/></t>
+                        <t t-if="state.companyGstin"> | GSTIN: <t t-esc="state.companyGstin"/></t>
+                    </p>
+                </div>
+            </div>
+            <div class="text-center">
+                <h3 class="m-0 font-weight-bold text-primary text-uppercase" style="font-size: 18px; letter-spacing: 0.5px;"><t t-esc="reportName"/></h3>
+            </div>
+            <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-success d-flex align-items-center gap-1" t-on-click="exportExcel" style="font-weight: 600; border-radius: 6px; padding: 6px 12px;">
+                    <i class="fa fa-file-excel-o"/> Download Excel
+                </button>
+                <button class="btn btn-sm btn-danger d-flex align-items-center gap-1" t-on-click="exportPDF" style="font-weight: 600; border-radius: 6px; padding: 6px 12px;">
+                    <i class="fa fa-file-pdf-o"/> Download PDF
+                </button>
+            </div>
+        </div>
+
+        <!-- Filter bar (matches screenshot exactly) -->
+        <div class="o_di_filter_bar d-flex align-items-center justify-content-between px-3 py-2 flex-wrap gap-2">
+            <div class="o_di_filter_info text-dark font-weight-bold d-flex align-items-center gap-1">
+                Filter By : Item older than 
+                <select class="o_di_days_select text-danger font-weight-bold border-0 bg-transparent" t-on-change="onDaysChange">
+                    <option value="30" t-att-selected="state.daysLimit === 30 ? 'selected' : undefined">30 Days</option>
+                    <option value="60" t-att-selected="state.daysLimit === 60 ? 'selected' : undefined">60 Days</option>
+                    <option value="90" t-att-selected="state.daysLimit === 90 ? 'selected' : undefined">90 Days</option>
+                    <option value="180" t-att-selected="state.daysLimit === 180 ? 'selected' : undefined">180 Days</option>
+                    <option value="365" t-att-selected="state.daysLimit === 365 ? 'selected' : undefined">365 Days</option>
+                </select>
+            </div>
+            
+            <!-- Search input -->
+            <div class="o_di_search_input_wrap d-flex align-items-center bg-white rounded px-2">
+                <i class="fa fa-search text-muted me-1"/>
+                <input type="text" class="border-0 bg-transparent text-dark" placeholder="Search Item/Code..." t-model="state.searchQuery"/>
+            </div>
+        </div>
+
+        <!-- Loading / Error / Empty States -->
+        <t t-if="state.loading">
+            <div class="o_di_state_wrap d-flex align-items-center justify-content-center bg-white flex-grow-1">
+                <i class="fa fa-spinner fa-spin fa-2x text-primary me-2"/>
+                <span class="fs-5 text-muted">Analyzing Inventory Age...</span>
+            </div>
+        </t>
+        <t t-elif="state.error">
+            <div class="alert alert-danger m-3" t-esc="state.error"/>
+        </t>
+        <t t-elif="filteredRows.length === 0 and !state.loading">
+            <div class="o_di_state_wrap d-flex flex-column align-items-center justify-content-center bg-white flex-grow-1">
+                <i class="fa fa-smile-o fa-3x text-success mb-2"/>
+                <p class="text-muted fs-5">No dead inventory items older than <t t-esc="state.daysLimit"/> days!</p>
+            </div>
+        </t>
+        <t t-else="">
+            <!-- Main Grid View -->
+            <div class="o_di_body flex-grow-1">
+                <div class="o_di_table_wrap">
+                    <table class="o_di_table">
+                        <thead>
+                            <tr class="o_di_thead">
+                                <th class="text-center" style="width: 55px;">Sr. No.</th>
+                                <th>Item Code</th>
+                                <th>Item Name</th>
+                                <th>Group Name</th>
+                                <th>Sub Group Name</th>
+                                <th class="text-end" style="width: 120px;">Stock</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="filteredRows" t-as="row" t-key="row.sr_no">
+                                <tr class="o_di_data_row">
+                                    <td class="text-center font-weight-bold text-muted"><t t-esc="row.sr_no"/></td>
+                                    <td class="o_di_item_code"><code><t t-esc="row.item_code"/></code></td>
+                                    <td class="o_di_item_name"><t t-esc="row.item_name"/></td>
+                                    <td><t t-esc="row.group_name"/></td>
+                                    <td><t t-esc="row.sub_group_name"/></td>
+                                    <td class="text-end font-weight-bold text-danger"><t t-esc="_fmt(row.stock, 0)"/></td>
+                                </tr>
+                            </t>
+                        </tbody>
+                        <!-- Grand Totals footer -->
+                        <tfoot>
+                            <tr class="o_di_total_row">
+                                <td colspan="5" class="text-end pe-3 font-weight-bold">Grand Total</td>
+                                <td class="text-end font-weight-bold text-danger"><t t-esc="_fmt(totalStock, 0)"/></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </t>
+
+    </div>
+</t>
+
+</templates>

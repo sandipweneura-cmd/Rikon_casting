@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- MTTR MTBF MTTF Report List View -->
+    <record id="view_casting_mttr_mtbf_report_list" model="ir.ui.view">
+        <field name="name">casting.mttr.mtbf.report.list</field>
+        <field name="model">casting.mttr.mtbf.report</field>
+        <field name="arch" type="xml">
+            <list string="MTTR MTBF MTTF Report" create="0" edit="0" delete="0">
+                <field name="sr_no" string="SrNo"/>
+                <field name="month" string="Month" widget="date"/>
+                <field name="total_bd_time" string="Total B.D. Time (min)" sum="Total B.D. Time"/>
+                <field name="bd_count" string="No Of B.D. Occurred" sum="Total B.D. Occurred"/>
+                <field name="total_productive_time" string="Total Productive Time (min)" sum="Total Productive Time"/>
+                <field name="mttr" string="MTTR"/>
+                <field name="mtbf" string="MTBF"/>
+                <field name="mttf" string="MTTF"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- MTTR MTBF MTTF Report Pivot View -->
+    <record id="view_casting_mttr_mtbf_report_pivot" model="ir.ui.view">
+        <field name="name">casting.mttr.mtbf.report.pivot</field>
+        <field name="model">casting.mttr.mtbf.report</field>
+        <field name="arch" type="xml">
+            <pivot string="MTTR MTBF MTTF Report">
+                <field name="month" type="row" interval="month"/>
+                <field name="total_bd_time" type="measure"/>
+                <field name="total_productive_time" type="measure"/>
+                <field name="mttr" type="measure"/>
+                <field name="mtbf" type="measure"/>
+                <field name="mttf" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- MTTR MTBF MTTF Report Graph View -->
+    <record id="view_casting_mttr_mtbf_report_graph" model="ir.ui.view">
+        <field name="name">casting.mttr.mtbf.report.graph</field>
+        <field name="model">casting.mttr.mtbf.report</field>
+        <field name="arch" type="xml">
+            <graph string="MTTR MTBF MTTF Report" type="bar">
+                <field name="month" interval="month"/>
+                <field name="mtbf" type="measure"/>
+                <field name="mttr" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- MTTR MTBF MTTF Report Search View -->
+    <record id="view_casting_mttr_mtbf_report_search" model="ir.ui.view">
+        <field name="name">casting.mttr.mtbf.report.search</field>
+        <field name="model">casting.mttr.mtbf.report</field>
+        <field name="arch" type="xml">
+            <search string="Search MTTR MTBF MTTF Report">
+                <field name="month"/>
+                <filter string="Month" name="group_by_month" context="{'group_by': 'month:month'}"/>
+            </search>
+        </field>
+    </record>
+</odoo>

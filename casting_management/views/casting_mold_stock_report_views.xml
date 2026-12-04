@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Mold Stock Breakup Report List View -->
+    <record id="view_casting_mold_stock_report_list" model="ir.ui.view">
+        <field name="name">casting.mold.stock.report.list</field>
+        <field name="model">casting.mold.stock.report</field>
+        <field name="arch" type="xml">
+            <list string="Mold Stock Breakup" create="false" edit="false" delete="false">
+                <field name="sr_no" string="Sr No"/>
+                <field name="pattern_code" string="Pattern Code"/>
+                <field name="opening_stock" string="Opening Stock"/>
+                <field name="mold_qty" string="Mold Qty" sum="Total Mold Qty"/>
+                <field name="poured_qty" string="Poured Qty" sum="Total Poured Qty"/>
+                <field name="rej_qty" string="Rej Qty" sum="Total Rej Qty"/>
+                <field name="closing_stock" string="Closing Stock" sum="Total Closing Stock"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Mold Stock Breakup Report Search View -->
+    <record id="view_casting_mold_stock_report_search" model="ir.ui.view">
+        <field name="name">casting.mold.stock.report.search</field>
+        <field name="model">casting.mold.stock.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Mold Stock">
+                <field name="pattern_code" string="Pattern Code"/>
+            </search>
+        </field>
+    </record>
+</odoo>

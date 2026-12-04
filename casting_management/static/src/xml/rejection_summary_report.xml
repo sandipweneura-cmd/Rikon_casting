@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+
+<t t-name="casting_management.RejectionSummaryReport">
+    <div class="o_rejection_summary_report" style="height:100%; overflow:auto; background:#f5f5f5;">
+
+        <!-- Print-only header -->
+        <div class="o_report_print_header d-none d-print-block w-100 mb-4 text-center">
+            <h2 class="m-0 font-weight-bold" style="font-family: Arial, sans-serif; font-size: 20pt; color: #111;"><t t-esc="state.companyName"/></h2>
+            <p class="m-0 text-muted" style="font-family: Arial, sans-serif; font-size: 10pt;">
+                <t t-if="state.companyAddress"><t t-esc="state.companyAddress"/></t>
+                <t t-if="state.companyPhone"> | Ph: <t t-esc="state.companyPhone"/></t>
+                <t t-if="state.companyEmail"> | Email: <t t-esc="state.companyEmail"/></t>
+                <t t-if="state.companyGstin"> | GSTIN: <t t-esc="state.companyGstin"/></t>
+            </p>
+            <hr class="my-2" style="border-top: 2px solid #000;"/>
+            <h3 class="font-weight-bold text-uppercase" style="font-family: Arial, sans-serif; font-size: 14pt; margin-top: 10px;"><t t-esc="reportName"/></h3>
+            <p class="text-muted small" style="font-family: Arial, sans-serif; font-size: 9pt;">Generated on: <t t-esc="currentDate"/></p>
+        </div>
+
+        <!-- Header Banner with Company details & Download Buttons -->
+        <div class="o_report_header_banner d-flex align-items-center justify-content-between p-3 bg-white border-bottom no-print">
+            <div class="d-flex align-items-center gap-3">
+                <div class="o_report_logo_wrap bg-primary text-white d-flex align-items-center justify-content-center rounded" style="width: 40px; height: 40px;">
+                    <i class="fa fa-building fa-lg"/>
+                </div>
+                <div>
+                    <h4 class="m-0 font-weight-bold text-dark" style="font-size: 14px;"><t t-esc="state.companyName"/></h4>
+                    <p class="m-0 text-muted small" style="font-size: 11px;">
+                        <t t-if="state.companyAddress"><t t-esc="state.companyAddress"/></t>
+                        <t t-if="state.companyGstin"> | GSTIN: <t t-esc="state.companyGstin"/></t>
+                    </p>
+                </div>
+            </div>
+            <div class="text-center">
+                <h3 class="m-0 font-weight-bold text-primary text-uppercase" style="font-size: 18px; letter-spacing: 0.5px;"><t t-esc="reportName"/></h3>
+            </div>
+            <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-success d-flex align-items-center gap-1" t-on-click="exportExcel" style="font-weight: 600; border-radius: 6px; padding: 6px 12px;">
+                    <i class="fa fa-file-excel-o"/> Download Excel
+                </button>
+                <button class="btn btn-sm btn-danger d-flex align-items-center gap-1" t-on-click="exportPDF" style="font-weight: 600; border-radius: 6px; padding: 6px 12px;">
+                    <i class="fa fa-file-pdf-o"/> Download PDF
+                </button>
+            </div>
+        </div>
+        <!-- Sub Header Info Bar -->
+        <div class="o_pr_filter_bar d-flex align-items-center justify-content-between px-3 py-2 flex-wrap gap-2" style="background: #1e40af; box-shadow: 0 4px 6px rgba(0,0,0,0.08); flex-shrink: 0; border-top: 1px solid rgba(255,255,255,0.15);">
+            <div class="text-white font-weight-bold">
+                Casting Rejection Analysis
+            </div>
+            <span class="text-white font-weight-bold">
+                <t t-if="state.loading">Loading…</t>
+                <t t-else="">
+                    <t t-esc="state.records.length"/> record(s)
+                </t>
+            </span>
+        </div>
+
+        <!-- Loading -->
+        <t t-if="state.loading">
+            <div style="display:flex; align-items:center; justify-content:center;
+                        height:200px; color:#6c757d; font-size:1rem;">
+                <span>Loading data…</span>
+            </div>
+        </t>
+
+        <!-- Table -->
+        <t t-else="">
+            <div style="padding:16px; overflow-x:auto;">
+                <table style="border-collapse:collapse; width:100%; min-width:1400px;
+                               background:#fff; border-radius:8px;
+                               box-shadow:0 1px 4px rgba(0,0,0,.1); font-size:.82rem;">
+
+                    <!-- Two-row grouped header -->
+                    <thead>
+                        <!-- Row 1: group labels -->
+                        <tr>
+                            <th rowspan="2"
+                                style="border:1px solid #ced4da; padding:8px 10px;
+                                       background:#2c3e50; color:#fff; text-align:center;
+                                       vertical-align:middle; white-space:nowrap;">
+                                Sr No
+                            </th>
+                            <th rowspan="2"
+                                style="border:1px solid #ced4da; padding:8px 10px;
+                                       background:#2c3e50; color:#fff; text-align:center;
+                                       vertical-align:middle; white-space:nowrap;">
+                                Heat No
+                            </th>
+                            <th rowspan="2"
+                                style="border:1px solid #ced4da; padding:8px 10px;
+                                       background:#2c3e50; color:#fff; text-align:center;
+                                       vertical-align:middle; white-space:nowrap;">
+                                Casting Name
+                            </th>
+                            <th rowspan="2"
+                                style="border:1px solid #ced4da; padding:8px 10px;
+                                       background:#2c3e50; color:#fff; text-align:center;
+                                       vertical-align:middle; white-space:nowrap;">
+                                Production Qty
+                            </th>
+                            <th rowspan="2"
+                                style="border:1px solid #ced4da; padding:8px 10px;
+                                       background:#2c3e50; color:#fff; text-align:center;
+                                       vertical-align:middle; white-space:nowrap;">
+                                Rej Qty
+                            </th>
+
+                            <!-- Rejection Reasons Header -->
+                            <th colspan="10"
+                                style="border:1px solid #ced4da; padding:8px 10px;
+                                       background:#1a6fa8; color:#fff; text-align:center;
+                                       font-weight:700; letter-spacing:.5px;">
+                                Rejection Reasons
+                            </th>
+                        </tr>
+
+                        <!-- Row 2: individual reason columns -->
+                        <tr>
+                            <th style="border:1px solid #ced4da; padding:6px 8px; background:#d0e8f7; text-align:center; white-space:nowrap;">Short Pouring</th>
+                            <th style="border:1px solid #ced4da; padding:6px 8px; background:#d0e8f7; text-align:center; white-space:nowrap;">Extra Metal</th>
+                            <th style="border:1px solid #ced4da; padding:6px 8px; background:#d0e8f7; text-align:center; white-space:nowrap;">Cold</th>
+                            <th style="border:1px solid #ced4da; padding:6px 8px; background:#d0e8f7; text-align:center; white-space:nowrap;">Blow Holes</th>
+                            <th style="border:1px solid #ced4da; padding:6px 8px; background:#d0e8f7; text-align:center; white-space:nowrap;">Scar</th>
+                            <th style="border:1px solid #ced4da; padding:6px 8px; background:#d0e8f7; text-align:center; white-space:nowrap;">Mould Shift</th>
+                            <th style="border:1px solid #ced4da; padding:6px 8px; background:#d0e8f7; text-align:center; white-space:nowrap;">Shrinkage</th>
+                            <th style="border:1px solid #ced4da; padding:6px 8px; background:#d0e8f7; text-align:center; white-space:nowrap;">Mould Leakage</th>
+                            <th style="border:1px solid #ced4da; padding:6px 8px; background:#d0e8f7; text-align:center; white-space:nowrap;">Fettling Damage</th>
+                            <th style="border:1px solid #ced4da; padding:6px 8px; background:#d0e8f7; text-align:center; white-space:nowrap;">Extra Metal On Core Area</th>
+                        </tr>
+                    </thead>
+
+                    <!-- Data rows -->
+                    <tbody>
+                        <t t-if="state.records.length === 0">
+                            <tr>
+                                <td colspan="15"
+                                    style="text-align:center; padding:30px; color:#6c757d; font-style:italic;">
+                                    No records found.
+                                </td>
+                            </tr>
+                        </t>
+                        <t t-foreach="state.records" t-as="rec" t-key="rec.id">
+                            <tr t-att-style="rec_index % 2 === 0 ? 'background:#fff;' : 'background:#f9f9f9;'">
+                                <td style="border:1px solid #dee2e6; padding:6px 10px; text-align:center;">
+                                    <t t-esc="rec_index + 1"/>
+                                </td>
+                                <td style="border:1px solid #dee2e6; padding:6px 10px; white-space:nowrap;">
+                                    <t t-esc="getName(rec.heat_no_id)"/>
+                                </td>
+                                <td style="border:1px solid #dee2e6; padding:6px 10px; white-space:nowrap;">
+                                    <t t-esc="getName(rec.casting_id)"/>
+                                </td>
+                                <td style="border:1px solid #dee2e6; padding:6px 10px; text-align:right;">
+                                    <t t-esc="fmt(rec.production_qty)"/>
+                                </td>
+                                <td style="border:1px solid #dee2e6; padding:6px 10px; text-align:right; font-weight:700; color:#c0392b;">
+                                    <t t-esc="fmt(rec.total_rej_qty)"/>
+                                </td>
+                                <!-- Reasons columns -->
+                                <td style="border:1px solid #dee2e6; padding:6px 8px; text-align:right; color: #2980b9;"><t t-esc="fmt(rec.short_pouring)"/></td>
+                                <td style="border:1px solid #dee2e6; padding:6px 8px; text-align:right; color: #2980b9;"><t t-esc="fmt(rec.extra_metal)"/></td>
+                                <td style="border:1px solid #dee2e6; padding:6px 8px; text-align:right; color: #2980b9;"><t t-esc="fmt(rec.cold)"/></td>
+                                <td style="border:1px solid #dee2e6; padding:6px 8px; text-align:right; color: #2980b9;"><t t-esc="fmt(rec.blow_holes)"/></td>
+                                <td style="border:1px solid #dee2e6; padding:6px 8px; text-align:right; color: #2980b9;"><t t-esc="fmt(rec.scar)"/></td>
+                                <td style="border:1px solid #dee2e6; padding:6px 8px; text-align:right; color: #2980b9;"><t t-esc="fmt(rec.mould_shift)"/></td>
+                                <td style="border:1px solid #dee2e6; padding:6px 8px; text-align:right; color: #2980b9;"><t t-esc="fmt(rec.shrinkage)"/></td>
+                                <td style="border:1px solid #dee2e6; padding:6px 8px; text-align:right; color: #2980b9;"><t t-esc="fmt(rec.mould_leakage)"/></td>
+                                <td style="border:1px solid #dee2e6; padding:6px 8px; text-align:right; color: #2980b9;"><t t-esc="fmt(rec.fettling_damage)"/></td>
+                                <td style="border:1px solid #dee2e6; padding:6px 8px; text-align:right; color: #2980b9;"><t t-esc="fmt(rec.extra_metal_on_core_area)"/></td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+
+    </div>
+</t>
+
+</templates>

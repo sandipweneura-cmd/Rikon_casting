@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Core Required For Production List View -->
+    <record id="view_casting_core_required_report_list" model="ir.ui.view">
+        <field name="name">casting.core.required.report.list</field>
+        <field name="model">casting.core.required.report</field>
+        <field name="arch" type="xml">
+            <list string="Core Required For Production" create="false" edit="false" delete="false">
+                <field name="sr_no" string="Sr No"/>
+                <field name="pattern_code" string="Pattern Code"/>
+                <field name="corebox_name" string="CoreBox Name"/>
+                <field name="casting_code" string="Casting Code"/>
+                <field name="casting_tmpl_id" string="Casting Name"/>
+                <field name="machine_id" string="Machine Name"/>
+                <field name="sand_type_id" string="Core Sand"/>
+                <field name="casting_plan_qty" string="Casting Plan Qty" sum="Total Plan Qty"/>
+                <field name="required_core" string="Required Core" sum="Total Required Core"/>
+                <field name="available_core" string="Available Core" sum="Total Available Core"/>
+                <field name="core_to_produce" string="Core To Produce" sum="Total Core to Produce"/>
+                <field name="required_shots" string="Required Shots" sum="Total Required Shots"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Core Required For Production Search View -->
+    <record id="view_casting_core_required_report_search" model="ir.ui.view">
+        <field name="name">casting.core.required.report.search</field>
+        <field name="model">casting.core.required.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Core Requirements">
+                <field name="pattern_code" string="Pattern Code"/>
+                <field name="corebox_name" string="CoreBox Name"/>
+                <field name="casting_code" string="Casting Code"/>
+                <field name="casting_tmpl_id" string="Casting Name"/>
+            </search>
+        </field>
+    </record>
+</odoo>

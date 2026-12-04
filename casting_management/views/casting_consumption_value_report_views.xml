@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Consumption Report Value Wise List View -->
+    <record id="view_casting_consumption_value_report_list" model="ir.ui.view">
+        <field name="name">casting.consumption.value.report.list</field>
+        <field name="model">casting.consumption.value.report</field>
+        <field name="arch" type="xml">
+            <list string="Consumption Report Value Wise" create="false" edit="false" delete="false">
+                <field name="sr_no" string="Sr No"/>
+                <field name="group_id" string="Group Name"/>
+                <field name="sub_group_id" string="Sub Group Name"/>
+                <field name="product_tmpl_id" string="Item Name"/>
+                <field name="quantity" string="Quantity" sum="Total Quantity"/>
+                <field name="uom_id" string="UOM"/>
+                <field name="rate" string="Rate"/>
+                <field name="total_rate" string="Total Rate" sum="Total Value"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Consumption Report Value Wise Search View -->
+    <record id="view_casting_consumption_value_report_search" model="ir.ui.view">
+        <field name="name">casting.consumption.value.report.search</field>
+        <field name="model">casting.consumption.value.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Consumption">
+                <field name="group_id" string="Group Name"/>
+                <field name="sub_group_id" string="Sub Group Name"/>
+                <field name="product_tmpl_id" string="Item Name"/>
+                <group>
+                    <filter string="Group Name" name="group_by_group" context="{'group_by': 'group_id'}"/>
+                    <filter string="Sub Group Name" name="group_by_sub_group" context="{'group_by': 'sub_group_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ==================== LADLE TYPE MASTER ==================== -->
+    <record id="view_casting_ladle_type_list" model="ir.ui.view">
+        <field name="name">casting.ladle.type.list</field>
+        <field name="model">casting.ladle.type</field>
+        <field name="arch" type="xml">
+            <list string="Ladle Types">
+                <field name="name" string="Ladle Type"/>
+                <button name="action_delete_record" type="object" string="DELETE" class="btn btn-link text-danger" confirm="Are you sure you want to delete this type?"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ==================== LADLE MASTER ==================== -->
+
+    <!-- Search View -->
+    <record id="view_casting_ladle_master_search" model="ir.ui.view">
+        <field name="name">casting.ladle.master.search</field>
+        <field name="model">casting.ladle.master</field>
+        <field name="arch" type="xml">
+            <search string="Ladle Master Search">
+                <field name="code" string="Ladle Code"/>
+                <field name="name" string="Ladle Name"/>
+                <field name="type_id" string="Type"/>
+                <group>
+                    <filter string="Type" name="group_by_type" context="{'group_by': 'type_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- List View -->
+    <record id="view_casting_ladle_master_list" model="ir.ui.view">
+        <field name="name">casting.ladle.master.list</field>
+        <field name="model">casting.ladle.master</field>
+        <field name="arch" type="xml">
+            <list string="Ladle Master">
+                <field name="code" string="Ladle Code"/>
+                <field name="name" string="Ladle Name"/>
+                <field name="max_cap" string="Max Cap(KG)"/>
+                <field name="type_id" string="Type"/>
+                <field name="remarks" string="Remarks"/>
+                <field name="life_of_lining" string="Life Of Lining"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_casting_ladle_master_form" model="ir.ui.view">
+        <field name="name">casting.ladle.master.form</field>
+        <field name="model">casting.ladle.master</field>
+        <field name="arch" type="xml">
+            <form string="Ladle Master">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Ladle Master</h1>
+                    </div>
+                    <div class="row">
+                        <!-- Left Column -->
+                        <div class="col-md-6">
+                            <group>
+                                <field name="code" placeholder="e.g. TL-9" required="1"/>
+                                <field name="name" placeholder="e.g. TREATMENT LADLE 9" required="1"/>
+                                <field name="max_cap" required="1"/>
+                                <field name="life_of_lining"/>
+                            </group>
+                        </div>
+                        <!-- Right Column -->
+                        <div class="col-md-6">
+                            <group>
+                                <field name="type_id" options="{'no_quick_create': False}"/>
+                                <field name="remarks" placeholder="Add remarks..."/>
+                            </group>
+                        </div>
+                    </div>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_casting_ladle_master" model="ir.actions.act_window">
+        <field name="name">Ladle Master</field>
+        <field name="res_model">casting.ladle.master</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_casting_ladle_master_search"/>
+    </record>
+
+</odoo>

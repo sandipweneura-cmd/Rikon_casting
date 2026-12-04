@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Supplier Evaluation Report List View -->
+    <record id="view_casting_supplier_evaluation_report_list" model="ir.ui.view">
+        <field name="name">casting.supplier.evaluation.report.list</field>
+        <field name="model">casting.supplier.evaluation.report</field>
+        <field name="arch" type="xml">
+            <list string="Evaluation Report" create="false" edit="false" delete="false">
+                <field name="sr_no" string="SrNo"/>
+                <field name="partner_id" string="Supplier Name"/>
+                <field name="delivery_marks" string="DeliveryMarks"/>
+                <field name="quality_marks" string="QualityMarks"/>
+                <field name="price_marks" string="PriceMarks"/>
+                <field name="total_marks" string="TotalMarks"/>
+                <field name="rank" string="Rank"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Supplier Evaluation Report Search View -->
+    <record id="view_casting_supplier_evaluation_report_search" model="ir.ui.view">
+        <field name="name">casting.supplier.evaluation.report.search</field>
+        <field name="model">casting.supplier.evaluation.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Evaluation Report">
+                <field name="partner_id" string="Supplier Name"/>
+                <field name="rank" string="Rank"/>
+                <filter string="Rank" name="group_by_rank" context="{'group_by': 'rank'}"/>
+            </search>
+        </field>
+    </record>
+</odoo>

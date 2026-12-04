@@ -1,0 +1,51 @@
+/* Chemical / Mechanical / Micro Reading Table Custom Styling */
+
+/* Compact table cell padding to ensure column headers (Achieved) fit cleanly without truncation */
+.o_notebook .row .col-md-4 .o_field_widget .table th,
+.o_notebook .row .col-md-4 .o_field_widget .table td,
+.o_notebook .row .col-md-4 .o_list_renderer .table th,
+.o_notebook .row .col-md-4 .o_list_renderer .table td {
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+    font-size: 12px !important;
+}
+
+/* Set specific narrow width, bold weight, and prominent font size for status arrow column */
+.o_notebook .row .col-md-4 .o_list_renderer .table th:last-child,
+.o_notebook .row .col-md-4 .o_list_renderer .table td:last-child,
+.o_notebook .row .col-md-4 .o_list_renderer .table td[name="status_arrow"] {
+    width: 22px !important;
+    text-align: center !important;
+    font-weight: 900 !important;
+    font-size: 14px !important;
+}
+
+/* Below Min (Down ↓) -> RED Box Highlight ONLY for Achieved Column */
+.o_list_table td[name="achieved_val"].text-danger,
+.o_list_table td[name="achieved_val"][decoration-danger="is_below_min"] {
+    background-color: #ff4d4d !important;
+    color: #ffffff !important;
+    font-weight: bold !important;
+}
+
+.o_list_table td[name="achieved_val"].text-danger input,
+.o_list_table td[name="achieved_val"][decoration-danger="is_below_min"] input {
+    background-color: #ff4d4d !important;
+    color: #ffffff !important;
+    font-weight: bold !important;
+}
+
+/* Above Max (Up ↑) -> GREEN Box Highlight ONLY for Achieved Column */
+.o_list_table td[name="achieved_val"].text-success,
+.o_list_table td[name="achieved_val"][decoration-success="is_above_max"] {
+    background-color: #28a745 !important;
+    color: #ffffff !important;
+    font-weight: bold !important;
+}
+
+.o_list_table td[name="achieved_val"].text-success input,
+.o_list_table td[name="achieved_val"][decoration-success="is_above_max"] input {
+    background-color: #28a745 !important;
+    color: #ffffff !important;
+    font-weight: bold !important;
+}

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Breakdown Report List View -->
+    <record id="view_casting_breakdown_report_list" model="ir.ui.view">
+        <field name="name">casting.breakdown.report.list</field>
+        <field name="model">casting.breakdown.report</field>
+        <field name="arch" type="xml">
+            <list string="Breakdown Report" create="0" edit="0" delete="0">
+                <field name="sr_no" string="SrNo"/>
+                <field name="month" string="Month" widget="date"/>
+                <field name="total_bd_time" string="Total B.D. Time (min)" sum="Total B.D. Time"/>
+                <field name="total_productive_time" string="Total Productive Time (min)" sum="Total Productive Time"/>
+                <field name="breakdown_rate" string="Breakdown (%)"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Breakdown Report Pivot View -->
+    <record id="view_casting_breakdown_report_pivot" model="ir.ui.view">
+        <field name="name">casting.breakdown.report.pivot</field>
+        <field name="model">casting.breakdown.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Breakdown Report">
+                <field name="month" type="row" interval="month"/>
+                <field name="total_bd_time" type="measure"/>
+                <field name="total_productive_time" type="measure"/>
+                <field name="breakdown_rate" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Breakdown Report Graph View -->
+    <record id="view_casting_breakdown_report_graph" model="ir.ui.view">
+        <field name="name">casting.breakdown.report.graph</field>
+        <field name="model">casting.breakdown.report</field>
+        <field name="arch" type="xml">
+            <graph string="Breakdown Report" type="bar">
+                <field name="month" interval="month"/>
+                <field name="breakdown_rate" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Breakdown Report Search View -->
+    <record id="view_casting_breakdown_report_search" model="ir.ui.view">
+        <field name="name">casting.breakdown.report.search</field>
+        <field name="model">casting.breakdown.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Breakdown Report">
+                <field name="month"/>
+                <filter string="Month" name="group_by_month" context="{'group_by': 'month:month'}"/>
+            </search>
+        </field>
+    </record>
+</odoo>

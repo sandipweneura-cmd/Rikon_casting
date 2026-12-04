@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Component Create popup action -->
+    <record id="action_casting_component_create_popup" model="ir.actions.act_window">
+        <field name="name">Component Master</field>
+        <field name="res_model">casting.component</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Component List/Form Action -->
+    <record id="action_casting_component_form_view" model="ir.actions.act_window">
+        <field name="name">Component Master</field>
+        <field name="res_model">casting.component</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Component List View -->
+    <record id="view_casting_component_list" model="ir.ui.view">
+        <field name="name">casting.component.list</field>
+        <field name="model">casting.component</field>
+        <field name="arch" type="xml">
+            <list string="Components" editable="bottom">
+                <field name="code" string="Component Code"/>
+                <field name="name" string="Component"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Component Form View (Popups & Main Form) -->
+    <record id="view_casting_component_form" model="ir.ui.view">
+        <field name="name">casting.component.form</field>
+        <field name="model">casting.component</field>
+        <field name="arch" type="xml">
+            <form string="Component Master">
+                <sheet>
+<!--                    <div class="oe_button_box" name="button_box">-->
+<!--                        <button name="action_view_registers" type="object" class="oe_stat_button" icon="fa-list-alt" string="Register"/>-->
+<!--                    </div>-->
+                    <div class="oe_title">
+                        <h1>Component Master</h1>
+                    </div>
+                    <group style="max-width: 500px;">
+                        <field name="code" string="Component Code"/>
+                        <field name="name" string="Component"/>
+                    </group>
+                    
+                    <!-- Grid of all existing components at the bottom of the form -->
+                    <separator string="Components List"/>
+                    <field name="all_component_ids" readonly="1" nolabel="1">
+                        <list create="false" delete="false" edit="false">
+                            <field name="code" string="Component Code"/>
+                            <field name="name" string="Component"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+</odoo>

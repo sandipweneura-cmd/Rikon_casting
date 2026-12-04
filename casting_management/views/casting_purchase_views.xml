@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_order_form_inherit_casting" model="ir.ui.view">
+        <field name="name">purchase.order.form.inherit.casting</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Add PO Type selection field in the header group -->
+            <xpath expr="//field[@name='partner_id']" position="before">
+                <field name="po_type" required="1"/>
+            </xpath>
+
+            <!-- Rename Products page to Item Detail and hide it if PO Type is not Purchase Order -->
+            <xpath expr="//notebook/page[@name='products']" position="attributes">
+                <attribute name="string">Item Detail</attribute>
+                <attribute name="invisible">po_type != 'purchase'</attribute>
+            </xpath>
+
+            <!-- Filter standard order_line to only show non-casting products in Item Detail -->
+            <xpath expr="//notebook/page[@name='products']/field[@name='order_line']" position="attributes">
+                <attribute name="domain">[('casting_ok', '=', False), ('pattern_ok', '=', False), ('is_service', '=', False)]</attribute>
+            </xpath>
+
+            <!-- Customize the tree view inside Item Detail -->
+            <xpath expr="//notebook/page[@name='products']/field[@name='order_line']/list/field[@name='product_qty']" position="attributes">
+                <attribute name="string">Required Qty</attribute>
+                <attribute name="widget">min_qty_confirm</attribute>
+            </xpath>
+            <xpath expr="//notebook/page[@name='products']/field[@name='order_line']/list/field[@name='product_qty']" position="after">
+                <field name="min_order_qty" column_invisible="1"/>
+                <field name="casting_ok" column_invisible="1"/>
+                <field name="pattern_ok" column_invisible="1"/>
+                <field name="is_service" column_invisible="1"/>
+            </xpath>
+            <xpath expr="//notebook/page[@name='products']/field[@name='order_line']/list/field[@name='price_unit']" position="attributes">
+                <attribute name="string">Rates</attribute>
+            </xpath>
+            <xpath expr="//notebook/page[@name='products']/field[@name='order_line']/list/field[@name='price_unit']" position="after">
+                <field name="discount" string="Discount (%)"/>
+            </xpath>
+            <xpath expr="//notebook/page[@name='products']/field[@name='order_line']/list/field[@name='price_subtotal']" position="attributes">
+                <attribute name="string">Amount</attribute>
+            </xpath>
+            <xpath expr="//notebook/page[@name='products']/field[@name='order_line']/list/field[@name='price_subtotal']" position="after">
+                <field name="tc_require" string="TC Require"/>
+                <field name="tolerance_type" string="Tolerance Type"/>
+                <field name="tolerance_value" string="Tolerance Value"/>
+                <field name="tolerance_unit" string="Tolerance Unit"/>
+            </xpath>
+
+            <!-- Add Casting Purchase Page, Pattern Order Page, Other Detail Page and Tax Calculation Page -->
+            <xpath expr="//notebook/page[@name='products']" position="after">
+                <page string="Casting Purchase" name="casting_purchase" invisible="po_type != 'purchase'">
+                    <field name="order_line" mode="list,kanban" context="{'default_display_type': False}" domain="[('casting_ok', '=', True)]">
+                        <list string="Casting Purchase Lines" editable="bottom">
+                            <field name="product_id" string="Casting Name" domain="[('casting_ok', '=', True)]" context="{'partner_id': parent.partner_id, 'quantity': product_qty, 'uom': product_uom_id, 'company_id': parent.company_id}"/>
+                            <field name="product_id" string="Casting Code" readonly="1" force_save="1"/>
+                            <field name="metal_grade_id" string="Metal Grade"/>
+                            <field name="cond_of_supply" string="Cond. of Supply"/>
+                            <field name="drawing_no" string="DWG No"/>
+                            <field name="casting_weight" string="Casting wt/pc (KG)"/>
+                            <field name="product_qty" string="Order Qty" widget="min_qty_confirm"/>
+                            <field name="min_order_qty" column_invisible="1"/>
+                            <field name="casting_ok" column_invisible="1"/>
+                            <field name="pattern_ok" column_invisible="1"/>
+                            <field name="is_service" column_invisible="1"/>
+                            <field name="product_uom_id" string="UOM" groups="uom.group_uom"/>
+                            <field name="price_unit" string="Purchase Rates"/>
+                            <field name="total_weight" string="Total Weight" readonly="1" force_save="1"/>
+                            <field name="price_subtotal" string="Amount"/>
+                            <field name="date_planned" string="Delivery Date"/>
+                            <field name="tc_require" string="TC Require"/>
+                            <field name="tolerance_type" string="Tolerance Type"/>
+                            <field name="tolerance_value" string="Tolerance Value"/>
+                            <field name="tolerance_unit" string="Tolerance Unit"/>
+                            <field name="sp_requirement" string="Sp.Requirement"/>
+                        </list>
+                    </field>
+                </page>
+
+                <page string="Pattern Order" name="pattern_order" invisible="po_type != 'pattern'">
+                    <field name="order_line" mode="list,kanban" context="{'default_display_type': False}" domain="[('pattern_ok', '=', True)]">
+                        <list string="Pattern Order Lines" editable="bottom">
+                            <field name="pattern_type" widget="radio" options="{'horizontal': true}"/>
+                            <field name="product_id" string="Pattern Name" domain="[('pattern_ok', '=', True)]" context="{'partner_id': parent.partner_id, 'quantity': product_qty, 'uom': product_uom_id, 'company_id': parent.company_id}"/>
+                            <field name="product_id" string="Pattern Code" readonly="1" force_save="1"/>
+                            <field name="product_qty" string="Required Qty" widget="min_qty_confirm"/>
+                            <field name="min_order_qty" column_invisible="1"/>
+                            <field name="casting_ok" column_invisible="1"/>
+                            <field name="pattern_ok" column_invisible="1"/>
+                            <field name="is_service" column_invisible="1"/>
+                            <field name="product_uom_id" string="UOM" groups="uom.group_uom"/>
+                            <field name="price_unit" string="Purchase Rates"/>
+                            <field name="price_subtotal" string="Amount"/>
+                            <field name="date_planned" string="Delivery Date"/>
+                            <field name="pattern_to_be_mounted"/>
+                            <field name="name" string="Description"/>
+                        </list>
+                        <form string="Pattern Order Details">
+                            <group>
+                                <group>
+                                    <field name="pattern_type" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="product_id" domain="[('pattern_ok', '=', True)]" context="{'partner_id': parent.partner_id, 'quantity': product_qty, 'uom': product_uom_id, 'company_id': parent.company_id}"/>
+                                    <field name="product_qty" widget="min_qty_confirm"/>
+                                    <field name="min_order_qty" invisible="1"/>
+                                    <field name="casting_ok" invisible="1"/>
+                                    <field name="pattern_ok" invisible="1"/>
+                                    <field name="is_service" invisible="1"/>
+                                    <field name="price_unit"/>
+                                </group>
+                                <group>
+                                    <field name="product_uom_id"/>
+                                    <field name="date_planned"/>
+                                    <field name="pattern_to_be_mounted"/>
+                                    <field name="name"/>
+                                </group>
+                            </group>
+                            <notebook>
+                                <page string="Core Details" name="core_details">
+                                    <field name="pattern_core_ids">
+                                        <list string="Core Details" editable="bottom">
+                                            <field name="core_box_name"/>
+                                            <field name="qty"/>
+                                            <field name="price_unit"/>
+                                            <field name="uom_id"/>
+                                            <field name="date_planned"/>
+                                            <field name="amount"/>
+                                            <field name="igst_rate"/>
+                                            <field name="cgst_rate"/>
+                                            <field name="sgst_rate"/>
+                                        </list>
+                                    </field>
+                                </page>
+                            </notebook>
+                        </form>
+                    </field>
+                </page>
+
+                <page string="Job Order" name="job_order" invisible="po_type != 'jobwork'">
+                    <field name="order_line" mode="list,kanban" context="{'default_display_type': False}" domain="[('casting_ok', '=', True)]">
+                        <list string="Job Order Lines" editable="bottom">
+                            <field name="product_id" string="Casting Name" domain="[('casting_ok', '=', True)]" context="{'partner_id': parent.partner_id, 'quantity': product_qty, 'uom': product_uom_id, 'company_id': parent.company_id}"/>
+                            <field name="product_code" string="Casting Code" readonly="1" force_save="1"/>
+                            <field name="metal_grade_id" string="Metal"/>
+                            <field name="process_id" string="Process Name"/>
+                            <field name="return_as_product_id" string="Return As" domain="[('casting_ok', '=', True)]"/>
+                            <field name="casting_weight" string="Approx weight"/>
+                            <field name="product_qty" string="Order Qty" widget="min_qty_confirm"/>
+                            <field name="product_uom_id" string="UOM" groups="uom.group_uom"/>
+                            <field name="price_unit" string="Purchase Rates"/>
+                            <field name="price_subtotal" string="Amount"/>
+                            <field name="date_planned" string="Delivery Date"/>
+                            <field name="insp_required" string="Insp. Required?"/>
+                            <field name="min_order_qty" column_invisible="1"/>
+                            <field name="casting_ok" column_invisible="1"/>
+                            <field name="pattern_ok" column_invisible="1"/>
+                            <field name="is_service" column_invisible="1"/>
+                        </list>
+                    </field>
+                </page>
+
+                <page string="Service Items" name="service_items" invisible="po_type != 'service'">
+                    <field name="order_line" mode="list,kanban" context="{'default_display_type': False}" domain="[('is_service', '=', True)]">
+                        <list string="Service Item Lines" editable="bottom">
+                            <field name="product_code" string="Service No" readonly="1" force_save="1"/>
+                            <field name="product_id" string="Service Item" domain="[('type', '=', 'service')]" context="{'partner_id': parent.partner_id, 'quantity': product_qty, 'uom': product_uom_id, 'company_id': parent.company_id}"/>
+                            <field name="service_item_type" string="Item Type"/>
+                            <field name="name" string="Description"/>
+                            <field name="product_qty" string="Qty" widget="min_qty_confirm"/>
+                            <field name="price_unit" string="Rate"/>
+                            <field name="product_uom_id" string="UOM" groups="uom.group_uom"/>
+                            <field name="price_subtotal" string="Total Amount"/>
+                            <field name="date_planned" string="Delivery Date"/>
+                            <field name="hsn_code" string="HSN Code"/>
+                            <field name="tax_ids" widget="many2many_tags" string="Taxes" context="{'default_type_tax_use': 'purchase', 'search_view_ref': 'account.view_account_tax_search'}" options="{'no_create': True}"/>
+                            <field name="min_order_qty" column_invisible="1"/>
+                            <field name="casting_ok" column_invisible="1"/>
+                            <field name="pattern_ok" column_invisible="1"/>
+                            <field name="is_service" column_invisible="1"/>
+                        </list>
+                    </field>
+                </page>
+
+                <page string="Other Detail" name="other_detail">
+                    <group>
+                        <group string="Instructions">
+                            <field name="packaging_instruction" placeholder="Packaging instruction..."/>
+                            <field name="forwarding_instruction" placeholder="Forwarding instruction..."/>
+                            <field name="delivery_instruction" placeholder="Delivery details..."/>
+                            <field name="mode_of_dispatch"/>
+                            <field name="freight_pay_type"/>
+                        </group>
+                        <group string="Terms &amp; Insurance">
+                            <field name="insurance_instruction" placeholder="Insurance details..."/>
+                            <field name="inspection_instruction" placeholder="Inspection details..."/>
+                            <field name="payment_terms_detail" placeholder="Payment terms..."/>
+                            <field name="remarks_po" placeholder="Remarks..."/>
+                        </group>
+                    </group>
+                </page>
+
+                <page string="Tax Calculation" name="tax_calculation">
+                    <group>
+                        <group string="Tax Configuration">
+                            <field name="tax_template"/>
+                            <field name="amount_tax_reverse_charge"/>
+                            <field name="is_sez"/>
+                        </group>
+                        <group string="Amounts &amp; Calculations">
+                            <field name="amount_untaxed" string="Grand Total"/>
+                            <field name="hundi_discount"/>
+                            <field name="pf_charges"/>
+                            <field name="freight_charges"/>
+                            <label for="input_sgst_rate" string="INPUT SGST"/>
+                            <div class="o_row">
+                                <field name="input_sgst_rate" class="oe_inline"/> % — Amount: 
+                                <field name="input_sgst_amount" class="oe_inline"/>
+                            </div>
+                            <label for="input_cgst_rate" string="INPUT CGST"/>
+                            <div class="o_row">
+                                <field name="input_cgst_rate" class="oe_inline"/> % — Amount: 
+                                <field name="input_cgst_amount" class="oe_inline"/>
+                            </div>
+                            <label for="input_igst_rate" string="INPUT IGST"/>
+                            <div class="o_row">
+                                <field name="input_igst_rate" class="oe_inline"/> % — Amount: 
+                                <field name="input_igst_amount" class="oe_inline"/>
+                            </div>
+                            <field name="sgst_on_apc"/>
+                            <field name="cgst_on_apc"/>
+                            <field name="igst_on_apc"/>
+                            <field name="additional_duty"/>
+                            <field name="tcs_charges"/>
+                            <field name="tds_charges"/>
+                            <field name="rounded_value"/>
+                            <field name="amount_total" string="Net Amount" class="oe_subtotal_footer_separator"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

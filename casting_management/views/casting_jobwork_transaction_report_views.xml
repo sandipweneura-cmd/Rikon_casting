@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Casting Transaction For Jobwork List View -->
+    <record id="view_casting_jobwork_transaction_report_list" model="ir.ui.view">
+        <field name="name">casting.jobwork.transaction.report.list</field>
+        <field name="model">casting.jobwork.transaction.report</field>
+        <field name="arch" type="xml">
+            <list string="Casting Transaction For Jobwork" create="0" edit="0" delete="0">
+                <field name="date"/>
+                <field name="issue_challan"/>
+                <field name="supplier_name"/>
+                <field name="process_name"/>
+                <field name="receive_challan_no"/>
+                <field name="opening_stock" sum="Total Opening Stock"/>
+                <field name="jo_qty" sum="Total JO Qty"/>
+                <field name="perpc_rate"/>
+                <field name="total_value" sum="Total Value"/>
+                <field name="cgst_amount" sum="Total CGST"/>
+                <field name="sgst_amount" sum="Total SGST"/>
+                <field name="igst_amount" sum="Total IGST"/>
+                <field name="total_amount" sum="Total Amount"/>
+                <field name="total_qty" sum="Total Qty"/>
+                <field name="inward_qty" sum="Total Inward Qty"/>
+                <field name="ok_qty" sum="Total OK Qty"/>
+                <field name="as_it_is_return" sum="Total As It is Return"/>
+                <field name="casting_defect" sum="Total Casting Defect"/>
+                <field name="machining_defect" sum="Total Machining Defect"/>
+                <field name="rework_qty" sum="Total ReWork Qty"/>
+                <field name="balance" sum="Total Balance"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Casting Transaction For Jobwork Search View -->
+    <record id="view_casting_jobwork_transaction_report_search" model="ir.ui.view">
+        <field name="name">casting.jobwork.transaction.report.search</field>
+        <field name="model">casting.jobwork.transaction.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Casting Transaction For Jobwork">
+                <field name="supplier_name"/>
+                <field name="issue_challan"/>
+                <field name="receive_challan_no"/>
+                <field name="process_name"/>
+                <filter string="Supplier" name="group_by_supplier" context="{'group_by': 'supplier_name'}"/>
+                <filter string="Process" name="group_by_process" context="{'group_by': 'process_name'}"/>
+                <filter string="Date" name="group_by_date" context="{'group_by': 'date'}"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Casting Transaction For Jobwork Action -->
+    <record id="action_jobwork_casting_transaction_report" model="ir.actions.act_window">
+        <field name="name">Casting Transaction For Jobwork</field>
+        <field name="res_model">casting.jobwork.transaction.report</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="search_view_id" ref="view_casting_jobwork_transaction_report_search"/>
+    </record>
+</odoo>

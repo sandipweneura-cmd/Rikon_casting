@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Casting Dispatch Report List View -->
+    <record id="view_casting_dispatch_report_list" model="ir.ui.view">
+        <field name="name">casting.dispatch.report.list</field>
+        <field name="model">casting.dispatch.report</field>
+        <field name="arch" type="xml">
+            <list string="Casting Dispatch Report" create="0" edit="0" delete="0">
+                <field name="customer_name"/>
+                <field name="invoice_no"/>
+                <field name="dispatch_date"/>
+                <field name="casting_code"/>
+                <field name="casting_name"/>
+                <field name="drawing_no"/>
+                <field name="metal_name"/>
+                <field name="heat_no"/>
+                <field name="production_date"/>
+                <field name="dispatch_qty" sum="Total Dispatch Qty"/>
+                <field name="weight" sum="Total Weight"/>
+                <field name="customer_order_no"/>
+                <field name="order_date"/>
+                <field name="oa_no"/>
+                <field name="received_date"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Casting Dispatch Report Search View -->
+    <record id="view_casting_dispatch_report_search" model="ir.ui.view">
+        <field name="name">casting.dispatch.report.search</field>
+        <field name="model">casting.dispatch.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Casting Dispatch Report">
+                <field name="customer_name"/>
+                <field name="invoice_no"/>
+                <field name="casting_code"/>
+                <field name="casting_name"/>
+                <field name="heat_no"/>
+                <field name="customer_order_no"/>
+                <field name="oa_no"/>
+                <filter string="Customer" name="group_by_customer" context="{'group_by': 'customer_name'}"/>
+                <filter string="Dispatch Date" name="group_by_dispatch_date" context="{'group_by': 'dispatch_date'}"/>
+                <filter string="Metal" name="group_by_metal" context="{'group_by': 'metal_name'}"/>
+            </search>
+        </field>
+    </record>
+</odoo>

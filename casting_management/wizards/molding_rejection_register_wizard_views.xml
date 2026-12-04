@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_molding_rejection_register_wizard_form" model="ir.ui.view">
+        <field name="name">molding.rejection.register.wizard.form</field>
+        <field name="model">molding.rejection.register.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Register">
+                <sheet>
+                    <group string="Filters">
+                        <group>
+                            <field name="from_date"/>
+                            <field name="molder_id" options="{'no_create': True, 'no_open': True}"/>
+                        </group>
+                        <group>
+                            <field name="to_date"/>
+                            <field name="shift_id" options="{'no_create': True, 'no_open': True}"/>
+                        </group>
+                        <group colspan="2">
+                            <button name="action_search" string="Search" type="object" class="btn-primary"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Molding Entries">
+                            <field name="line_ids" nolabel="1">
+                                <list editable="bottom" create="0" delete="0">
+                                    <field name="selected" widget="boolean"/>
+                                    <field name="molding_production_id" column_invisible="True"/>
+                                    <field name="date" readonly="1"/>
+                                    <field name="molder_id" readonly="1"/>
+                                    <field name="shift_id" readonly="1"/>
+                                    <field name="start_time" readonly="1"/>
+                                    <field name="end_time" readonly="1"/>
+                                    <field name="name" string="Entry No" readonly="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                    <footer>
+                        <button name="action_save" string="Save" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

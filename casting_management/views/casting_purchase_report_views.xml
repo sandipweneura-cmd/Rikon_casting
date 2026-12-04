@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Client action for Purchase Report page -->
+    <record id="action_purchase_report_page" model="ir.actions.client">
+        <field name="name">Purchase Report</field>
+        <field name="tag">casting_management.action_purchase_report_page</field>
+    </record>
+
+    <!-- Client action for Stock Summary page -->
+    <record id="action_stores_stock_summary_page" model="ir.actions.client">
+        <field name="name">Stock Summary</field>
+        <field name="tag">casting_management.action_stores_stock_summary_page</field>
+    </record>
+
+    <!-- Client action for Dead Inventory Report page -->
+    <record id="action_stores_dead_inventory_page" model="ir.actions.client">
+        <field name="name">Dead Inventory Report</field>
+        <field name="tag">casting_management.action_stores_dead_inventory_page</field>
+    </record>
+</odoo>

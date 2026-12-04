@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ==================== COLOR CODE MASTER ==================== -->
+    <record id="view_casting_color_code_list" model="ir.ui.view">
+        <field name="name">casting.color.code.list</field>
+        <field name="model">casting.color.code</field>
+        <field name="arch" type="xml">
+            <list string="Color Codes" editable="bottom">
+                <field name="name" string="Color Code"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_casting_color_code" model="ir.actions.act_window">
+        <field name="name">Color Code Master</field>
+        <field name="res_model">casting.color.code</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- ==================== FOUNDRY RETURN MASTER ==================== -->
+    <!-- List View -->
+    <record id="view_casting_foundry_return_list" model="ir.ui.view">
+        <field name="name">casting.foundry.return.list</field>
+        <field name="model">casting.foundry.return</field>
+        <field name="arch" type="xml">
+            <list string="Foundry Return Master">
+                <field name="code" string="Item Code"/>
+                <field name="name" string="Item Name"/>
+                <field name="casting_uom_id" string="Unit of Measure"/>
+                <field name="metal_group" string="Metal Group"/>
+                <field name="return_type" string="Return Type"/>
+                <field name="color_code_id" string="Color Code"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_casting_foundry_return_form" model="ir.ui.view">
+        <field name="name">casting.foundry.return.form</field>
+        <field name="model">casting.foundry.return</field>
+        <field name="arch" type="xml">
+            <form string="Foundry Return Master">
+                <sheet>
+                    <h2 class="fw-bold">Foundry Return Master</h2>
+                    
+                    <div class="row">
+                        <!-- Left Column -->
+                        <div class="col-md-6">
+                            <group>
+                                <field name="code" string="Item Code" required="1"/>
+                                <field name="name" string="Item Name" required="1"/>
+                                <field name="casting_uom_id" string="Unit of Measure" required="1"/>
+                                <field name="metal_group" string="Metal Group"/>
+                                <field name="applicable_grade_ids" widget="many2many_checkboxes" string="Metal Grade" style="max-height: 150px; overflow-y: auto; border: 1px solid #ced4da; padding: 6px; background-color: #fff; border-radius: 4px; display: block;"/>
+                            </group>
+                        </div>
+                        
+                        <!-- Right Column -->
+                        <div class="col-md-6">
+                            <group>
+                                <field name="item_group_id" string="Item Group"/>
+                                <field name="item_subgroup_id" string="Item Subgroup"/>
+                                <field name="item_type_id" string="Item Type"/>
+                                <field name="remarks" string="Remarks" style="height: 100px;"/>
+                                <field name="color_code_id" string="Color Code"/>
+                                <field name="return_type" widget="radio" options="{'horizontal': true}" string="Return Type"/>
+                            </group>
+                        </div>
+                    </div>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_casting_foundry_return_search" model="ir.ui.view">
+        <field name="name">casting.foundry.return.search</field>
+        <field name="model">casting.foundry.return</field>
+        <field name="arch" type="xml">
+            <search string="Search Foundry Return Items">
+                <field name="name" string="Item Name"/>
+                <field name="code" string="Item Code"/>
+                <field name="metal_group"/>
+                <field name="return_type"/>
+                <filter string="RR" name="return_rr" domain="[('return_type', '=', 'rr')]"/>
+                <filter string="Back To Furnace" name="return_furnace" domain="[('return_type', '=', 'back_to_furnace')]"/>
+                <filter string="Ingot" name="return_ingot" domain="[('return_type', '=', 'ingot')]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action Window -->
+    <record id="action_casting_foundry_return_form_view" model="ir.actions.act_window">
+        <field name="name">Foundry Return Master</field>
+        <field name="res_model">casting.foundry.return</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain" eval="False"/>
+        <field name="context">{}</field>
+        <field name="search_view_id" ref="view_casting_foundry_return_search"/>
+    </record>
+
+    <!-- Action bindings -->
+    <record id="action_casting_foundry_return_form_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_casting_foundry_return_list"/>
+        <field name="act_window_id" ref="action_casting_foundry_return_form_view"/>
+    </record>
+
+    <record id="action_casting_foundry_return_form_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_casting_foundry_return_form"/>
+        <field name="act_window_id" ref="action_casting_foundry_return_form_view"/>
+    </record>
+</odoo>

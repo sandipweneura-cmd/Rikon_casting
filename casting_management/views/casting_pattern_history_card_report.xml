@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Paperformat for Tool History Card (A4 Landscape for 2-column tables) -->
+    <record id="paperformat_pattern_history_card" model="report.paperformat">
+        <field name="name">Tool History Card Paperformat</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">6</field>
+        <field name="margin_bottom">6</field>
+        <field name="margin_left">6</field>
+        <field name="margin_right">6</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <!-- Report Action -->
+    <record id="action_report_pattern_history_card" model="ir.actions.report">
+        <field name="name">Tool History Card</field>
+        <field name="model">casting.pattern.history.card</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">casting_management.report_pattern_history_card_document</field>
+        <field name="report_file">casting_management.report_pattern_history_card_document</field>
+        <field name="print_report_name">'Tool_History_Card_%s' % (object.name.replace('/', '_'))</field>
+        <field name="binding_model_id" ref="model_casting_pattern_history_card"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="paperformat_pattern_history_card"/>
+    </record>
+
+    <!-- Report Template (Exact Replica of Raikon Metal Cast Tool History Card Layout) -->
+    <template id="report_pattern_history_card_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <div class="page" style="font-family: Arial, sans-serif; font-size: 10px; color: #000; padding: 0;">
+                        <!-- Outer Bordered Box -->
+                        <div style="border: 1.5px solid #000; padding: 0; margin: 0;">
+                            
+                            <!-- Header Table: Logo | Company Name & Title | Format No -->
+                            <t t-set="company" t-value="o.company_id or res_company"/>
+                            <table style="width: 100%; border-collapse: collapse; border-bottom: 1.5px solid #000;">
+                                <tr>
+                                    <td style="width: 15%; padding: 4px; text-align: center; vertical-align: middle; border-right: 1.5px solid #000;">
+                                        <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="max-height: 45px; max-width: 120px;"/>
+                                        <span t-else="" style="font-weight: bold; font-size: 11px;">LOGO</span>
+                                    </td>
+                                    <td style="width: 70%; text-align: center; vertical-align: middle; border-right: 1.5px solid #000; padding: 4px;">
+                                        <h2 style="margin: 0; font-size: 18px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px;">
+                                            <span t-field="company.name"/>
+                                        </h2>
+                                        <h3 style="margin: 2px 0 0 0; font-size: 13px; font-weight: bold;">
+                                            Tool History Card
+                                        </h3>
+                                    </td>
+                                    <td style="width: 15%; vertical-align: middle; text-align: center; padding: 4px; font-size: 9px;">
+                                        <div style="font-weight: bold;">Formate No.</div>
+                                        <div t-field="o.format_no" style="font-size: 10px; margin-top: 3px;"/>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Meta Details Table (2 Columns) -->
+                            <table style="width: 100%; border-collapse: collapse; border-bottom: 1.5px solid #000; font-size: 9.5px;">
+                                <tr>
+                                    <td style="width: 13%; font-weight: bold; padding: 3px 6px; border-right: 1px solid #000; border-bottom: 1px solid #000; background-color: #f7f7f7;">History Card No.</td>
+                                    <td style="width: 37%; padding: 3px 6px; border-right: 1.5px solid #000; border-bottom: 1px solid #000;"><span t-field="o.name"/></td>
+                                    <td style="width: 13%; font-weight: bold; padding: 3px 6px; border-right: 1px solid #000; border-bottom: 1px solid #000; background-color: #f7f7f7;">Year / Period</td>
+                                    <td style="width: 37%; padding: 3px 6px; border-bottom: 1px solid #000;"><span t-field="o.year"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: bold; padding: 3px 6px; border-right: 1px solid #000; border-bottom: 1px solid #000; background-color: #f7f7f7;">Customer</td>
+                                    <td style="padding: 3px 6px; border-right: 1.5px solid #000; border-bottom: 1px solid #000;"><span t-field="o.partner_id.name"/></td>
+                                    <td style="font-weight: bold; padding: 3px 6px; border-right: 1px solid #000; border-bottom: 1px solid #000; background-color: #f7f7f7;">
+                                        <span t-if="o.tool_type == 'core'">Core Box Material</span>
+                                        <span t-else="">Pattern Material</span>
+                                    </td>
+                                    <td style="padding: 3px 6px; border-bottom: 1px solid #000;"><span t-field="o.pattern_material"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: bold; padding: 3px 6px; border-right: 1px solid #000; border-bottom: 1px solid #000; background-color: #f7f7f7;">Item Name</td>
+                                    <td style="padding: 3px 6px; border-right: 1.5px solid #000; border-bottom: 1px solid #000;"><span t-field="o.item_name"/></td>
+                                    <td style="font-weight: bold; padding: 3px 6px; border-right: 1px solid #000; border-bottom: 1px solid #000; background-color: #f7f7f7;">
+                                        <span t-if="o.tool_type == 'core'">Life of the Core Box</span>
+                                        <span t-else="">Life of the Pattern</span>
+                                    </td>
+                                    <td style="padding: 3px 6px; border-bottom: 1px solid #000;"><span t-field="o.pattern_life"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: bold; padding: 3px 6px; border-right: 1px solid #000; border-bottom: 1px solid #000; background-color: #f7f7f7;">Casting Code</td>
+                                    <td style="padding: 3px 6px; border-right: 1.5px solid #000; border-bottom: 1px solid #000;"><span t-field="o.part_no"/></td>
+                                    <td style="font-weight: bold; padding: 3px 6px; border-right: 1px solid #000; border-bottom: 1px solid #000; background-color: #f7f7f7;">Location</td>
+                                    <td style="padding: 3px 6px; border-bottom: 1px solid #000;"><span t-field="o.location_id.complete_name"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: bold; padding: 3px 6px; border-right: 1px solid #000; border-bottom: 1px solid #000; background-color: #f7f7f7;">Cavity</td>
+                                    <td style="padding: 3px 6px; border-right: 1.5px solid #000; border-bottom: 1px solid #000;"><span t-field="o.cavity"/></td>
+                                    <td style="font-weight: bold; padding: 3px 6px; border-right: 1px solid #000; border-bottom: 1px solid #000; background-color: #f7f7f7;">
+                                        <span t-if="o.tool_type == 'core'">Core Inward Date</span>
+                                        <span t-else="">Pattern Inward Date</span>
+                                    </td>
+                                    <td style="padding: 3px 6px; border-bottom: 1px solid #000;"><span t-field="o.inward_date"/></td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: bold; padding: 3px 6px; border-right: 1px solid #000; background-color: #f7f7f7;">Drawing No.</td>
+                                    <td style="padding: 3px 6px; border-right: 1.5px solid #000;"><span t-field="o.drawing_no"/></td>
+                                    <td colspan="2" style="padding: 3px 6px;"></td>
+                                </tr>
+                            </table>
+
+                            <!-- Checked Pattern Master Photos (1 to 4) -->
+                            <t t-set="selected_pattern_images" t-value="o.get_selected_pattern_images()"/>
+
+                            <!-- Photo Section (Cope & Drag) - shown for Core Box or when no Pattern Master photos are selected -->
+                            <table t-if="o.tool_type == 'core' or not selected_pattern_images" style="width: 100%; border-collapse: collapse; border-bottom: 1.5px solid #000;">
+                                <tr>
+                                    <td style="width: 50%; border-right: 1.5px solid #000; text-align: center; vertical-align: top; padding: 0;">
+                                        <div style="font-weight: bold; font-size: 10px; border-bottom: 1px solid #000; padding: 3px; background-color: #f7f7f7;">
+                                            <span t-if="o.tool_type == 'core'">Top / Cope Core Box Photo</span>
+                                            <span t-else="">Cope Pattern Photo</span>
+                                        </div>
+                                        <div style="height: 175px; line-height: 171px; text-align: center; padding: 2px; overflow: hidden;">
+                                            <img t-if="o.cope_photo" t-att-src="image_data_uri(o.get_report_image_b64(o.cope_photo))" style="max-height: 171px; max-width: 100%; width: auto; height: auto; vertical-align: middle;"/>
+                                            <span t-else="" style="color: #aaa; font-style: italic; vertical-align: middle;">No Photo Available</span>
+                                        </div>
+                                    </td>
+                                    <td style="width: 50%; text-align: center; vertical-align: top; padding: 0;">
+                                        <div style="font-weight: bold; font-size: 10px; border-bottom: 1px solid #000; padding: 3px; background-color: #f7f7f7;">
+                                            <span t-if="o.tool_type == 'core'">Bottom / Drag Core Box Photo</span>
+                                            <span t-else="">Drage Pattern Photo</span>
+                                        </div>
+                                        <div style="height: 175px; line-height: 171px; text-align: center; padding: 2px; overflow: hidden;">
+                                            <img t-if="o.drag_photo" t-att-src="image_data_uri(o.get_report_image_b64(o.drag_photo))" style="max-height: 171px; max-width: 100%; width: auto; height: auto; vertical-align: middle;"/>
+                                            <span t-else="" style="color: #aaa; font-style: italic; vertical-align: middle;">No Photo Available</span>
+                                        </div>
+                                    </td>   
+                                </tr>
+                            </table>
+
+                            <!-- Checked Pattern Master Photos (1 to 4) -->
+                            <table t-if="selected_pattern_images" style="width: 100%; border-collapse: collapse; border-bottom: 1.5px solid #000;">
+                                <tr>
+                                    <t t-foreach="selected_pattern_images" t-as="pimg">
+                                        <td t-att-style="'width: ' + str(round(100.0 / len(selected_pattern_images), 2)) + '%; text-align: center; vertical-align: top; padding: 0;' + ('' if pimg_last else ' border-right: 1px solid #000;')">
+                                            <div style="font-weight: bold; font-size: 9.5px; border-bottom: 1px solid #000; padding: 2px; background-color: #f7f7f7;">
+                                                <span t-esc="pimg['label']"/>
+                                            </div>
+                                            <div style="height: 175px; line-height: 171px; text-align: center; padding: 2px; overflow: hidden;">
+                                                <img t-att-src="image_data_uri(pimg['image'])" style="max-height: 171px; max-width: 100%; width: auto; height: auto; vertical-align: middle;"/>
+                                            </div>
+                                        </td>
+                                    </t>
+                                </tr>
+                            </table>
+
+                            <!-- Main Data Section: Production Data & Pattern Inspection Data -->
+                            <table style="width: 100%; border-collapse: collapse; border-bottom: 1.5px solid #000; font-size: 9px; text-align: center;">
+                                <!-- Super Headers -->
+                                <thead>
+                                    <tr style="background-color: #eaeaea; font-weight: bold;">
+                                        <th colspan="5" style="border-right: 1.5px solid #000; border-bottom: 1px solid #000; padding: 3px; font-size: 10px;">Production Data</th>
+                                        <th colspan="7" style="border-bottom: 1px solid #000; padding: 3px; font-size: 10px;">
+                                            <span t-if="o.tool_type == 'core'">Core Inspection Data</span>
+                                            <span t-else="">Pattern Inspection Data</span>
+                                        </th>
+                                    </tr>
+                                    <tr style="background-color: #f5f5f5; font-weight: bold;">
+                                        <!-- Production Columns -->
+                                        <th style="width: 4%; border-right: 1px solid #000; border-bottom: 1.5px solid #000; padding: 3px;">Sr.No.</th>
+                                        <th style="width: 8%; border-right: 1px solid #000; border-bottom: 1.5px solid #000; padding: 3px;">Month</th>
+                                        <th style="width: 9%; border-right: 1px solid #000; border-bottom: 1.5px solid #000; padding: 3px;">Production Qty</th>
+                                        <th style="width: 9%; border-right: 1px solid #000; border-bottom: 1.5px solid #000; padding: 3px;">Cumulativ production</th>
+                                        <th style="width: 15%; border-right: 1.5px solid #000; border-bottom: 1.5px solid #000; padding: 3px;">Remarks</th>
+
+                                        <!-- Inspection Columns -->
+                                        <th style="width: 4%; border-right: 1px solid #000; border-bottom: 1.5px solid #000; padding: 3px;">Sr.No.</th>
+                                        <th style="width: 7%; border-right: 1px solid #000; border-bottom: 1.5px solid #000; padding: 3px;">OD</th>
+                                        <th style="width: 7%; border-right: 1px solid #000; border-bottom: 1.5px solid #000; padding: 3px;">ID</th>
+                                        <th style="width: 7%; border-right: 1px solid #000; border-bottom: 1.5px solid #000; padding: 3px;">Height</th>
+                                        <th style="width: 7%; border-right: 1px solid #000; border-bottom: 1.5px solid #000; padding: 3px;">Length</th>
+                                        <th style="width: 8%; border-right: 1px solid #000; border-bottom: 1.5px solid #000; padding: 3px;">Visual</th>
+                                        <th style="width: 15%; border-bottom: 1.5px solid #000; padding: 3px;">Remarks</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-set="lines" t-value="o.line_ids.sorted(key=lambda l: (l.sequence or 0, l.id or 0))"/>
+                                    <t t-foreach="range(12)" t-as="i">
+                                        <t t-set="line" t-value="lines[i] if i &lt; len(lines) else False"/>
+                                        <tr style="height: 18px;">
+                                            <!-- Production Data -->
+                                            <td style="border-right: 1px solid #000; border-bottom: 1px solid #ccc; padding: 2px;">
+                                                <span t-esc="line.sequence if line else (i + 1)"/>
+                                            </td>
+                                            <td style="border-right: 1px solid #000; border-bottom: 1px solid #ccc; padding: 2px; text-align: left; font-weight: bold;">
+                                                <span t-if="line and line.month" t-esc="line.month"/>
+                                            </td>
+                                            <td style="border-right: 1px solid #000; border-bottom: 1px solid #ccc; padding: 2px; text-align: right;">
+                                                <span t-if="line and line.production_qty" t-esc="'{:,.0f}'.format(line.production_qty)"/>
+                                                <span t-elif="line">0</span>
+                                            </td>
+                                            <td style="border-right: 1px solid #000; border-bottom: 1px solid #ccc; padding: 2px; text-align: right;">
+                                                <span t-if="line and line.cumulative_production" t-esc="'{:,.0f}'.format(line.cumulative_production)"/>
+                                                <span t-elif="line">0</span>
+                                            </td>
+                                            <td style="border-right: 1.5px solid #000; border-bottom: 1px solid #ccc; padding: 2px; text-align: left;">
+                                                <span t-if="line and line.prod_remarks" t-esc="line.prod_remarks"/>
+                                            </td>
+
+                                            <!-- Inspection Data -->
+                                            <td style="border-right: 1px solid #000; border-bottom: 1px solid #ccc; padding: 2px;">
+                                                <span t-esc="line.sequence if line else (i + 1)"/>
+                                            </td>
+                                            <td style="border-right: 1px solid #000; border-bottom: 1px solid #ccc; padding: 2px;">
+                                                <span t-if="line and line.od" t-esc="line.od"/>
+                                            </td>
+                                            <td style="border-right: 1px solid #000; border-bottom: 1px solid #ccc; padding: 2px;">
+                                                <span t-if="line and line.id_dim" t-esc="line.id_dim"/>
+                                            </td>
+                                            <td style="border-right: 1px solid #000; border-bottom: 1px solid #ccc; padding: 2px;">
+                                                <span t-if="line and line.height" t-esc="line.height"/>
+                                            </td>
+                                            <td style="border-right: 1px solid #000; border-bottom: 1px solid #ccc; padding: 2px;">
+                                                <span t-if="line and line.length" t-esc="line.length"/>
+                                            </td>
+                                            <td style="border-right: 1px solid #000; border-bottom: 1px solid #ccc; padding: 2px;">
+                                                <span t-if="line and line.visual" t-esc="line.visual"/>
+                                            </td>
+                                            <td style="border-bottom: 1px solid #ccc; padding: 2px; text-align: left;">
+                                                <span t-if="line and line.insp_remarks" t-esc="line.insp_remarks"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+
+                            <!-- Maintenance Record Section -->
+                            <div style="font-weight: bold; font-size: 9.5px; padding: 3px 6px; background-color: #f7f7f7; border-bottom: 1px solid #000;">
+                                Maintanance Record
+                            </div>
+                            <table style="width: 100%; border-collapse: collapse; font-size: 8.5px;">
+                                <t t-if="o.maintenance_line_ids">
+                                    <t t-foreach="o.maintenance_line_ids[:3]" t-as="m">
+                                        <tr style="height: 18px; border-bottom: 1px solid #ccc;">
+                                            <td style="width: 12%; padding: 2px 6px; border-right: 1px solid #000;"><span t-field="m.date"/></td>
+                                            <td style="width: 50%; padding: 2px 6px; border-right: 1px solid #000;"><span t-field="m.description"/> - <span t-field="m.action_taken"/></td>
+                                            <td style="width: 23%; padding: 2px 6px; border-right: 1px solid #000;"><span t-field="m.sign_user_id.name"/></td>
+                                            <td style="width: 15%; padding: 2px 6px; text-align: center;"><span t-field="m.sign"/></td>
+                                        </tr>
+                                    </t>
+                                </t>
+                                <t t-else="">
+                                    <tr style="height: 20px; border-bottom: 1px solid #ccc;">
+                                        <td style="width: 85%; border-right: 1px solid #000;">&amp;nbsp;</td>
+                                        <td style="width: 15%; text-align: center; font-weight: bold; vertical-align: middle;">Sign</td>
+                                    </tr>
+                                    <tr style="height: 20px; border-bottom: 1px solid #ccc;">
+                                        <td style="width: 85%; border-right: 1px solid #000;">&amp;nbsp;</td>
+                                        <td style="width: 15%; text-align: center; vertical-align: bottom;"><span t-field="o.sign"/></td>
+                                    </tr>
+                                </t>
+                            </table>
+
+                            <!-- Footnote Guidelines (Exact Replica of Footer Text) -->
+                            <div style="padding: 4px 6px; font-size: 8px; font-weight: bold; border-top: 1px solid #000; background-color: #fafafa;">
+                                <div>* Take Production Data Every Month.</div>
+                                <div t-if="o.tool_type == 'core'">* Inspect Core Box Every 3 Month if any Problem found then do the rework, If Problem Not Reworkable Then Core Box/Tool Move To Scrap Area.</div>
+                                <div t-else="">* Inspect Pattern Every 3 Month if any Problem found then do the rework, If Problem Not Reworkable Then Pattern/Tool Move To Scrap Area.</div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

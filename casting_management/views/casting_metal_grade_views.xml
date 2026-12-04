@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Metal Grade (Metal Master) List View -->
+    <record id="view_casting_metal_grade_list" model="ir.ui.view">
+        <field name="name">casting.metal.grade.list</field>
+        <field name="model">casting.metal.grade</field>
+        <field name="arch" type="xml">
+            <list string="Metal Grades">
+                <field name="status" string="Status"/>
+                <field name="name" string="Metal Name"/>
+                <field name="metal_group" string="Metal Group"/>
+                <field name="grade_standard" string="Grade Standard"/>
+                <field name="remarks" string="Remarks"/>
+                <field name="density" string="Metal Density"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Metal Grade (Metal Master) Form View -->
+    <record id="view_casting_metal_grade_form" model="ir.ui.view">
+        <field name="name">casting.metal.grade.form</field>
+        <field name="model">casting.metal.grade</field>
+        <field name="arch" type="xml">
+            <form string="Metal Master">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Metal Master</h1>
+                    </div>
+
+                    <notebook>
+                        <!-- Tab 1: Metal Details -->
+                        <page string="Metal Details">
+                            <group>
+                                <!-- Left Column -->
+                                <group>
+                                    <field name="name" string="Metal Name" placeholder="e.g. FG 150"/>
+                                    <field name="status" string="Status"/>
+                                    <field name="metal_group" string="Metal Group" placeholder="Select metal group..."/>
+                                    <field name="grade_standard" string="Grade Standard" placeholder="e.g. IS 210:2009"/>
+                                    <field name="remarks" string="Remarks" placeholder="Enter remarks..." style="height: 100px;"/>
+                                    <field name="is_production_grade" string="Production Grade"/>
+                                    <field name="display_name_tc" string="Display Name In TC" placeholder="e.g. FG 150"/>
+                                </group>
+                                <!-- Right Column -->
+                                <group>
+                                    <field name="density" string="Density (g/cm3)"/>
+                                    <field name="melting_time"/>
+                                     <field name="pouring_time"/>
+                                      <field name="knockout_time"/>
+                                    <field name="production_grade_id" string="Production Grade" placeholder="Select production grade..." invisible="is_production_grade"/>
+                                    
+                                    <label for="temp_pouring_min" string=" Pouring Temp °C"/>
+                                    <div class="o_row">
+                                        <field name="temp_pouring_min" class="oe_inline" style="width: 70px;" placeholder="Min"/>
+                                        <span class="oe_inline">-</span>
+                                        <field name="temp_pouring_max" class="oe_inline" style="width: 70px;" placeholder="Max"/>
+                                    </div>
+                                    
+                                    <label for="temp_tapping_min" string="Tapping Temp °C"/>
+                                    <div class="o_row">
+                                        <field name="temp_tapping_min" class="oe_inline" style="width: 70px;" placeholder="Min"/>
+                                        <span class="oe_inline">-</span>
+                                        <field name="temp_tapping_max" class="oe_inline" style="width: 70px;" placeholder="Max"/>
+                                    </div>
+                                </group>
+                            </group>
+                        </page>
+
+                        <!-- Tab 2: Metal Element Properties -->
+                        <page string="Metal Element Properties">
+                            <separator string="Chemical Properties"/>
+                            <field name="chemical_line_ids" nolabel="1" class="mb-4">
+                                <list editable="bottom">
+                                    <field name="element_name" string="Chemical"/>
+                                    <field name="min_val" string="Min"/>
+                                    <field name="max_val" string="Max"/>
+                                    <field name="tc_min_val" string="TC Min"/>
+                                    <field name="tc_max_val" string="TC Max"/>
+                                </list>
+                            </field>
+
+                            <separator string="Mechanical Properties" class="mt-4"/>
+                            <field name="mechanical_line_ids" nolabel="1" class="mb-4">
+                                <list editable="bottom">
+                                    <field name="element_name" string="Mechanical"/>
+                                    <field name="min_val" string="Min"/>
+                                    <field name="max_val" string="Max"/>
+                                    <field name="tc_min_val" string="TC Min"/>
+                                    <field name="tc_max_val" string="TC Max"/>
+                                </list>
+                            </field>
+
+                            <separator string="Microstructure Properties" class="mt-4"/>
+                            <field name="microstructure_line_ids" nolabel="1">
+                                <list editable="bottom">
+                                    <field name="element_name" string="Microstructure"/>
+                                    <field name="min_val" string="Min"/>
+                                    <field name="max_val" string="Max"/>
+                                    <field name="tc_min_val" string="TC Min"/>
+                                    <field name="tc_max_val" string="TC Max"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <!-- Tab 3: Heat Treatment Cycle -->
+                        <!-- <page string="Heat Treatment Cycle">
+                            <group string="Heat Treatment Additions" class="oe_edit_only">
+                                <group>
+                                    <field name="tmp_cycle_id" string="Cycle" placeholder="Select cycle..."/>
+                                </group>
+                                <group>
+                                    <field name="tmp_description" string="Description" placeholder="Enter cycle description..."/>
+                                </group>
+                            </group>
+                            <div class="d-flex justify-content-center gap-2 mb-3 oe_edit_only">
+                                <button name="action_add_heat_treatment_line" type="object" string="Add" class="btn-primary"/>
+                                <button name="action_cancel_heat_treatment_line" type="object" string="Clear" class="btn-secondary"/>
+                            </div>
+
+                            <separator string="Heat Treatment Cycle List"/>
+                            <field name="heat_treatment_line_ids" nolabel="1">
+                                <list create="false" edit="false">
+                                    <field name="sequence" string="Sr No"/>
+                                    <field name="cycle_id" string="Cycle"/>
+                                    <field name="description" string="Description"/>
+                                </list>
+                            </field>
+                        </page> -->
+
+                        <!-- Tab 4: Charging Recipe -->
+                        <page string="Charging Recipe">
+                            <field name="charge_recipe_line_ids" nolabel="1">
+                                <list editable="bottom">
+                                    <field name="sequence" string="Sr No"/>
+                                    <field name="raw_material_id" string="Raw Material"/>
+                                    <field name="ratio" string="Ratio (%)"/>
+                                    <field name="is_metal_charge" string="Metal Charge"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                    
+                    <!-- Bottom Grid -->
+                    <separator string="Metal Grade Master List"/>
+                    <group>
+                        <field name="status_filter" widget="radio" options="{'horizontal': true}" string="Status"/>
+                    </group>
+                    <field name="all_metal_grade_ids" readonly="1" nolabel="1">
+                        <list create="false" delete="false" edit="false">
+                            <field name="status" string="Status"/>
+                            <field name="name" string="Metal Name"/>
+                            <field name="metal_group" string="Metal Group"/>
+                            <field name="grade_standard" string="Grade Standard"/>
+                            <field name="density" string="Metal Density"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <!-- Metal Group List View -->
+    <record id="view_casting_metal_group_list" model="ir.ui.view">
+        <field name="name">casting.metal.group.list</field>
+        <field name="model">casting.metal.group</field>
+        <field name="arch" type="xml">
+            <list string="Metal Groups" editable="bottom">
+                <field name="name" string="Metal Group"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Metal Group Form View -->
+    <record id="view_casting_metal_group_form" model="ir.ui.view">
+        <field name="name">casting.metal.group.form</field>
+        <field name="model">casting.metal.group</field>
+        <field name="arch" type="xml">
+            <form string="Metal Group">
+                <sheet>
+                    <group>
+                        <field name="name" string="Metal Group"/>
+                    </group>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <!-- Metal Group Action -->
+    <record id="action_casting_metal_group_form_view" model="ir.actions.act_window">
+        <field name="name">Metal Group Master</field>
+        <field name="res_model">casting.metal.group</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

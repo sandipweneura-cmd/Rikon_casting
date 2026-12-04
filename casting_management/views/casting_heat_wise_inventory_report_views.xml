@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Heat Wise Inventory Report List View -->
+    <record id="view_casting_heat_wise_inventory_report_list" model="ir.ui.view">
+        <field name="name">casting.heat.wise.inventory.report.list</field>
+        <field name="model">casting.heat.wise.inventory.report</field>
+        <field name="arch" type="xml">
+            <list string="Heat Wise Inventory Report" create="false" edit="false" delete="false">
+                <field name="sr_no" string="SrNo"/>
+                <field name="item_code" string="Casting Code"/>
+                <field name="product_tmpl_id" string="Casting Name"/>
+                <field name="heat_no_id" string="Heat No"/>
+                <field name="production_qty" string="Production Qty" sum="Total Production"/>
+                <field name="rej_qty" string="Rej Qty" sum="Total Rejection"/>
+                <field name="dispatch_qty" string="Dispatch Qty" sum="Total Dispatch"/>
+                <field name="pending_qty" string="Pending Qty" sum="Total Pending"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Heat Wise Inventory Report Search View -->
+    <record id="view_casting_heat_wise_inventory_report_search" model="ir.ui.view">
+        <field name="name">casting.heat.wise.inventory.report.search</field>
+        <field name="model">casting.heat.wise.inventory.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Heat Inventory">
+                <field name="product_tmpl_id" string="Casting Name"/>
+                <field name="item_code" string="Casting Code"/>
+                <field name="heat_no_id" string="Heat No"/>
+            </search>
+        </field>
+    </record>
+</odoo>

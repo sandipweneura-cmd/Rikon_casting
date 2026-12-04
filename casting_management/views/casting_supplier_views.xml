@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Supplier List/Register View -->
+    <record id="view_res_partner_supplier_list" model="ir.ui.view">
+        <field name="name">res.partner.supplier.list</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <list string="Supplier Master">
+                <field name="code" string="Supplier Code"/>
+                <field name="name" string="Supplier Name"/>
+                <field name="supplier_type_id" string="Supplier Type"/>
+                <field name="supplier_group_id" string="Supplier Group"/>
+                <field name="gst_no" string="GST NO"/>
+                <field name="pan_no" string="PAN NO"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Inherit Partner Form View to Inject Supplier Checkbox & Details -->
+    <record id="view_partner_form_inherit_casting_supplier" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.casting.supplier</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+
+            <!-- 1. Replace company_type with partner_type radio (Person / Company / Supplier) -->
+            <xpath expr="//field[@name='company_type']" position="replace">
+                <field name="partner_type" widget="radio" options="{'horizontal': true}" class="mb-0"/>
+                <field name="supplier_ok" invisible="1"/>
+            </xpath>
+
+            <!-- 2. Supplier & Financial Details Container: injected below the main 2-column group -->
+            <xpath expr="//sheet/group[1]" position="after">
+                <group name="supplier_financial_container" invisible="not supplier_ok" col="2">
+                    <group string="Supplier Details" name="supplier_details_group">
+                        <field name="code" string="Supplier Code" required="supplier_ok"/>
+                        <field name="supplier_type_id" string="Supplier Type" options="{'no_create': True}"/>
+                        <field name="supplier_group_id" string="Supplier Group" options="{'no_create': True}"/>
+                        <field name="supplier_subgroup_id" string="Supplier Subgroup" options="{'no_create': True}"/>
+                        <field name="transporter" string="Transporter"/>
+                        <field name="document_received" string="Document Received"/>
+                        <field name="ref_doc_desc" string="Reference Document Details"/>
+                        <field name="attachment_ids" widget="many2many_binary" string="Attach Documents"/>
+                    </group>
+                    <group string="Financial Details" name="financial_details_group">
+                        <field name="reg_no" string="REG NO"/>
+                        <field name="cst_no" string="CST NO"/>
+                        <field name="ecc_no" string="ECC NO"/>
+                        <field name="type_of_vendor" string="Type Of Vendor"/>
+                        <field name="registration_type" string="Registration Type"/>
+                    </group>
+                </group>
+            </xpath>
+
+            <!-- 4. Keep notebook clean (no extra supplier pages) -->
+            <xpath expr="//notebook" position="inside">
+                <page string="_supplier_hidden_" invisible="1"/>
+            </xpath>
+
+        </field>
+    </record>
+
+    <!-- Custom Supplier Form View -->
+    <record id="view_res_partner_supplier_form" model="ir.ui.view">
+        <field name="name">res.partner.supplier.form</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <form string="Supplier Master">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Supplier Name"/>
+                        <h1>
+                            <field name="name" placeholder="Supplier Name" required="1"/>
+                        </h1>
+                    </div>
+                    <group name="main_supplier_group">
+                        <group string="Supplier Details" name="supplier_details_group">
+                            <field name="supplier_type_id" string="Supplier Type" options="{'no_quick_create': True}"/>
+                            <field name="supplier_group_id" string="Supplier Group" options="{'no_quick_create': True}" required="1"/>
+                            <field name="supplier_subgroup_id" string="Supplier Subgroup" options="{'no_quick_create': True}"/>
+                            <field name="code" string="Supplier Code"/>
+                            <field name="transporter" string="Transporter"/>
+                            <field name="document_received" string="Document Received"/>
+                        </group>
+                        <group string="Financial Details" name="financial_details_group">
+                            <field name="vat_no" string="VAT NO"/>
+                            <field name="pan_no" string="PAN NO"/>
+                            <field name="reg_no" string="REG NO"/>
+                            <field name="type_of_vendor" string="Type Of Vendor"/>
+                            <field name="property_payment_term_id" string="Payment Terms"/>
+                            <field name="registration_type" string="Registration Type"/>
+                            <field name="cst_no" string="CST NO"/>
+                            <field name="ecc_no" string="ECC NO"/>
+                            <field name="gst_no" string="GST NO"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Address Details" name="address_details_tab">
+                            <group col="2">
+                                <group>
+                                    <field name="street" string="Add Line-1"/>
+                                    <field name="casting_city_id" string="City" options="{'no_quick_create': True}"/>
+                                    <field name="casting_state_id" string="State" options="{'no_quick_create': True}"/>
+                                </group>
+                                <group>
+                                    <field name="street2" string="Add Line-2"/>
+                                    <field name="zip" string="Pincode"/>
+                                    <field name="casting_country_id" string="Country" options="{'no_quick_create': True}"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Contact Details" name="contact_details_tab">
+                            <field name="child_ids" mode="list" context="{'default_type': 'contact'}">
+                                <list editable="bottom">
+                                    <field name="name" string="Person Name" required="1"/>
+                                    <field name="department" string="Department"/>
+                                    <field name="function" string="Designation"/>
+                                    <field name="email" string="Email"/>
+                                    <field name="phone" string="Contact No"/>
+                                    <field name="is_head_office" string="Head Office"/>
+                                </list>
+                                <form>
+                                    <sheet>
+                                        <group col="2">
+                                            <group>
+                                                <field name="name" string="Person Name" required="1"/>
+                                                <field name="department" string="Department"/>
+                                                <field name="email" string="Email"/>
+                                                <field name="is_head_office" string="Head Office"/>
+                                            </group>
+                                            <group>
+                                                <field name="function" string="Designation"/>
+                                                <field name="phone" string="Contact No"/>
+                                            </group>
+                                        </group>
+                                    </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Bank Details" name="bank_details_tab">
+                            <field name="bank_ids">
+                                <list editable="bottom">
+                                    <field name="casting_bank_id" string="Bank Name" required="1"/>
+                                    <field name="branch_name" string="Branch Name" required="1"/>
+                                    <field name="acc_number" string="ACC No" required="1"/>
+                                    <field name="ifsc_code" string="IFSC Code" required="1"/>
+                                    <field name="micr_no" string="MICR No"/>
+                                    <field name="casting_city_id" string="City"/>
+                                    <field name="casting_state_id" string="State"/>
+                                    <field name="casting_country_id" string="Country"/>
+                                </list>
+                                <form>
+                                    <sheet>
+                                        <group col="2">
+                                            <group>
+                                                <field name="casting_bank_id" string="Bank Name" required="1"/>
+                                                <field name="acc_number" string="ACC No" required="1"/>
+                                                <field name="casting_city_id" string="City"/>
+                                                <field name="casting_state_id" string="State"/>
+                                            </group>
+                                            <group>
+                                                <field name="branch_name" string="Branch Name" required="1"/>
+                                                <field name="ifsc_code" string="IFSC Code" required="1"/>
+                                                <field name="micr_no" string="MICR No"/>
+                                                <field name="casting_country_id" string="Country"/>
+                                            </group>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Ref. Doc" name="ref_doc_tab">
+                            <group string="Attach Documents">
+                                <field name="attachment_ids" widget="many2many_binary" string="Upload Files"/>
+                            </group>
+                            <field name="attachment_ids" readonly="1">
+                                <list>
+                                    <field name="name" string="File Name"/>
+                                    <field name="create_uid" string="Uploaded By"/>
+                                    <field name="create_date" string="Date"/>
+                                    <button name="action_preview_attachment" string="Open" type="object" icon="fa-eye" class="btn-primary"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Window Actions -->
+    <record id="action_casting_supplier_form_view" model="ir.actions.act_window">
+        <field name="name">Supplier Master</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('supplier_ok', '=', True)]</field>
+        <field name="context">{'default_supplier_ok': True, 'default_is_company': True}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_res_partner_supplier_list'), 'sequence': 1}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_res_partner_supplier_form'), 'sequence': 2})]"/>
+    </record>
+
+    <record id="action_casting_supplier_register_view" model="ir.actions.act_window">
+        <field name="name">Supplier Register</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('supplier_ok', '=', True)]</field>
+        <field name="context">{'default_supplier_ok': True, 'default_is_company': True}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_res_partner_supplier_list'), 'sequence': 1}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_res_partner_supplier_form'), 'sequence': 2})]"/>
+    </record>
+</odoo>

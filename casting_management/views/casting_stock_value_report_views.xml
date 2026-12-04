@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Stock Value Report (Store) - List View -->
+    <record id="view_casting_stock_value_report_list" model="ir.ui.view">
+        <field name="name">casting.stock.value.report.list</field>
+        <field name="model">casting.stock.value.report</field>
+        <field name="arch" type="xml">
+            <list string="Stock Value Report" create="false" edit="false" delete="false">
+                <field name="item_name" string="Item Name"/>
+                <field name="item_code" string="Item Code"/>
+                <field name="uom_id" string="UOM"/>
+                <field name="group_id" string="Group"/>
+                <field name="sub_group_id" string="Sub Group"/>
+                
+                <field name="opening_qty" string="Opening Qty" sum="Total Opening Qty"/>
+                <field name="rate_opening" string="Unit Rate (Opening)"/>
+                <field name="opening_value" string="Opening Value" sum="Total Opening Value"/>
+                
+                <field name="inward_qty" string="Inward Qty" sum="Total Inward Qty"/>
+                <field name="rate_inward" string="Unit Rate (Inward)"/>
+                <field name="inward_value" string="Inward Value" sum="Total Inward Value"/>
+                
+                <field name="issue_qty" string="Issue Qty" sum="Total Issue Qty"/>
+                <field name="rate_issue" string="Unit Rate (Issue)"/>
+                <field name="issue_value" string="Issue Value" sum="Total Issue Value"/>
+                
+                <field name="closing_qty" string="Closing Qty" sum="Total Closing Qty"/>
+                <field name="rate_closing" string="Unit Rate (Closing)"/>
+                <field name="closing_value" string="Closing Value" sum="Total Closing Value"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Stock Value Report (Store) - Search View -->
+    <record id="view_casting_stock_value_report_search" model="ir.ui.view">
+        <field name="name">casting.stock.value.report.search</field>
+        <field name="model">casting.stock.value.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Stock Value">
+                <field name="item_name" string="Item Name"/>
+                <field name="item_code" string="Item Code"/>
+                <field name="group_id" string="Group"/>
+                <field name="sub_group_id" string="Sub Group"/>
+                <separator/>
+                <filter name="group_by_group" string="Group" context="{'group_by': 'group_id'}"/>
+                <filter name="group_by_sub_group" string="Sub Group" context="{'group_by': 'sub_group_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Stock Value Report (Floor) - List View -->
+    <record id="view_casting_stock_value_floor_report_list" model="ir.ui.view">
+        <field name="name">casting.stock.value.floor.report.list</field>
+        <field name="model">casting.stock.value.floor.report</field>
+        <field name="arch" type="xml">
+            <list string="Stock Value Report (Floor)" create="false" edit="false" delete="false">
+                <field name="item_name" string="Item Name"/>
+                <field name="item_code" string="Item Code"/>
+                <field name="uom_id" string="UOM"/>
+                <field name="group_id" string="Group"/>
+                <field name="sub_group_id" string="Sub Group"/>
+                
+                <field name="opening_qty" string="Opening Qty" sum="Total Opening Qty"/>
+                <field name="rate_opening" string="Unit Rate (Opening)"/>
+                <field name="opening_value" string="Opening Value" sum="Total Opening Value"/>
+                
+                <field name="inward_qty" string="Inward Qty" sum="Total Inward Qty"/>
+                <field name="rate_inward" string="Unit Rate (Inward)"/>
+                <field name="inward_value" string="Inward Value" sum="Total Inward Value"/>
+                
+                <field name="outward_qty" string="Outward Qty" sum="Total Outward Qty"/>
+                <field name="rate_outward" string="Unit Rate (Outward)"/>
+                <field name="outward_value" string="Outward Value" sum="Total Outward Value"/>
+                
+                <field name="closing_qty" string="Closing Qty" sum="Total Closing Qty"/>
+                <field name="rate_closing" string="Unit Rate (Closing)"/>
+                <field name="closing_value" string="Closing Value" sum="Total Closing Value"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Stock Value Report (Floor) - Search View -->
+    <record id="view_casting_stock_value_floor_report_search" model="ir.ui.view">
+        <field name="name">casting.stock.value.floor.report.search</field>
+        <field name="model">casting.stock.value.floor.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Stock Value (Floor)">
+                <field name="item_name" string="Item Name"/>
+                <field name="item_code" string="Item Code"/>
+                <field name="group_id" string="Group"/>
+                <field name="sub_group_id" string="Sub Group"/>
+                <separator/>
+                <filter name="group_by_group" string="Group" context="{'group_by': 'group_id'}"/>
+                <filter name="group_by_sub_group" string="Sub Group" context="{'group_by': 'sub_group_id'}"/>
+            </search>
+        </field>
+    </record>
+</odoo>

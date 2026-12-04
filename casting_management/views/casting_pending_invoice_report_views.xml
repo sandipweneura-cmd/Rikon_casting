@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Pending Invoice Report List View -->
+    <record id="view_casting_pending_invoice_report_list" model="ir.ui.view">
+        <field name="name">casting.pending.invoice.report.list</field>
+        <field name="model">casting.pending.invoice.report</field>
+        <field name="arch" type="xml">
+            <list string="Pending Invoice Report" create="false" edit="false" delete="false">
+                <field name="partner_id" string="Supplier Name"/>
+                <field name="inward_no" string="Inward No."/>
+                <field name="inward_date" string="Inward Date"/>
+                <field name="po_no" string="PONo"/>
+                <field name="challan_no" string="Challan No"/>
+                <field name="challan_date" string="Challan Date"/>
+                <field name="invoice_no" string="Invoice No"/>
+                <field name="invoice_date" string="Invoice Date"/>
+                <field name="item_code" string="Item Code"/>
+                <field name="item_name" string="Item Name"/>
+                <field name="uom_id" string="UOM"/>
+                <field name="inward_qty" string="Inward Quantity" sum="Total Inward Qty"/>
+                <field name="accepted_qty" string="Accepted Quantity" sum="Total Accepted Qty"/>
+                <field name="rejected_qty" string="Rejected Quantity" sum="Total Rejected Qty"/>
+                <field name="value" string="Value" sum="Total Value"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Pending Invoice Report Search View -->
+    <record id="view_casting_pending_invoice_report_search" model="ir.ui.view">
+        <field name="name">casting.pending.invoice.report.search</field>
+        <field name="model">casting.pending.invoice.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Pending Invoice Report">
+                <field name="partner_id" string="Supplier Name"/>
+                <field name="inward_no" string="Inward No."/>
+                <field name="po_no" string="PO No"/>
+                <field name="invoice_no" string="Invoice No"/>
+                <field name="item_code" string="Item Code"/>
+                <field name="item_name" string="Item Name"/>
+                <group>
+                    <filter string="Supplier" name="group_by_supplier" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Item Code" name="group_by_item_code" context="{'group_by': 'item_code'}"/>
+                    <filter string="Inward No." name="group_by_inward" context="{'group_by': 'inward_no'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

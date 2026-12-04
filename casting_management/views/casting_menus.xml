@@ -1,0 +1,1003 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ==================== ACTIONS ==================== -->
+
+    <!-- Actions for Masters (Form Views) -->
+    <record id="action_casting_master_form_view" model="ir.actions.act_window">
+        <field name="name">Casting Master</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('casting_ok', '=', True)]</field>
+        <field name="context">{'default_casting_ok': True, 'default_purchase_ok': False}</field>
+        <field name="search_view_id" ref="view_product_template_casting_search"/>
+    </record>
+
+    <!-- Action view bindings to load our custom list view instead of the default product list view -->
+    <record id="action_casting_master_form_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_product_template_casting_list"/>
+        <field name="act_window_id" ref="action_casting_master_form_view"/>
+    </record>
+
+    <!-- Action view bindings to load our custom form view instead of the default product form view -->
+    <record id="action_casting_master_form_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_product_template_casting_form"/>
+        <field name="act_window_id" ref="action_casting_master_form_view"/>
+    </record>
+
+    <!-- Pattern action is defined in casting_pattern_views.xml → action_casting_pattern_form_view -->
+
+    <record id="action_casting_metal_grade_form_view" model="ir.actions.act_window">
+        <field name="name">Metal Master</field>
+        <field name="res_model">casting.metal.grade</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_casting_moldbox_form_view" model="ir.actions.act_window">
+        <field name="name">Mold Box Master</field>
+        <field name="res_model">casting.moldbox</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_casting_moldbox_set_form_view" model="ir.actions.act_window">
+        <field name="name">Moldbox set(Flask Master)</field>
+        <field name="res_model">casting.moldbox.set</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Core, Sand, Chill actions are defined in their respective view files -->
+    <!-- casting_core_views.xml     → action_casting_core_form_view -->
+    <!-- casting_sand_type_views.xml → action_casting_sand_type_form_view -->
+    <!-- casting_chill_views.xml    → action_casting_chill_form_view -->
+
+    <record id="action_casting_uom_form_view" model="ir.actions.act_window">
+        <field name="name">UOM Master</field>
+        <field name="res_model">uom.uom</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_casting_equipment_form_view" model="ir.actions.act_window">
+        <field name="name">Equipment Master</field>
+        <field name="res_model">casting.equipment</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Actions for Registers (Tree/List Views) -->
+<!--    <record id="action_casting_master_register_view" model="ir.actions.act_window">-->
+<!--        <field name="name">Casting Register</field>-->
+<!--        <field name="res_model">casting.master</field>-->
+<!--        <field name="view_mode">list,form</field>-->
+<!--    </record>-->
+
+<!--    <record id="action_casting_pattern_register_view" model="ir.actions.act_window">-->
+<!--        <field name="name">Pattern Register</field>-->
+<!--        <field name="res_model">casting.pattern</field>-->
+<!--        <field name="view_mode">list,form</field>-->
+<!--    </record>-->
+
+<!--    <record id="action_casting_metal_grade_register_view" model="ir.actions.act_window">-->
+<!--        <field name="name">Metal Register</field>-->
+<!--        <field name="res_model">casting.metal.grade</field>-->
+<!--        <field name="view_mode">list,form</field>-->
+<!--    </record>-->
+
+<!--    <record id="action_casting_moldbox_register_view" model="ir.actions.act_window">-->
+<!--        <field name="name">Mold Box Register</field>-->
+<!--        <field name="res_model">casting.moldbox</field>-->
+<!--        <field name="view_mode">list,form</field>-->
+<!--    </record>-->
+
+<!--    <record id="action_casting_moldbox_set_register_view" model="ir.actions.act_window">-->
+<!--        <field name="name">Moldbox set(Flask Register)</field>-->
+<!--        <field name="res_model">casting.moldbox.set</field>-->
+<!--        <field name="view_mode">list,form</field>-->
+<!--    </record>-->
+
+<!--    <record id="action_casting_core_register_view" model="ir.actions.act_window">-->
+<!--        <field name="name">Core Register</field>-->
+<!--        <field name="res_model">casting.core</field>-->
+<!--        <field name="view_mode">list,form</field>-->
+<!--    </record>-->
+
+<!--    <record id="action_casting_sand_type_register_view" model="ir.actions.act_window">-->
+<!--        <field name="name">Sand Type Register</field>-->
+<!--        <field name="res_model">casting.sand.type</field>-->
+<!--        <field name="view_mode">list,form</field>-->
+<!--    </record>-->
+
+<!--    <record id="action_casting_chill_register_view" model="ir.actions.act_window">-->
+<!--        <field name="name">Chill Register</field>-->
+<!--        <field name="res_model">casting.chill</field>-->
+<!--        <field name="view_mode">list,form</field>-->
+<!--    </record>-->
+
+<!--    <record id="action_casting_uom_register_view" model="ir.actions.act_window">-->
+<!--        <field name="name">UOM Register</field>-->
+<!--        <field name="res_model">casting.uom</field>-->
+<!--        <field name="view_mode">list,form</field>-->
+<!--    </record>-->
+
+<!--        <record id="action_casting_furnace_register_view" model="ir.actions.act_window">-->
+<!--        <field name="name">Furnace Register</field>-->
+<!--        <field name="res_model">casting.furnace</field>-->
+<!--        <field name="view_mode">list,form</field>-->
+<!--    </record>-->
+
+
+    <!-- ==================== PRODUCTION ACTIONS ==================== -->
+    <record id="action_prod_core_production" model="ir.actions.act_window">
+        <field name="name">Core Production</field>
+        <field name="res_model">casting.core.production.line</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+    </record>
+
+    <record id="action_prod_mold_production" model="ir.actions.act_window">
+        <field name="name">Mold Production</field>
+        <field name="res_model">casting.molding.production</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+    </record>
+
+    <record id="action_prod_melting_entry" model="ir.actions.act_window">
+        <field name="name">Melting Entry</field>
+        <field name="res_model">casting.melting.entry</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+    </record>
+
+    <record id="action_prod_pouring_entry" model="ir.actions.act_window">
+        <field name="name">Pouring Entry</field>
+        <field name="res_model">casting.pouring.entry</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+    </record>
+
+    <record id="action_prod_knockout" model="ir.actions.act_window">
+        <field name="name">Knockout</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('stage', '=', 'knockout')]</field>
+        <field name="context">{'default_stage': 'knockout'}</field>
+    </record>
+
+    <record id="action_prod_knockout_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_casting_production_entry_list"/>
+        <field name="act_window_id" ref="action_prod_knockout"/>
+    </record>
+
+    <record id="action_prod_knockout_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_casting_production_entry_form"/>
+        <field name="act_window_id" ref="action_prod_knockout"/>
+    </record>
+
+
+
+    <record id="action_prod_fettling" model="ir.actions.act_window">
+        <field name="name">Fettling</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('stage', '=', 'fettling')]</field>
+        <field name="context">{'default_stage': 'fettling'}</field>
+    </record>
+
+    <record id="action_prod_fettling_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_casting_production_entry_list"/>
+        <field name="act_window_id" ref="action_prod_fettling"/>
+    </record>
+
+    <record id="action_prod_fettling_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_casting_production_entry_form"/>
+        <field name="act_window_id" ref="action_prod_fettling"/>
+    </record>
+
+    <record id="action_prod_shotblast" model="ir.actions.act_window">
+        <field name="name">Shotblast</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('stage', '=', 'shotblast')]</field>
+        <field name="context">{'default_stage': 'shotblast'}</field>
+    </record>
+
+    <record id="action_prod_shotblast_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_casting_production_entry_list"/>
+        <field name="act_window_id" ref="action_prod_shotblast"/>
+    </record>
+
+    <record id="action_prod_shotblast_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_casting_production_entry_form"/>
+        <field name="act_window_id" ref="action_prod_shotblast"/>
+    </record>
+
+    <record id="action_prod_grinder" model="ir.actions.act_window">
+        <field name="name">Grinder</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('stage', '=', 'grinder')]</field>
+        <field name="context">{'default_stage': 'grinder'}</field>
+    </record>
+
+    <record id="action_prod_grinder_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_casting_production_entry_list"/>
+        <field name="act_window_id" ref="action_prod_grinder"/>
+    </record>
+
+    <record id="action_prod_grinder_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_casting_production_entry_form"/>
+        <field name="act_window_id" ref="action_prod_grinder"/>
+    </record>
+
+    <record id="action_prod_visual_inspection" model="ir.actions.act_window">
+        <field name="name">Visual Inspection</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('stage', '=', 'visual_inspection')]</field>
+        <field name="context">{'default_stage': 'visual_inspection'}</field>
+    </record>
+
+    <record id="action_prod_visual_inspection_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_casting_production_entry_list"/>
+        <field name="act_window_id" ref="action_prod_visual_inspection"/>
+    </record>
+
+    <record id="action_prod_visual_inspection_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_casting_production_entry_form"/>
+        <field name="act_window_id" ref="action_prod_visual_inspection"/>
+    </record>
+
+    <record id="action_prod_painting" model="ir.actions.act_window">
+        <field name="name">Painting</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('stage', '=', 'painting')]</field>
+        <field name="context">{'default_stage': 'painting'}</field>
+    </record>
+
+    <record id="action_prod_painting_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_casting_production_entry_list"/>
+        <field name="act_window_id" ref="action_prod_painting"/>
+    </record>
+
+    <record id="action_prod_painting_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_casting_production_entry_form"/>
+        <field name="act_window_id" ref="action_prod_painting"/>
+    </record>
+
+    <record id="action_prod_galvanize" model="ir.actions.act_window">
+        <field name="name">Galvanize</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('stage', '=', 'galvanize')]</field>
+        <field name="context">{'default_stage': 'galvanize'}</field>
+    </record>
+
+    <record id="action_prod_galvanize_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_casting_production_entry_list"/>
+        <field name="act_window_id" ref="action_prod_galvanize"/>
+    </record>
+
+    <record id="action_prod_galvanize_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_casting_production_entry_form"/>
+        <field name="act_window_id" ref="action_prod_galvanize"/>
+    </record>
+
+    <record id="action_prod_machining" model="ir.actions.act_window">
+        <field name="name">Machining</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('stage', '=', 'machining')]</field>
+        <field name="context">{'default_stage': 'machining'}</field>
+    </record>
+
+    <record id="action_prod_machining_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_casting_production_entry_list"/>
+        <field name="act_window_id" ref="action_prod_machining"/>
+    </record>
+
+    <record id="action_prod_machining_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_casting_production_entry_form"/>
+        <field name="act_window_id" ref="action_prod_machining"/>
+    </record>
+
+    <record id="action_prod_ced_coating" model="ir.actions.act_window">
+        <field name="name">Ced Coating</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('stage', '=', 'ced_coating')]</field>
+        <field name="context">{'default_stage': 'ced_coating'}</field>
+    </record>
+
+    <record id="action_prod_ced_coating_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_casting_production_entry_list"/>
+        <field name="act_window_id" ref="action_prod_ced_coating"/>
+    </record>
+
+    <record id="action_prod_ced_coating_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_casting_production_entry_form"/>
+        <field name="act_window_id" ref="action_prod_ced_coating"/>
+    </record>
+
+    <record id="action_prod_oil_deeping" model="ir.actions.act_window">
+        <field name="name">Oil Deeping</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('stage', '=', 'oil_deeping')]</field>
+        <field name="context">{'default_stage': 'oil_deeping'}</field>
+    </record>
+
+    <record id="action_prod_oil_deeping_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_casting_production_entry_list"/>
+        <field name="act_window_id" ref="action_prod_oil_deeping"/>
+    </record>
+
+    <record id="action_prod_oil_deeping_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_casting_production_entry_form"/>
+        <field name="act_window_id" ref="action_prod_oil_deeping"/>
+    </record>
+
+    <record id="action_prod_molding_rejection_entry" model="ir.actions.act_window">
+        <field name="name">Molding Rejection Entry</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('stage', '=', 'molding_rejection_entry')]</field>
+        <field name="context">{'default_stage': 'molding_rejection_entry'}</field>
+    </record>
+
+    <record id="action_prod_molding_rejection_entry_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_molding_rejection_entry_list"/>
+        <field name="act_window_id" ref="action_prod_molding_rejection_entry"/>
+    </record>
+
+    <record id="action_prod_molding_rejection_entry_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_molding_rejection_entry_form"/>
+        <field name="act_window_id" ref="action_prod_molding_rejection_entry"/>
+    </record>
+
+    <record id="action_prod_core_rejection_entry" model="ir.actions.act_window">
+        <field name="name">Core Rejection Entry</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('stage', '=', 'core_rejection_entry')]</field>
+        <field name="context">{'default_stage': 'core_rejection_entry'}</field>
+    </record>
+
+    <record id="action_prod_core_rejection_entry_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_core_rejection_entry_list"/>
+        <field name="act_window_id" ref="action_prod_core_rejection_entry"/>
+    </record>
+
+    <record id="action_prod_core_rejection_entry_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_core_rejection_entry_form"/>
+        <field name="act_window_id" ref="action_prod_core_rejection_entry"/>
+    </record>
+
+    <record id="action_prod_heat_treatment_entry" model="ir.actions.act_window">
+        <field name="name">Heat Treatment Entry</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('stage', '=', 'heat_treatment_entry')]</field>
+        <field name="context">{'default_stage': 'heat_treatment_entry'}</field>
+    </record>
+
+    <record id="action_prod_heat_treatment_entry_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_casting_production_entry_list"/>
+        <field name="act_window_id" ref="action_prod_heat_treatment_entry"/>
+    </record>
+
+    <record id="action_prod_heat_treatment_entry_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_casting_production_entry_form"/>
+        <field name="act_window_id" ref="action_prod_heat_treatment_entry"/>
+    </record>
+
+    <record id="action_prod_chemical_analysis" model="ir.actions.act_window">
+        <field name="name">Chemical Analysis</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('stage', '=', 'chemical_analysis')]</field>
+        <field name="context">{'default_stage': 'chemical_analysis'}</field>
+    </record>
+
+    <record id="action_prod_chemical_analysis_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_chemical_analysis_list"/>
+        <field name="act_window_id" ref="action_prod_chemical_analysis"/>
+    </record>
+
+    <record id="action_prod_chemical_analysis_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_chemical_analysis_form"/>
+        <field name="act_window_id" ref="action_prod_chemical_analysis"/>
+    </record>
+
+    <record id="action_prod_mechanical_analysis" model="ir.actions.act_window">
+        <field name="name">Mechanical Analysis</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('stage', '=', 'mechanical_analysis')]</field>
+        <field name="context">{'default_stage': 'mechanical_analysis'}</field>
+    </record>
+
+    <record id="action_prod_mechanical_analysis_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_mechanical_analysis_list"/>
+        <field name="act_window_id" ref="action_prod_mechanical_analysis"/>
+    </record>
+
+    <record id="action_prod_mechanical_analysis_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_mechanical_analysis_form"/>
+        <field name="act_window_id" ref="action_prod_mechanical_analysis"/>
+    </record>
+
+    <record id="action_prod_micro_analysis" model="ir.actions.act_window">
+        <field name="name">Micro Analysis</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('stage', '=', 'micro_analysis')]</field>
+        <field name="context">{'default_stage': 'micro_analysis'}</field>
+    </record>
+
+    <record id="action_prod_micro_analysis_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_micro_analysis_list"/>
+        <field name="act_window_id" ref="action_prod_micro_analysis"/>
+    </record>
+
+    <record id="action_prod_micro_analysis_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_micro_analysis_form"/>
+        <field name="act_window_id" ref="action_prod_micro_analysis"/>
+    </record>
+
+    <record id="action_prod_casting_rejection_entry" model="ir.actions.act_window">
+        <field name="name">Casting Rejection Entry</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('stage', '=', 'casting_rejection_entry')]</field>
+        <field name="context">{'default_stage': 'casting_rejection_entry'}</field>
+    </record>
+
+    <record id="action_prod_casting_rejection_entry_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_casting_rejection_entry_list"/>
+        <field name="act_window_id" ref="action_prod_casting_rejection_entry"/>
+    </record>
+
+    <record id="action_prod_casting_rejection_entry_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_casting_rejection_entry_form"/>
+        <field name="act_window_id" ref="action_prod_casting_rejection_entry"/>
+    </record>
+
+    <record id="action_prod_upload_spectro_reading" model="ir.actions.act_window">
+        <field name="name">Upload Spectro Reading</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('stage', '=', 'upload_spectro_reading')]</field>
+        <field name="context">{'default_stage': 'upload_spectro_reading'}</field>
+    </record>
+
+    <record id="action_prod_upload_spectro_reading_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_upload_spectro_reading_list"/>
+        <field name="act_window_id" ref="action_prod_upload_spectro_reading"/>
+    </record>
+
+    <record id="action_prod_upload_spectro_reading_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_upload_spectro_reading_form"/>
+        <field name="act_window_id" ref="action_prod_upload_spectro_reading"/>
+    </record>
+
+    <record id="action_prod_power_consumption_entry" model="ir.actions.act_window">
+        <field name="name">Power Consumption Entry</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('stage', '=', 'power_consumption_entry')]</field>
+        <field name="context">{'default_stage': 'power_consumption_entry'}</field>
+    </record>
+
+    <record id="action_prod_power_consumption_entry_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_power_consumption_entry_list"/>
+        <field name="act_window_id" ref="action_prod_power_consumption_entry"/>
+    </record>
+
+    <record id="action_prod_power_consumption_entry_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_power_consumption_entry_form"/>
+        <field name="act_window_id" ref="action_prod_power_consumption_entry"/>
+    </record>
+
+    <record id="action_prod_heat_reason" model="ir.actions.act_window">
+        <field name="name">Heat Reason</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">form</field>
+        <field name="domain">[('stage', '=', 'heat_reason')]</field>
+        <field name="context">{'default_stage': 'heat_reason'}</field>
+        <field name="view_id" ref="view_heat_reason_entry_form"/>
+    </record>
+
+
+    <record id="action_prod_finish_goods" model="ir.actions.act_window">
+        <field name="name">Finish Goods</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('stage', '=', 'finish_goods')]</field>
+        <field name="context">{'default_stage': 'finish_goods'}</field>
+    </record>
+
+    <record id="action_prod_finish_goods_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_casting_production_entry_list"/>
+        <field name="act_window_id" ref="action_prod_finish_goods"/>
+    </record>
+
+    <record id="action_prod_finish_goods_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_casting_production_entry_form"/>
+        <field name="act_window_id" ref="action_prod_finish_goods"/>
+    </record>
+
+    <record id="action_prod_first_stage_inspection" model="ir.actions.act_window">
+        <field name="name">First Stage Inspection</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('stage', '=', 'first_stage_inspection')]</field>
+        <field name="context">{'default_stage': 'first_stage_inspection'}</field>
+    </record>
+
+    <record id="action_prod_first_stage_inspection_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_first_stage_inspection_entry_list"/>
+        <field name="act_window_id" ref="action_prod_first_stage_inspection"/>
+    </record>
+
+    <record id="action_prod_first_stage_inspection_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_first_stage_inspection_entry_form"/>
+        <field name="act_window_id" ref="action_prod_first_stage_inspection"/>
+    </record>
+
+    <record id="action_prod_second_stage_inspection" model="ir.actions.act_window">
+        <field name="name">Second Stage Inspection</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('stage', '=', 'second_stage_inspection')]</field>
+        <field name="context">{'default_stage': 'second_stage_inspection'}</field>
+    </record>
+
+    <record id="action_prod_second_stage_inspection_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_second_stage_inspection_entry_list"/>
+        <field name="act_window_id" ref="action_prod_second_stage_inspection"/>
+    </record>
+
+    <record id="action_prod_second_stage_inspection_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_second_stage_inspection_entry_form"/>
+        <field name="act_window_id" ref="action_prod_second_stage_inspection"/>
+    </record>
+
+    <!-- <record id="action_prod_correction_dilution" model="ir.actions.act_window">
+        <field name="name">Correction / Dilution</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('stage', '=', 'correction_dilution')]</field>
+        <field name="context">{'default_stage': 'correction_dilution'}</field>
+    </record>
+
+    <record id="action_prod_correction_dilution_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_casting_production_entry_list"/>
+        <field name="act_window_id" ref="action_prod_correction_dilution"/>
+    </record>
+
+    <record id="action_prod_correction_dilution_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_casting_production_entry_form"/>
+        <field name="act_window_id" ref="action_prod_correction_dilution"/>
+    </record> -->
+
+
+    <!-- ==================== MENUS ==================== -->
+
+    <!-- Root Menu -->
+    <menuitem id="menu_mcast_root" name="mCast" web_icon="casting_management,static/description/icon.png" sequence="10"/>
+
+    <record id="action_purchase_order_all_mcast" model="ir.actions.act_window">
+        <field name="name">Purchase Orders</field>
+        <field name="res_model">purchase.order</field>
+        <field name="view_mode">list,kanban,form,pivot,graph,calendar,activity</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a Request for Quotation or Purchase Order.
+            </p>
+        </field>
+    </record>
+
+    <!-- Purchase Top-Level Menu -->
+    <menuitem id="menu_mcast_purchase" name="Purchase" parent="menu_mcast_root" action="action_purchase_order_all_mcast" sequence="5"/>
+
+    <!-- PRODUCTION Top-Level Menu -->
+    <menuitem id="menu_mcast_production" name="Production" parent="menu_mcast_root" sequence="15"/>
+
+    <!-- QUALITY CONTROL (QC) Top-Level Menu -->
+    <menuitem id="menu_mcast_qc" name="QC" parent="menu_mcast_root" sequence="18"/>
+    <menuitem id="menu_qc_test_certificate" name="Material Test Certificates (MTC 3.1)" parent="menu_mcast_qc" action="action_casting_test_certificate" sequence="10"/>
+    <menuitem id="menu_qc_chemical_analysis" name="Chemical Analysis" parent="menu_mcast_qc" action="action_prod_chemical_analysis" sequence="20"/>
+    <menuitem id="menu_qc_mechanical_analysis" name="Mechanical Analysis" parent="menu_mcast_qc" action="action_prod_mechanical_analysis" sequence="30"/>
+    <menuitem id="menu_qc_micro_analysis" name="Micro Analysis" parent="menu_mcast_qc" action="action_prod_micro_analysis" sequence="40"/>
+
+    <!-- PRODUCTION Sub-Menus -->
+    <menuitem id="menu_prod_core_production" name="Core Production" parent="menu_mcast_production" action="action_prod_core_production" sequence="10"/>
+    <menuitem id="menu_prod_mold_production" name="Mold Production" parent="menu_mcast_production" action="action_prod_mold_production" sequence="20"/>
+    <menuitem id="menu_prod_melting_entry" name="Melting Entry" parent="menu_mcast_production" action="action_prod_melting_entry" sequence="30"/>
+    <menuitem id="menu_prod_pouring_entry" name="Pouring Entry" parent="menu_mcast_production" action="action_prod_pouring_entry" sequence="40"/>
+    <menuitem id="menu_prod_knockout" name="Knockout" parent="menu_mcast_production" action="action_prod_knockout" sequence="50"/>
+    <menuitem id="menu_prod_fettling" name="Fettling" parent="menu_mcast_production" action="action_prod_fettling" sequence="60"/>
+    <menuitem id="menu_prod_shotblast" name="Shotblast" parent="menu_mcast_production" action="action_prod_shotblast" sequence="70"/>
+    <menuitem id="menu_prod_grinder" name="Grinder" parent="menu_mcast_production" action="action_prod_grinder" sequence="80"/>
+    <menuitem id="menu_prod_visual_inspection" name="Visual Inspection" parent="menu_mcast_production" action="action_prod_visual_inspection" sequence="90"/>
+    <menuitem id="menu_prod_painting" name="Painting" parent="menu_mcast_production" action="action_prod_painting" sequence="100"/>
+    <menuitem id="menu_prod_galvanize" name="Galvanize" parent="menu_mcast_production" action="action_prod_galvanize" sequence="110"/>
+    <menuitem id="menu_prod_machining" name="Machining" parent="menu_mcast_production" action="action_prod_machining" sequence="120"/>
+    <menuitem id="menu_prod_ced_coating" name="CED Coating" parent="menu_mcast_production" action="action_prod_ced_coating" sequence="130"/>
+    <menuitem id="menu_prod_oil_deeping" name="Oil Deeping" parent="menu_mcast_production" action="action_prod_oil_deeping" sequence="140"/>
+    <menuitem id="menu_prod_molding_rejection_entry" name="Molding Rejection Entry" parent="menu_mcast_production" action="action_prod_molding_rejection_entry" sequence="150"/>
+    <menuitem id="menu_prod_core_rejection_entry" name="Core Rejection Entry" parent="menu_mcast_production" action="action_prod_core_rejection_entry" sequence="160"/>
+    <!-- <menuitem id="menu_prod_heat_treatment_entry" name="Heat Treatment Entry" parent="menu_mcast_production" action="action_prod_heat_treatment_entry" sequence="170"/> -->
+    <menuitem id="menu_prod_chemical_analysis" name="Chemical Analysis" parent="menu_mcast_production" action="action_prod_chemical_analysis" sequence="180"/>
+    <menuitem id="menu_prod_mechanical_analysis" name="Mechanical Analysis" parent="menu_mcast_production" action="action_prod_mechanical_analysis" sequence="190"/>
+    <menuitem id="menu_prod_micro_analysis" name="Micro Analysis" parent="menu_mcast_production" action="action_prod_micro_analysis" sequence="200"/>
+    <menuitem id="menu_prod_casting_rejection_entry" name="Casting Rejection Entry" parent="menu_mcast_production" action="action_prod_casting_rejection_entry" sequence="210"/>
+    <menuitem id="menu_prod_upload_spectro_reading" name="Upload Spectro Reading" parent="menu_mcast_production" action="action_prod_upload_spectro_reading" sequence="220"/>
+    <menuitem id="menu_prod_power_consumption_entry" name="Power Consumption Entry" parent="menu_mcast_production" action="action_prod_power_consumption_entry" sequence="230"/>
+    <menuitem id="menu_prod_heat_reason" name="Heat Reason" parent="menu_mcast_production" action="action_prod_heat_reason" sequence="240"/>
+    <menuitem id="menu_prod_finish_goods" name="Finish Goods" parent="menu_mcast_production" action="action_prod_finish_goods" sequence="250"/>
+    <menuitem id="menu_prod_first_stage_inspection" name="First Stage Inspection" parent="menu_mcast_production" action="action_prod_first_stage_inspection" sequence="260"/>
+    <menuitem id="menu_prod_second_stage_inspection" name="Second Stage Inspection" parent="menu_mcast_production" action="action_prod_second_stage_inspection" sequence="270"/>
+    <!-- <menuitem id="menu_prod_correction_dilution" name="Correction / Dilution" parent="menu_mcast_production" action="action_prod_correction_dilution" sequence="280"/> -->
+
+    <!-- Masters Menu Group -->
+    <menuitem id="menu_mcast_masters" name="Masters" parent="menu_mcast_root" sequence="10"/>
+    <menuitem id="menu_mcast_master_casting" name="Casting Master" parent="menu_mcast_masters" action="action_casting_master_form_view" sequence="10"/>
+    <menuitem id="menu_mcast_master_core" name="Core Master" parent="menu_mcast_masters" action="action_casting_core_form_view" sequence="20"/>
+    <menuitem id="menu_mcast_master_pattern" name="Pattern Master" parent="menu_mcast_masters" action="action_casting_pattern_form_view" sequence="30"/>
+    <menuitem id="menu_mcast_pattern_history_card" name="Tool History Card" parent="menu_mcast_masters" action="action_pattern_history_card" sequence="31"/>
+    <menuitem id="menu_mcast_master_metal_grade" name="Metal Master" parent="menu_mcast_masters" action="action_casting_metal_grade_form_view" sequence="40"/>
+    <menuitem id="menu_mcast_master_charge_master" name="Charge Master" parent="menu_mcast_masters" action="action_casting_charge_master" sequence="42"/>
+    <menuitem id="menu_mcast_master_production_process" name="Production Process Master" parent="menu_mcast_masters" action="action_casting_production_process" sequence="43"/>
+    <menuitem id="menu_mcast_master_route_master" name="Route Master" parent="menu_mcast_masters" action="action_casting_route_master" sequence="44"/>
+    <menuitem id="menu_mcast_master_metal_group" name="Metal Group Master" parent="menu_mcast_masters" action="action_casting_metal_group_form_view" sequence="45"/>
+    <menuitem id="menu_mcast_master_moldbox" name="Mold Box Master" parent="menu_mcast_masters" action="action_casting_moldbox_form_view" sequence="50"/>
+    <menuitem id="menu_mcast_master_moldbox_set" name="Moldbox set(Flask Master)" parent="menu_mcast_masters" action="action_casting_moldbox_set_form_view" sequence="60"/>
+    <menuitem id="menu_mcast_master_sand_type" name="Sand Type Master" parent="menu_mcast_masters" action="action_casting_sand_type_form_view" sequence="70"/>
+    <menuitem id="menu_mcast_master_chill" name="Chill Master" parent="menu_mcast_masters" action="action_casting_chill_form_view" sequence="80"/>
+    <menuitem id="menu_mcast_master_uom" name="UOM Master" parent="menu_mcast_masters" action="action_casting_uom_form_view" sequence="90"/>
+    <menuitem id="menu_mcast_master_molding_process" name="Molding Process Master" parent="menu_mcast_masters" action="action_casting_molding_process_form_view" sequence="100"/>
+    <menuitem id="menu_mcast_master_mold_line" name="Mold Line Master" parent="menu_mcast_masters" action="action_casting_mold_line_form_view" sequence="110"/>
+    <menuitem id="menu_mcast_master_coat" name="Coat Master" parent="menu_mcast_masters" action="action_casting_coat_form_view" sequence="120"/>
+    <menuitem id="menu_mcast_master_supplier" name="Supplier Master" parent="menu_mcast_masters" action="action_casting_supplier_form_view" sequence="130"/>
+    <menuitem id="menu_mcast_master_supplier_config" name="Type Group and Subgroup Master" parent="menu_mcast_masters" action="action_casting_supplier_config" sequence="140"/>
+    <menuitem id="menu_mcast_master_state_city_config" name="State City Master" parent="menu_mcast_masters" action="action_casting_state_city_config" sequence="150"/>
+    <menuitem id="menu_mcast_master_purchase_item" name="Purchase Item Master" parent="menu_mcast_masters" action="action_casting_purchase_item_form_view" sequence="160"/>
+    <menuitem id="menu_mcast_master_foundry_return" name="Foundry Return Master" parent="menu_mcast_masters" action="action_casting_foundry_return_form_view" sequence="165"/>
+    <menuitem id="menu_mcast_master_color_code" name="Color Code Master" parent="menu_mcast_masters" action="action_casting_color_code" sequence="166"/>
+    <menuitem id="menu_mcast_master_furnace" name="Furnace Master" parent="menu_mcast_masters" action="action_casting_furnace_form_view" sequence="170"/>
+    <menuitem id="menu_mcast_master_ladle" name="Ladle Master" parent="menu_mcast_masters" action="action_casting_ladle_master" sequence="175"/>
+    <menuitem id="menu_mcast_master_heat_treatment_cycle" name="Heat Treatment Cycle Master" parent="menu_mcast_masters" action="action_casting_heat_treatment_cycle_form_view" sequence="180"/>
+    <menuitem id="menu_mcast_master_equipment" name="Equipment Master" parent="menu_mcast_masters" action="action_casting_equipment_form_view" sequence="190"/>
+    <menuitem id="menu_mcast_master_component" name="Component Master" parent="menu_mcast_masters" action="action_casting_component_form_view" sequence="200"/>
+    <menuitem id="menu_mcast_master_shift" name="Shift Master" parent="menu_mcast_masters" action="action_casting_shift_form_view" sequence="210"/>
+
+
+
+
+    <!-- Reports Directory Client Action -->
+    <record id="action_mcast_reports_directory" model="ir.actions.client">
+        <field name="name">Reports Directory</field>
+        <field name="tag">casting_management.reports_directory</field>
+    </record>
+
+    <!-- Maintenance Menu Group -->
+    <menuitem id="menu_mcast_maintenance" name="Maintenance" parent="menu_mcast_root" sequence="20"/>
+    <menuitem id="menu_maintenance_calibration_entry" name="Calibration Entry" parent="menu_mcast_maintenance" action="action_casting_calibration_entry" sequence="10"/>
+    <menuitem id="menu_maintenance_breakdown_entry" name="BreakDown Entry" parent="menu_mcast_maintenance" action="action_casting_breakdown_entry" sequence="20"/>
+    <menuitem id="menu_maintenance_due" name="Equipment Maintenance Due" parent="menu_mcast_maintenance" action="action_casting_maintenance_due" sequence="30"/>
+    <menuitem id="menu_maintenance_breakdown_resolve" name="BreakDown Resolve Entry" parent="menu_mcast_maintenance" action="action_casting_breakdown_resolve" sequence="40"/>
+
+    <!-- Reports Menu Group -->
+    <menuitem id="menu_mcast_reports" name="Reports" parent="menu_mcast_root" action="action_mcast_reports_directory" sequence="30"/>
+
+    <menuitem id="menu_mcast_production_estimator" name="Production Estimator" parent="menu_mcast_reports" action="action_casting_production_estimator" sequence="2"/>
+
+    <!-- Sub-menus nested under Reports -->
+    <menuitem id="menu_reports_directory_dashboard" name="Reports Directory" parent="menu_mcast_reports" action="action_mcast_reports_directory" sequence="1"/>
+    <menuitem id="menu_reports_masters" name="Masters" parent="menu_mcast_reports" sequence="5"/>
+    <menuitem id="menu_reports_pattern_shop" name="Pattern Shop" parent="menu_mcast_reports" sequence="10"/>
+    <menuitem id="menu_reports_marketing" name="Marketing" parent="menu_mcast_reports" sequence="20"/>
+    <menuitem id="menu_reports_purchase" name="Purchase" parent="menu_mcast_reports" sequence="30"/>
+    <menuitem id="menu_reports_stores_group" name="Stores" parent="menu_mcast_reports" sequence="40"/>
+    <menuitem id="menu_reports_production" name="Production" parent="menu_mcast_reports" sequence="50"/>
+    <menuitem id="menu_reports_rejection" name="Rejection" parent="menu_mcast_reports" sequence="60"/>
+    <menuitem id="menu_reports_job_work" name="Job Work" parent="menu_mcast_reports" sequence="70"/>
+    <menuitem id="menu_reports_sales" name="Sales" parent="menu_mcast_reports" sequence="80"/>
+    <menuitem id="menu_reports_qc" name="QC" parent="menu_mcast_reports" sequence="90"/>
+    <menuitem id="menu_reports_analysis" name="Analysis" parent="menu_mcast_reports" sequence="100"/>
+    <menuitem id="menu_reports_logs" name="Logs" parent="menu_mcast_reports" sequence="110"/>
+    <menuitem id="menu_reports_maintenance" name="Maintenance" parent="menu_mcast_reports" sequence="120"/>
+    <menuitem id="menu_reports_favourite" name="Favourite" parent="menu_mcast_reports" sequence="130"/>
+
+    <!-- Sub-menus nested under Masters -->
+    <menuitem id="menu_reports_casting_master" name="Casting Master" parent="menu_reports_masters" action="action_casting_master_report" sequence="10"/>
+
+    <!-- Sub-menus nested under Pattern Shop -->
+    <menuitem id="menu_reports_pattern_age" name="Pattern Age Report" parent="menu_reports_pattern_shop" action="action_pattern_age_report" sequence="10"/>
+    <menuitem id="menu_reports_pattern_amortise_cost" name="Pattern Amortise Cost Report" parent="menu_reports_pattern_shop" action="action_pattern_amortise_cost_report" sequence="20"/>
+
+    <!-- Sub-menus nested under Marketing -->
+    <menuitem id="menu_reports_casting_rate_history" name="Casting Rate History" parent="menu_reports_marketing" action="action_marketing_casting_rate_history" sequence="10"/>
+    <menuitem id="menu_reports_delivery_status" name="Delivery Status" parent="menu_reports_marketing" action="action_marketing_delivery_status" sequence="20"/>
+    <menuitem id="menu_reports_order_status_report" name="Order Status Report" parent="menu_reports_marketing" action="action_marketing_order_status_report" sequence="30"/>
+    <menuitem id="menu_reports_pending_order_status" name="Pending Order Status" parent="menu_reports_marketing" action="action_marketing_pending_order_status" sequence="40"/>
+    <menuitem id="menu_reports_ready_for_dispatch" name="Ready for Dispatch Report" parent="menu_reports_marketing" action="action_marketing_ready_for_dispatch" sequence="50"/>
+    <menuitem id="menu_reports_schedule_report" name="Schedule Report" parent="menu_reports_marketing" action="action_marketing_schedule_report" sequence="60"/>
+    <menuitem id="menu_reports_scheduled_deliveries" name="Scheduled Deliveries" parent="menu_reports_marketing" action="action_marketing_scheduled_deliveries" sequence="70"/>
+
+    <!-- Sub-menus nested under Purchase -->
+    <menuitem id="menu_reports_avg_purchase_rate" name="Avg Purchase Rate" parent="menu_reports_purchase" action="action_purchase_avg_purchase_rate" sequence="10"/>
+    <menuitem id="menu_reports_form_27c" name="Form No 27c" parent="menu_reports_purchase" action="action_purchase_form_27c" sequence="20"/>
+    <menuitem id="menu_reports_monthly_bill_letter" name="Monthly Bill Letter" parent="menu_reports_purchase" action="action_purchase_monthly_bill_letter" sequence="30"/>
+    <menuitem id="menu_reports_pending_bill_pass" name="Pending Bill Pass Report" parent="menu_reports_purchase" action="action_purchase_pending_bill_pass" sequence="40"/>
+    <menuitem id="menu_reports_pending_invoice" name="Pending Invoice" parent="menu_reports_purchase" action="action_purchase_pending_invoice" sequence="50"/>
+    <menuitem id="menu_reports_pending_inward" name="Pending Inward" parent="menu_reports_purchase" action="action_purchase_pending_inward" sequence="60"/>
+    <menuitem id="menu_reports_po_follow_up" name="PO Follow Up List" parent="menu_reports_purchase" action="action_purchase_po_follow_up" sequence="70"/>
+    <menuitem id="menu_reports_purchase_report" name="Purchase Report" parent="menu_reports_purchase" action="action_purchase_report_page" sequence="80"/>
+    <menuitem id="menu_reports_purchase_summary" name="Purchase Summary" parent="menu_reports_purchase" action="action_purchase_purchase_summary" sequence="90"/>
+    <menuitem id="menu_reports_raw_material_rate" name="Raw Material Rate History" parent="menu_reports_purchase" action="action_purchase_raw_material_rate" sequence="100"/>
+    <menuitem id="menu_reports_supplier_evaluation" name="Supplier Evaluation Report" parent="menu_reports_purchase" action="action_purchase_supplier_evaluation" sequence="110"/>
+    <menuitem id="menu_reports_top_suppliers" name="Top Suppliers By Amount" parent="menu_reports_purchase" action="action_purchase_top_suppliers" sequence="120"/>
+
+    <!-- Sub-menus nested under Stores group -->
+    <menuitem id="menu_reports_stores_casting_transaction" name="Casting Transaction" parent="menu_reports_stores_group" action="action_stores_casting_transaction" sequence="10"/>
+    <menuitem id="menu_reports_stores_casting_value" name="Casting Value Report" parent="menu_reports_stores_group" action="action_stores_casting_value_report" sequence="20"/>
+    <menuitem id="menu_reports_stores_casting_wise_stock" name="Casting Wise Stock Breakup" parent="menu_reports_stores_group" action="action_stores_casting_wise_stock" sequence="30"/>
+    <menuitem id="menu_reports_stores_consumption_value" name="Consumption Report Value Wise" parent="menu_reports_stores_group" action="action_stores_consumption_value" sequence="40"/>
+    <menuitem id="menu_reports_stores_core_stock" name="Core Stock Report" parent="menu_reports_stores_group" action="action_stores_core_stock" sequence="50"/>
+    <menuitem id="menu_reports_stores_customer_wise_stock" name="Customer Wise Stock Breakup" parent="menu_reports_stores_group" action="action_stores_customer_wise_stock" sequence="60"/>
+    <menuitem id="menu_reports_stores_dead_inventory" name="Dead Inventory Report" parent="menu_reports_stores_group" action="action_stores_dead_inventory_page" sequence="70"/>
+    <menuitem id="menu_reports_stores_excess_stock" name="Excess Stock Report" parent="menu_reports_stores_group" action="action_stores_excess_stock" sequence="80"/>
+    <menuitem id="menu_reports_stores_heat_wise_inventory" name="Heat Wise Inventory Report" parent="menu_reports_stores_group" action="action_stores_heat_wise_inventory" sequence="90"/>
+    <menuitem id="menu_reports_stores_inhouse_vs_purchased" name="Inhouse Vs Purchased Casting Stock" parent="menu_reports_stores_group" action="action_stores_inhouse_vs_purchased" sequence="100"/>
+    <menuitem id="menu_reports_stores_inventory_by_value" name="Inventory Report By Value" parent="menu_reports_stores_group" action="action_stores_inventory_by_value" sequence="110"/>
+    <menuitem id="menu_reports_stores_issue_value_wise" name="Issue Report Value Wise" parent="menu_reports_stores_group" action="action_stores_issue_value_wise" sequence="120"/>
+    <menuitem id="menu_reports_stores_material_exp_date" name="Material With Exp Date" parent="menu_reports_stores_group" action="action_stores_material_exp_date" sequence="130"/>
+    <menuitem id="menu_reports_stores_mold_required" name="Mold Required For Production" parent="menu_reports_stores_group" action="action_stores_mold_required" sequence="140"/>
+    <menuitem id="menu_reports_stores_mold_stock" name="Mold Stock Breakup" parent="menu_reports_stores_group" action="action_stores_mold_stock" sequence="150"/>
+    <menuitem id="menu_reports_stores_pattern_log" name="Pattern Log" parent="menu_reports_stores_group" action="action_stores_pattern_log" sequence="160"/>
+    <menuitem id="menu_reports_stores_pending_returnable_gatepass" name="Pending Returnable Gatepass Report" parent="menu_reports_stores_group" action="action_stores_pending_returnable_gatepass" sequence="170"/>
+    <menuitem id="menu_reports_stores_stock_out_items" name="Stock Out Items" parent="menu_reports_stores_group" action="action_stores_stock_out_items" sequence="180"/>
+    <menuitem id="menu_reports_stores_stock_summary" name="Stock Summary" parent="menu_reports_stores_group" action="action_stores_stock_summary_page" sequence="190"/>
+    <menuitem id="menu_reports_stores_stock_transaction" name="Stock Transaction" parent="menu_reports_stores_group" action="action_stores_stock_transaction" sequence="200"/>
+    <menuitem id="menu_reports_stores_stock_value" name="Stock Value Report" parent="menu_reports_stores_group" action="action_stores_stock_value" sequence="210"/>
+    <menuitem id="menu_reports_stores_stock_value_floor" name="Stock Value Report (Floor)" parent="menu_reports_stores_group" action="action_stores_stock_value_floor" sequence="220"/>
+    <menuitem id="menu_reports_stores_top_sales_inventory" name="Top 5 Sales Inventory Item" parent="menu_reports_stores_group" action="action_stores_top_sales_inventory" sequence="230"/>
+    <menuitem id="menu_mcast_report_wip" name="Wip Report" parent="menu_reports_stores_group" action="action_casting_wip_report" sequence="240"/>
+    <menuitem id="menu_reports_stores_wip_value_wise" name="Wip Report Value Wise" parent="menu_reports_stores_group" action="action_stores_wip_report_value_wise" sequence="250"/>
+
+    <!-- Sub-menus nested under Production -->
+    <menuitem id="menu_reports_production_avg_heat_time" name="Avg Heat Time" parent="menu_reports_production" action="action_production_avg_heat_time" sequence="10"/>
+    <menuitem id="menu_reports_production_casting_traceability" name="Casting Traceability Report" parent="menu_reports_production" action="action_production_casting_traceability" sequence="20"/>
+    <menuitem id="menu_reports_production_casting_melting_cons" name="Casting Wise Melting Consumption" parent="menu_reports_production" action="action_production_casting_melting_cons" sequence="30"/>
+    <menuitem id="menu_reports_production_ced_coating" name="CED Coating Report" parent="menu_reports_production" action="action_production_ced_coating" sequence="40"/>
+    <menuitem id="menu_reports_production_chemical_analysis" name="Chemical Analysis Report" parent="menu_reports_production" action="action_production_chemical_analysis" sequence="50"/>
+    <menuitem id="menu_reports_production_core_required" name="Core Required For Production" parent="menu_reports_production" action="action_production_core_required" sequence="60"/>
+    <menuitem id="menu_reports_production_fettling" name="Fettling Report" parent="menu_reports_production" action="action_production_fettling" sequence="70"/>
+    <menuitem id="menu_reports_production_finish_goods" name="Finish Goods Report" parent="menu_reports_production" action="action_production_finish_goods" sequence="80"/>
+    <menuitem id="menu_reports_production_first_stage_inspection" name="First Stage Inspection Report" parent="menu_reports_production" action="action_production_first_stage_inspection" sequence="90"/>
+    <menuitem id="menu_reports_production_furnace_lining" name="Furnace Lining Report" parent="menu_reports_production" action="action_production_furnace_lining" sequence="100"/>
+    <menuitem id="menu_reports_production_galvanize" name="Galvanize Report" parent="menu_reports_production" action="action_production_galvanize" sequence="110"/>
+    <menuitem id="menu_reports_production_grade_wise" name="Grade Wise Production Chart" parent="menu_reports_production" action="action_production_grade_wise" sequence="120"/>
+    <menuitem id="menu_reports_production_grinder" name="Grinder Report" parent="menu_reports_production" action="action_production_grinder" sequence="130"/>
+    <menuitem id="menu_reports_production_heat_code_trans" name="Heat Code Transaction" parent="menu_reports_production" action="action_production_heat_code_trans" sequence="140"/>
+    <menuitem id="menu_reports_production_heat_properties" name="Heat Properties Report" parent="menu_reports_production" action="action_production_heat_properties_client" sequence="150"/>
+    <menuitem id="menu_reports_production_heat_treatment" name="Heat Treatment Report" parent="menu_reports_production" action="action_production_heat_treatment" sequence="160"/>
+    <menuitem id="menu_reports_production_highest_rejection" name="Highest And No Rejection Chart" parent="menu_reports_production" action="action_production_highest_rejection" sequence="170"/>
+    <menuitem id="menu_reports_production_itemwise" name="Itemwise Production Report" parent="menu_reports_production" action="action_production_itemwise" sequence="180"/>
+    <menuitem id="menu_reports_production_knockout" name="Knockout Report" parent="menu_reports_production" action="action_production_knockout" sequence="190"/>
+    <menuitem id="menu_reports_production_machining" name="Machining Report" parent="menu_reports_production" action="action_production_machining" sequence="200"/>
+    <menuitem id="menu_reports_production_mechanical_analysis" name="Mechanical Analysis Report" parent="menu_reports_production" action="action_production_mechanical_analysis" sequence="210"/>
+    <menuitem id="menu_reports_production_melting_summary" name="Melting Summary Report" parent="menu_reports_production" action="action_production_melting_summary" sequence="220"/>
+    <menuitem id="menu_reports_production_micro_structure" name="Micro Structure Analysis Report" parent="menu_reports_production" action="action_production_micro_structure" sequence="230"/>
+    <menuitem id="menu_reports_production_moldline_wise" name="Moldline Wise Production Analysis" parent="menu_reports_production" action="action_production_moldline_wise" sequence="240"/>
+    <menuitem id="menu_reports_production_month_wise_loss" name="Month Wise Loss(%)" parent="menu_reports_production" action="action_production_month_wise_loss" sequence="250"/>
+    <menuitem id="menu_reports_production_month_wise_detail" name="Month Wise Production Detail Report" parent="menu_reports_production" action="action_production_month_wise_detail" sequence="260"/>
+    <menuitem id="menu_reports_production_oee" name="OEE Report" parent="menu_reports_production" action="action_production_oee" sequence="270"/>
+    <menuitem id="menu_reports_production_oil_deeping" name="Oil Deeping Report" parent="menu_reports_production" action="action_production_oil_deeping" sequence="280"/>
+    <menuitem id="menu_reports_production_painting" name="Painting Report" parent="menu_reports_production" action="action_production_painting" sequence="290"/>
+    <menuitem id="menu_reports_production_pending_production" name="Pending Production" parent="menu_reports_production" action="action_production_pending_production" sequence="300"/>
+    <menuitem id="menu_reports_production_pending_processes" name="Pending Production Processes" parent="menu_reports_production" action="action_production_pending_processes" sequence="310"/>
+    <menuitem id="menu_reports_production_power_factor" name="Power Factor Report" parent="menu_reports_production" action="action_production_power_factor" sequence="320"/>
+    <menuitem id="menu_reports_production_difference" name="Production Difference" parent="menu_reports_production" action="action_production_difference" sequence="330"/>
+    <menuitem id="menu_reports_production_production_report" name="Production Report" parent="menu_reports_production" action="action_production_production_report" sequence="340"/>
+    <menuitem id="menu_reports_production_production_summary" name="Production Summary" parent="menu_reports_production" action="action_production_production_summary" sequence="350"/>
+    <menuitem id="menu_reports_production_target_vs_actual" name="Production Target Vs Actual Report" parent="menu_reports_production" action="action_production_target_vs_actual" sequence="360"/>
+    <menuitem id="menu_reports_production_production_vs_dispatch" name="Production Vs Dispatch" parent="menu_reports_production" action="action_production_production_vs_dispatch" sequence="370"/>
+    <menuitem id="menu_reports_production_second_stage_inspection" name="Second Stage Inspection Report" parent="menu_reports_production" action="action_production_second_stage_inspection" sequence="380"/>
+    <menuitem id="menu_reports_production_shotblast" name="Shotblast Report" parent="menu_reports_production" action="action_production_shotblast" sequence="390"/>
+    <menuitem id="menu_reports_production_standard_recipe_cons" name="Standard Recipe Vs Actual Material Consumption Report" parent="menu_reports_production" action="action_production_standard_recipe_cons" sequence="400"/>
+    <menuitem id="menu_reports_production_visual_inspection" name="Visual Inspection Report" parent="menu_reports_production" action="action_production_visual_inspection" sequence="410"/>
+
+    <!-- Sub-menus nested under Rejection -->
+    <menuitem id="menu_reports_rejection_casting_wise" name="Casting Wise Rejection" parent="menu_reports_rejection" action="action_rejection_casting_wise" sequence="10"/>
+    <menuitem id="menu_reports_rejection_core" name="Core Rejection Report" parent="menu_reports_rejection" action="action_rejection_core" sequence="20"/>
+    <menuitem id="menu_reports_rejection_customer" name="Customer Rejection Report" parent="menu_reports_rejection" action="action_rejection_customer" sequence="30"/>
+    <menuitem id="menu_reports_rejection_job_work" name="Job Work Rejection" parent="menu_reports_rejection" action="action_rejection_job_work" sequence="40"/>
+    <menuitem id="menu_reports_rejection_on_hold" name="On Hold Reason Wise Rejection" parent="menu_reports_rejection" action="action_rejection_on_hold" sequence="50"/>
+    <menuitem id="menu_reports_rejection_operator_wise" name="Operator Wise Casting Rejection Report" parent="menu_reports_rejection" action="action_rejection_operator_wise" sequence="60"/>
+    <menuitem id="menu_reports_rejection_process_wise" name="Process Wise Rejection Report" parent="menu_reports_rejection" action="action_rejection_process_wise" sequence="70"/>
+    <menuitem id="menu_reports_rejection_reason_wise" name="Reason Wise Rejection" parent="menu_reports_rejection" action="action_rejection_reason_wise" sequence="80"/>
+    <menuitem id="menu_reports_rejection_against_inspection" name="Rejection Against Inspection Report" parent="menu_reports_rejection" action="action_rejection_against_inspection" sequence="90"/>
+    <menuitem id="menu_reports_rejection_pareto" name="Rejection Pareto Chart" parent="menu_reports_rejection" action="action_rejection_pareto" sequence="100"/>
+    <menuitem id="menu_reports_rejection_report" name="Rejection Report" parent="menu_reports_rejection" action="action_rejection_report" sequence="110"/>
+    <menuitem id="menu_reports_rejection_summary" name="Rejection Summary" parent="menu_reports_rejection" action="action_rejection_summary_client" sequence="120"/>
+    <menuitem id="menu_reports_rejection_sand_type" name="Sand Type Wise Rejection" parent="menu_reports_rejection" action="action_rejection_sand_type_client" sequence="130"/>
+    <menuitem id="menu_reports_rejection_shell" name="Shell Rejection Report" parent="menu_reports_rejection" action="action_shell_rejection_report" sequence="140"/>
+
+    <!-- Sub-menus nested under Job Work -->
+    <menuitem id="menu_reports_jobwork_casting_transaction" name="Casting Transaction For Jobwork" parent="menu_reports_job_work" action="action_jobwork_casting_transaction" sequence="10"/>
+    <menuitem id="menu_reports_jobwork_itc_report" name="ITC Report" parent="menu_reports_job_work" action="action_jobwork_itc_report" sequence="20"/>
+    <menuitem id="menu_reports_jobwork_out_performance" name="Job Out Performance" parent="menu_reports_job_work" action="action_jobwork_out_performance" sequence="30"/>
+    <menuitem id="menu_reports_jobwork_payment" name="Jobwork Payment Report" parent="menu_reports_job_work" action="action_jobwork_payment" sequence="40"/>
+    <menuitem id="menu_reports_jobwork_material_consumption" name="Material Consumption At Jobwork" parent="menu_reports_job_work" action="action_jobwork_material_consumption" sequence="50"/>
+    <menuitem id="menu_reports_jobwork_pending_status" name="Pending Job Work Status" parent="menu_reports_job_work" action="action_jobwork_pending_status" sequence="60"/>
+
+    <!-- Sub-menus nested under Sales -->
+    <menuitem id="menu_reports_sales_casting_dispatch" name="Casting Dispatch Report" parent="menu_reports_sales" action="action_sales_casting_dispatch" sequence="10"/>
+    <menuitem id="menu_reports_sales_customer_tonnage" name="Customer Tonnage Report" parent="menu_reports_sales" action="action_sales_customer_tonnage" sequence="20"/>
+    <menuitem id="menu_reports_sales_customerwise_comparison" name="Customerwise Sales Comparison" parent="menu_reports_sales" action="action_sales_customerwise_comparison" sequence="30"/>
+    <menuitem id="menu_reports_sales_dispatch_advice_pending" name="Dispatch Advice Pending Report" parent="menu_reports_sales" action="action_sales_dispatch_advice_pending" sequence="40"/>
+    <menuitem id="menu_reports_sales_dispatch_details" name="Dispatch Details Report" parent="menu_reports_sales" action="action_sales_dispatch_details" sequence="50"/>
+    <menuitem id="menu_reports_sales_dispatch_vs_return" name="Dispatch Vs Return Report" parent="menu_reports_sales" action="action_sales_dispatch_vs_return" sequence="60"/>
+    <menuitem id="menu_reports_sales_export_summary" name="Export Summary" parent="menu_reports_sales" action="action_sales_export_summary" sequence="70"/>
+    <menuitem id="menu_reports_sales_gstr1_hsn" name="Gstr-1 Hsn/sac Summary" parent="menu_reports_sales" action="action_sales_gstr1_hsn" sequence="80"/>
+    <menuitem id="menu_reports_sales_invoice_report" name="Invoice Report" parent="menu_reports_sales" action="action_sales_invoice_report" sequence="90"/>
+    <menuitem id="menu_reports_sales_itemwise_detail" name="Item Wise Sales Detail" parent="menu_reports_sales" action="action_sales_itemwise_detail" sequence="100"/>
+    <menuitem id="menu_reports_sales_metal_group_wise" name="Metal Group Wise Sales Chart" parent="menu_reports_sales" action="action_sales_metal_group_wise" sequence="110"/>
+    <menuitem id="menu_reports_sales_order_vs_sales" name="Order Vs Sales Chart" parent="menu_reports_sales" action="action_sales_order_vs_sales" sequence="120"/>
+    <menuitem id="menu_reports_sales_sales_report" name="Sales Report" parent="menu_reports_sales" action="action_sales_sales_report" sequence="130"/>
+    <menuitem id="menu_reports_sales_sales_vs_return" name="Sales Vs Return" parent="menu_reports_sales" action="action_sales_sales_vs_return" sequence="140"/>
+    <menuitem id="menu_reports_sales_stock_transfer" name="Stock Transfer Report" parent="menu_reports_sales" action="action_sales_stock_transfer" sequence="150"/>
+    <menuitem id="menu_reports_sales_top_sales_items" name="Top 10 Sales Items Chart" parent="menu_reports_sales" action="action_sales_top_sales_items" sequence="160"/>
+
+    <!-- Sub-menus nested under QC -->
+    <menuitem id="menu_reports_qc_supplier_delivery_performance" name="Supplier Delivery Performance" parent="menu_reports_qc" action="action_qc_supplier_delivery_performance" sequence="10"/>
+
+    <!-- Sub-menus nested under Analysis -->
+    <menuitem id="menu_reports_analysis_casting_production_trend" name="Casting Production Trend Chart" parent="menu_reports_analysis" action="action_analysis_casting_production_trend" sequence="10"/>
+    <menuitem id="menu_reports_analysis_casting_sales_trend" name="Casting Sales Trend Chart" parent="menu_reports_analysis" action="action_analysis_casting_sales_trend" sequence="20"/>
+    <menuitem id="menu_reports_analysis_casting_comparison" name="Casting Wise Comparison Analysis" parent="menu_reports_analysis" action="action_casting_wise_comparison_page" sequence="30"/>
+    <menuitem id="menu_reports_analysis_costing" name="Costing Report" parent="menu_reports_analysis" action="action_analysis_costing" sequence="40"/>
+    <menuitem id="menu_reports_analysis_customerwise_mom" name="Customerwise Comparison (MOM)" parent="menu_reports_analysis" action="action_customerwise_mom_page" sequence="50"/>
+    <menuitem id="menu_reports_analysis_daily_production" name="Daily Production Chart" parent="menu_reports_analysis" action="action_analysis_daily_production" sequence="60"/>
+    <menuitem id="menu_reports_analysis_daywise_heat" name="Day Wise No Of Heat Chart" parent="menu_reports_analysis" action="action_analysis_daywise_heat" sequence="70"/>
+    <menuitem id="menu_reports_analysis_opd" name="OPD Report" parent="menu_reports_analysis" action="action_opd_report_page" sequence="80"/>
+    <menuitem id="menu_reports_analysis_power_consumption" name="Power Consumption Report" parent="menu_reports_analysis" action="action_analysis_power_consumption" sequence="90"/>
+    <menuitem id="menu_reports_analysis_production_vs_rejection" name="Production Vs Rejection Trend Chart" parent="menu_reports_analysis" action="action_analysis_production_vs_rejection" sequence="100"/>
+    <menuitem id="menu_reports_analysis_purchase_amount_trend" name="Purchase Amount Trend Chart" parent="menu_reports_analysis" action="action_analysis_purchase_amount_trend" sequence="110"/>
+    <menuitem id="menu_reports_analysis_purchase_price_trend" name="Purchase Price Trend Chart" parent="menu_reports_analysis" action="action_analysis_purchase_price_trend" sequence="120"/>
+    <menuitem id="menu_reports_analysis_sales_amount_trend" name="Sales Amount Trend Chart" parent="menu_reports_analysis" action="action_analysis_sales_amount_trend" sequence="130"/>
+
+    <!-- Sub-menus nested under Logs -->
+    <menuitem id="menu_reports_logs_email" name="Email Log" parent="menu_reports_logs" action="action_logs_email" sequence="10"/>
+    <menuitem id="menu_reports_logs_notification" name="Notification Log" parent="menu_reports_logs" action="action_logs_notification" sequence="20"/>
+    <menuitem id="menu_reports_logs_reminder" name="Reminder Log" parent="menu_reports_logs" action="action_logs_reminder" sequence="30"/>
+    <menuitem id="menu_reports_logs_sender_confirmation" name="Sender Confirmation Log" parent="menu_reports_logs" action="action_logs_sender_confirmation" sequence="40"/>
+    <menuitem id="menu_reports_logs_user_history" name="User Log History" parent="menu_reports_logs" action="action_user_log_history_page" sequence="50"/>
+
+    <!-- Sub-menus nested under Maintenance -->
+    <menuitem id="menu_reports_maintenance_breakdown" name="Breakdown Report" parent="menu_reports_maintenance" action="action_maintenance_breakdown" sequence="10"/>
+    <menuitem id="menu_reports_maintenance_equipment_pareto" name="Equipment Pareto Analysis" parent="menu_reports_maintenance" action="action_maintenance_equipment_pareto" sequence="20"/>
+    <menuitem id="menu_reports_maintenance_mttr_mtbf" name="MTTR MTBF MTTF Report" parent="menu_reports_maintenance" action="action_maintenance_mttr_mtbf" sequence="30"/>
+
+    <!-- Registers Menu Group -->
+<!--    <menuitem id="menu_mcast_registers" name="Registers" parent="menu_mcast_root" sequence="20"/>-->
+<!--    <menuitem id="menu_mcast_register_casting" name="Casting Register" parent="menu_mcast_registers" action="action_casting_master_register_view" sequence="10"/>-->
+<!--    <menuitem id="menu_mcast_register_core" name="Core Register" parent="menu_mcast_registers" action="action_casting_core_register_view" sequence="20"/>-->
+<!--    <menuitem id="menu_mcast_register_pattern" name="Pattern Register" parent="menu_mcast_registers" action="action_casting_pattern_register_view" sequence="30"/>-->
+<!--    <menuitem id="menu_mcast_register_metal_grade" name="Metal Register" parent="menu_mcast_registers" action="action_casting_metal_grade_register_view" sequence="40"/>-->
+<!--    <menuitem id="menu_mcast_register_moldbox" name="Mold Box Register" parent="menu_mcast_registers" action="action_casting_moldbox_register_view" sequence="50"/>-->
+<!--    <menuitem id="menu_mcast_register_moldbox_set" name="Moldbox set(Flask Register)" parent="menu_mcast_registers" action="action_casting_moldbox_set_register_view" sequence="60"/>-->
+<!--    <menuitem id="menu_mcast_register_sand_type" name="Sand Type Register" parent="menu_mcast_registers" action="action_casting_sand_type_register_view" sequence="70"/>-->
+<!--    <menuitem id="menu_mcast_register_chill" name="Chill Register" parent="menu_mcast_registers" action="action_casting_chill_register_view" sequence="80"/>-->
+<!--    <menuitem id="menu_mcast_register_uom" name="UOM Register" parent="menu_mcast_registers" action="action_casting_uom_register_view" sequence="90"/>-->
+<!--    <menuitem id="menu_mcast_register_molding_process" name="Molding Process Register" parent="menu_mcast_registers" action="action_casting_molding_process_register_view" sequence="100"/>-->
+<!--    <menuitem id="menu_mcast_register_mold_line" name="Mold Line Register" parent="menu_mcast_registers" action="action_casting_mold_line_register_view" sequence="110"/>-->
+<!--    <menuitem id="menu_mcast_register_coat" name="Coat Register" parent="menu_mcast_registers" action="action_casting_coat_register_view" sequence="120"/>-->
+<!--    <menuitem id="menu_mcast_register_supplier" name="Supplier Register" parent="menu_mcast_registers" action="action_casting_supplier_register_view" sequence="130"/>-->
+<!--    <menuitem id="menu_mcast_register_purchase_item" name="Purchase Item Register" parent="menu_mcast_registers" action="action_casting_purchase_item_register_view" sequence="140"/>-->
+<!--    <menuitem id="menu_mcast_register_furnace" name="Furnace Register" parent="menu_mcast_registers" action="action_casting_furnace_register_view" sequence="150"/>-->
+
+</odoo>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Job Work Rejection Report List View -->
+    <record id="view_casting_jobwork_rejection_report_list" model="ir.ui.view">
+        <field name="name">casting.jobwork.rejection.report.list</field>
+        <field name="model">casting.jobwork.rejection.report</field>
+        <field name="arch" type="xml">
+            <list string="Job Work Rejection" create="false" edit="false" delete="false">
+                <field name="casting_code" string="Casting Code"/>
+                <field name="casting_id" string="Casting Name"/>
+                <field name="metal_name" string="Metal Name"/>
+                <field name="jo_no" string="JO NO"/>
+                <field name="jo_qty" string="JO Qty" sum="Total JO Qty"/>
+                <field name="jo_weight" string="JO Weight" sum="Total JO Weight"/>
+                <field name="rej_qty" string="Rej Qty" sum="Total Rej Qty"/>
+                <field name="rej_weight" string="Rej Weight" sum="Total Rej Weight"/>
+                <field name="rej_percent" string="Rej (%)"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Job Work Rejection Report Search View -->
+    <record id="view_casting_jobwork_rejection_report_search" model="ir.ui.view">
+        <field name="name">casting.jobwork.rejection.report.search</field>
+        <field name="model">casting.jobwork.rejection.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Job Work Rejection">
+                <field name="jo_no" string="JO NO"/>
+                <field name="casting_id" string="Casting Name"/>
+                <field name="casting_code" string="Casting Code"/>
+            </search>
+        </field>
+    </record>
+</odoo>

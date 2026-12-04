@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Supplier Delivery Performance List View -->
+    <record id="view_casting_supplier_delivery_performance_list" model="ir.ui.view">
+        <field name="name">casting.supplier.delivery.performance.report.list</field>
+        <field name="model">casting.supplier.delivery.performance.report</field>
+        <field name="arch" type="xml">
+            <list string="Supplier Delivery Performance" create="0" edit="0" delete="0">
+                <field name="sr_no" string="Sr No"/>
+                <field name="po_no"/>
+                <field name="po_date"/>
+                <field name="supplier_name"/>
+                <field name="item_code"/>
+                <field name="item_name"/>
+                <field name="required_date"/>
+                <field name="inward_no"/>
+                <field name="inward_date"/>
+                <field name="delay" string="Delay (Days)"/>
+                <field name="uom"/>
+                <field name="po_qty" sum="Total PO Qty"/>
+                <field name="inward_qty" sum="Total Inward"/>
+                <field name="ok_qty" sum="Total OK"/>
+                <field name="rej_qty" sum="Total Rej"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Supplier Delivery Performance Search View -->
+    <record id="view_casting_supplier_delivery_performance_search" model="ir.ui.view">
+        <field name="name">casting.supplier.delivery.performance.report.search</field>
+        <field name="model">casting.supplier.delivery.performance.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Supplier Delivery Performance">
+                <field name="po_no"/>
+                <field name="supplier_name"/>
+                <field name="item_code"/>
+                <field name="item_name"/>
+                <filter string="Supplier" name="group_by_supplier" context="{'group_by': 'supplier_name'}"/>
+                <filter string="PO Date" name="group_by_po_date" context="{'group_by': 'po_date'}"/>
+                <filter string="Item" name="group_by_item" context="{'group_by': 'item_name'}"/>
+            </search>
+        </field>
+    </record>
+</odoo>

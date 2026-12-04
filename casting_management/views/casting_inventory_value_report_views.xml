@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inventory Report By Value – List View -->
+    <record id="view_casting_inventory_value_report_list" model="ir.ui.view">
+        <field name="name">casting.inventory.value.report.list</field>
+        <field name="model">casting.inventory.value.report</field>
+        <field name="arch" type="xml">
+            <list string="Inventory Report By Value"
+                  create="false" edit="false" delete="false">
+                <field name="item_type"       string="Item Type"   optional="hide"/>
+                <field name="sr_no"           string="Sr No"/>
+                <field name="item_name"       string="Item Name"/>
+                <field name="item_code"       string="Item Code"/>
+                <field name="uom_id"          string="UOM"/>
+                <field name="rate"            string="Rate"        sum="Total Rate"/>
+                <field name="total_value"     string="Total Value" sum="Grand Total Value"/>
+                <field name="stock"           string="Stock"       sum="Total Stock"/>
+                <!-- Grade column – visible only when grouped by Casting -->
+                <field name="metal_grade_id"  string="Grade"       optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_casting_inventory_value_report_search" model="ir.ui.view">
+        <field name="name">casting.inventory.value.report.search</field>
+        <field name="model">casting.inventory.value.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Inventory">
+                <field name="item_name"      string="Item Name"/>
+                <field name="item_code"      string="Item Code"/>
+                <field name="metal_grade_id" string="Grade"/>
+                <separator/>
+                <filter name="filter_casting"
+                        string="Casting"
+                        domain="[('item_type','=','Casting')]"/>
+                <filter name="filter_raw_material"
+                        string="Raw Material"
+                        domain="[('item_type','=','Raw Material')]"/>
+                <separator/>
+                <filter name="group_by_item_type"
+                        string="Group by Item Type"
+                        context="{'group_by': 'item_type'}"/>
+            </search>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.casting</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="90"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Casting Management" string="Casting Management" name="casting_management">
+                    <block title="Groq AI Settings (Predictive Rejection Guard)" name="groq_ai_settings">
+                        <setting title="Groq API Key" help="Enter your Groq API key for AI Predictive Defect Risk Guard">
+                            <field name="groq_api_key" password="True"/>
+                        </setting>
+                        <setting title="Groq AI Model" help="Enter model ID from Groq (e.g. llama-3.3-70b-versatile, openai/gpt-oss-120b, deepseek-r1-distill-qwen-32b)">
+                            <field name="groq_model" placeholder="e.g. llama-3.3-70b-versatile"/>
+                            <div class="mt-2">
+                                <button name="action_test_groq_connection" string="⚡ Test Groq AI Connection" type="object" class="btn btn-primary btn-sm"/>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_casting_config_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'module': 'casting_management'}</field>
+    </record>
+
+    <menuitem id="menu_casting_config_settings"
+              name="Settings"
+              parent="menu_mcast_root"
+              action="action_casting_config_settings"
+              sequence="100"/>
+</odoo>

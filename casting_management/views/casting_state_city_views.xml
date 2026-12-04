@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- State City Config Form View -->
+    <record id="view_casting_state_city_config_form" model="ir.ui.view">
+        <field name="name">casting.state.city.config.form</field>
+        <field name="model">casting.state.city.config</field>
+        <field name="arch" type="xml">
+            <form string="State City Master" edit="1" create="0" delete="0">
+                <sheet>
+                    <field name="selected_city_id" invisible="1"/>
+                    <field name="selected_state_id" invisible="1"/>
+                    <field name="selected_country_id" invisible="1"/>
+                    <div class="oe_title">
+                        <h1>State City Master</h1>
+                    </div>
+                    <notebook>
+                        <!-- Tab 1: Country -->
+                        <page string="Country" invisible="selected_state_id or selected_city_id">
+                            <div class="p-3">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <group>
+                                            <field name="tmp_country_name" string="Country"/>
+                                            <field name="tmp_country_code" string="Code"/>
+                                        </group>
+                                    </div>
+                                </div>
+                                <div class="text-center my-2">
+                                    <button name="action_add_country" type="object" string="Save" class="btn btn-primary mx-1"/>
+                                    <button name="action_cancel_country" type="object" string="Cancel" class="btn btn-secondary mx-1"/>
+                                </div>
+
+                                <separator string="Country Records"/>
+                                <field name="country_ids" readonly="1" nolabel="1">
+                                    <list create="false" edit="false" delete="false">
+                                        <field name="name" string="CountryName"/>
+                                        <field name="code" string="CountryCod"/>
+                                        <button name="action_select_for_edit" type="object" string="EDIT" class="btn btn-link"/>
+                                        <button name="action_delete_record" type="object" string="DELETE" class="btn btn-link text-danger" confirm="Are you sure you want to delete this country?"/>
+                                    </list>
+                                </field>
+                            </div>
+                        </page>
+
+                        <!-- Tab 2: State -->
+                        <page string="State" invisible="selected_country_id or selected_city_id">
+                            <div class="p-3">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <group>
+                                            <field name="tmp_state_country_id" string="Country" options="{'no_create': True}"/>
+                                            <field name="tmp_state_name" string="State"/>
+                                            <field name="tmp_state_code" string="State Code"/>
+                                        </group>
+                                    </div>
+                                </div>
+                                <div class="text-center my-2">
+                                    <button name="action_add_state" type="object" string="Save" class="btn btn-primary mx-1"/>
+                                    <button name="action_cancel_state" type="object" string="Cancel" class="btn btn-secondary mx-1"/>
+                                </div>
+
+                                <separator string="State Records"/>
+                                <field name="state_ids" readonly="1" nolabel="1">
+                                    <list create="false" edit="false" delete="false">
+                                        <field name="name" string="State"/>
+                                        <field name="code" string="State Code"/>
+                                        <field name="country_id" string="Country"/>
+                                        <button name="action_select_for_edit" type="object" string="EDIT" class="btn btn-link"/>
+                                        <button name="action_delete_record" type="object" string="DELETE" class="btn btn-link text-danger" confirm="Are you sure you want to delete this state?"/>
+                                    </list>
+                                </field>
+                            </div>
+                        </page>
+
+                        <!-- Tab 3: City -->
+                        <page string="City" invisible="selected_country_id or selected_state_id">
+                            <div class="p-3">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <group>
+                                            <field name="tmp_city_country_id" string="Country" options="{'no_create': True}"/>
+                                            <field name="tmp_city_state_id" string="State" options="{'no_create': True}"/>
+                                            <field name="tmp_city_name" string="City"/>
+                                        </group>
+                                    </div>
+                                </div>
+                                <div class="text-center my-2">
+                                    <button name="action_add_city" type="object" string="Save" class="btn btn-primary mx-1"/>
+                                    <button name="action_cancel_city" type="object" string="Cancel" class="btn btn-secondary mx-1"/>
+                                </div>
+
+                                <separator string="City Records"/>
+                                <field name="city_ids" readonly="1" nolabel="1">
+                                    <list create="false" edit="false" delete="false">
+                                        <field name="name" string="City"/>
+                                        <field name="state_id" string="State"/>
+                                        <field name="country_id" string="Country"/>
+                                        <button name="action_select_for_edit" type="object" string="EDIT" class="btn btn-link"/>
+                                        <button name="action_delete_record" type="object" string="DELETE" class="btn btn-link text-danger" confirm="Are you sure you want to delete this city?"/>
+                                    </list>
+                                </field>
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <!-- Default Config Record Initialization -->
+    <data noupdate="1">
+        <record id="default_casting_state_city_config" model="casting.state.city.config"/>
+    </data>
+
+    <!-- Window Action -->
+    <record id="action_casting_state_city_config" model="ir.actions.act_window">
+        <field name="name">State City Master</field>
+        <field name="res_model">casting.state.city.config</field>
+        <field name="view_mode">form</field>
+        <field name="res_id" ref="casting_management.default_casting_state_city_config"/>
+        <field name="target">current</field>
+    </record>
+
+    <!-- Country Views -->
+    <record id="view_casting_country_tree" model="ir.ui.view">
+        <field name="name">casting.country.list</field>
+        <field name="model">casting.country</field>
+        <field name="arch" type="xml">
+            <list string="Countries">
+                <field name="name" string="Country Name"/>
+                <field name="code" string="Country Code"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_casting_country_form" model="ir.ui.view">
+        <field name="name">casting.country.form</field>
+        <field name="model">casting.country</field>
+        <field name="arch" type="xml">
+            <form string="Country">
+                <sheet>
+                    <group>
+                        <field name="name" string="Country Name" required="1"/>
+                        <field name="code" string="Country Code" required="1"/>
+                    </group>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <!-- State Views -->
+    <record id="view_casting_state_tree" model="ir.ui.view">
+        <field name="name">casting.state.list</field>
+        <field name="model">casting.state</field>
+        <field name="arch" type="xml">
+            <list string="States">
+                <field name="name" string="State Name"/>
+                <field name="code" string="State Code"/>
+                <field name="country_id" string="Country"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_casting_state_form" model="ir.ui.view">
+        <field name="name">casting.state.form</field>
+        <field name="model">casting.state</field>
+        <field name="arch" type="xml">
+            <form string="State">
+                <sheet>
+                    <group>
+                        <field name="name" string="State Name" required="1"/>
+                        <field name="code" string="State Code" required="1"/>
+                        <field name="country_id" string="Country"/>
+                    </group>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <!-- City Views -->
+    <record id="view_casting_city_tree" model="ir.ui.view">
+        <field name="name">casting.city.list</field>
+        <field name="model">casting.city</field>
+        <field name="arch" type="xml">
+            <list string="Cities">
+                <field name="name" string="City Name"/>
+                <field name="state_id" string="State"/>
+                <field name="country_id" string="Country"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_casting_city_form" model="ir.ui.view">
+        <field name="name">casting.city.form</field>
+        <field name="model">casting.city</field>
+        <field name="arch" type="xml">
+            <form string="City">
+                <sheet>
+                    <group>
+                        <field name="name" string="City Name" required="1"/>
+                        <field name="country_id" string="Country"/>
+                        <field name="state_id" string="State" domain="[('country_id', '=', country_id)]"/>
+                    </group>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+</odoo>

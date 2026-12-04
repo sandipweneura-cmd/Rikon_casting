@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Furnace Lining Report List View -->
+    <record id="view_casting_furnace_lining_report_list" model="ir.ui.view">
+        <field name="name">casting.furnace.lining.report.list</field>
+        <field name="model">casting.furnace.lining.report</field>
+        <field name="arch" type="xml">
+            <list string="Furnace Lining Report" create="false" edit="false" delete="false">
+                <field name="sequence" string="Sr No"/>
+                <field name="furnace_id" string="Furnace"/>
+                <field name="from_date" string="From Date"/>
+                <field name="to_date" string="To Date"/>
+                <field name="life_of_lining" string="Life of Lining"/>
+                <field name="no_of_heat_done" string="No of Heat Done" sum="Total Heats Done"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Furnace Lining Report Search View -->
+    <record id="view_casting_furnace_lining_report_search" model="ir.ui.view">
+        <field name="name">casting.furnace.lining.report.search</field>
+        <field name="model">casting.furnace.lining.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Furnace Lining Report">
+                <field name="furnace_id"/>
+                <group>
+                    <filter string="Furnace" name="group_by_furnace" context="{'group_by': 'furnace_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

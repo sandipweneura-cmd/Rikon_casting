@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_casting_pattern_history_card" model="ir.sequence">
+            <field name="name">Tool History Card Sequence</field>
+            <field name="code">casting.pattern.history.card</field>
+            <field name="prefix">THC/%(range_year)s/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

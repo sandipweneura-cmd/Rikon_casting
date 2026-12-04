@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Mold Box List View -->
+    <record id="view_casting_moldbox_list" model="ir.ui.view">
+        <field name="name">casting.moldbox.list</field>
+        <field name="model">casting.moldbox</field>
+        <field name="arch" type="xml">
+            <list string="Mold Boxes">
+                <field name="name"/>
+                <field name="length"/>
+                <field name="width"/>
+                <field name="height"/>
+                <field name="uom_id"/>
+                <field name="qty"/>
+                <field name="volume"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Mold Box Form View -->
+    <record id="view_casting_moldbox_form" model="ir.ui.view">
+        <field name="name">casting.moldbox.form</field>
+        <field name="model">casting.moldbox</field>
+        <field name="arch" type="xml">
+            <form string="Mold Box Master">
+                <sheet>
+<!--                    <div class="oe_button_box" name="button_box">-->
+<!--                        <button name="action_view_registers" type="object" class="oe_stat_button" icon="fa-list-alt" string="Register"/>-->
+<!--                    </div>-->
+                    <div class="oe_title">
+                        <h1>MoldBox Master</h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name" string="Mold Box"/>
+                            <label for="length"/>
+                            <div class="o_row" style="max-width: 150px;">
+                                <field name="length" class="oe_inline"/>
+                                <span class="o_form_label oe_inline">mm</span>
+                            </div>
+                            <label for="width"/>
+                            <div class="o_row" style="max-width: 150px;">
+                                <field name="width" class="oe_inline"/>
+                                <span class="o_form_label oe_inline">mm</span>
+                            </div>
+                            <label for="height"/>
+                            <div class="o_row" style="max-width: 150px;">
+                                <field name="height" class="oe_inline"/>
+                                <span class="o_form_label oe_inline">mm</span>
+                            </div>
+                        </group>
+                        <group>
+                            <field name="qty"/>
+                            <field name="uom_id" string="Unit of Measure"/>
+                            <field name="volume"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+</odoo>

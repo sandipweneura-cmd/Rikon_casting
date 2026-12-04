@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ==================== EMAIL LOG ==================== -->
+
+    <record id="view_casting_email_log_list" model="ir.ui.view">
+        <field name="name">casting.email.log.list</field>
+        <field name="model">casting.email.log</field>
+        <field name="arch" type="xml">
+            <list string="Email Log" create="false" edit="false" delete="false">
+                <field name="email_state" string="Email Sent Status" decoration-success="email_state == 'sent'"
+                       decoration-warning="email_state == 'outgoing'"
+                       decoration-danger="email_state == 'exception'"
+                       decoration-muted="email_state == 'cancel'"/>
+                <field name="party_name" string="Party Name"/>
+                <field name="customer_order_no" string="Customer Order No."/>
+                <field name="date" string="Date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_casting_email_log_search" model="ir.ui.view">
+        <field name="name">casting.email.log.search</field>
+        <field name="model">casting.email.log</field>
+        <field name="arch" type="xml">
+            <search string="Email Log">
+                <field name="party_name"/>
+                <field name="customer_order_no"/>
+                <filter string="Sent" name="sent" domain="[('email_state','=','sent')]"/>
+                <filter string="Outgoing" name="outgoing" domain="[('email_state','=','outgoing')]"/>
+                <filter string="Exception" name="exception" domain="[('email_state','=','exception')]"/>
+                <filter string="Cancelled" name="cancel" domain="[('email_state','=','cancel')]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- ==================== NOTIFICATION LOG ==================== -->
+
+    <!-- Popup form view for notification body detail -->
+    <record id="view_casting_notification_log_form" model="ir.ui.view">
+        <field name="name">casting.notification.log.form</field>
+        <field name="model">casting.notification.log</field>
+        <field name="arch" type="xml">
+            <form string="Notification Detail" create="false" edit="false" delete="false">
+                <sheet>
+                    <group>
+                        <field name="notification_title" string="Notification Title" readonly="1"/>
+                        <field name="user_name" string="User" readonly="1"/>
+                        <field name="notification_time" string="Notification Time" readonly="1"/>
+                        <field name="is_read" string="Read" widget="boolean" readonly="1"/>
+                        <field name="read_datetime" string="Read DateTime" readonly="1"/>
+                        <field name="read_difference" string="Read Difference (In Hr:Mn)" readonly="1"/>
+                    </group>
+                    <separator string="Notification Body"/>
+                    <field name="body" widget="html" readonly="1" nolabel="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_casting_notification_log_list" model="ir.ui.view">
+        <field name="name">casting.notification.log.list</field>
+        <field name="model">casting.notification.log</field>
+        <field name="arch" type="xml">
+            <list string="Notification Log" create="false" edit="false" delete="false">
+                <field name="notification_title" string="Notification Title"/>
+                <button name="action_show_body" type="object"
+                        icon="fa-info-circle"
+                        title="View Notification Body"
+                        string=""/>
+                <field name="user_name" string="User"/>
+                <field name="notification_time" string="Notification Time"/>
+                <field name="is_read" string="Read" widget="boolean"/>
+                <field name="read_datetime" string="Read DateTime"/>
+                <field name="read_difference" string="Read Difference (In Hr:Mn)"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_casting_notification_log_search" model="ir.ui.view">
+        <field name="name">casting.notification.log.search</field>
+        <field name="model">casting.notification.log</field>
+        <field name="arch" type="xml">
+            <search string="Notification Log">
+                <field name="notification_title"/>
+                <field name="user_name"/>
+                <filter string="Read" name="read" domain="[('is_read','=',True)]"/>
+                <filter string="Unread" name="unread" domain="[('is_read','=',False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- ==================== REMINDER LOG ==================== -->
+
+    <record id="view_casting_reminder_log_list" model="ir.ui.view">
+        <field name="name">casting.reminder.log.list</field>
+        <field name="model">casting.reminder.log</field>
+        <field name="arch" type="xml">
+            <list string="Reminder Log" create="false" edit="false" delete="false">
+                <field name="reminder_title" string="Reminder Title"/>
+                <field name="user_from" string="User From"/>
+                <field name="user_to" string="User To"/>
+                <field name="reminder_time" string="Reminder Time"/>
+                <field name="is_read" string="Read" widget="boolean"/>
+                <field name="read_datetime" string="Read DateTime"/>
+                <field name="read_difference" string="Read Difference (In Hr:Mn)"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_casting_reminder_log_search" model="ir.ui.view">
+        <field name="name">casting.reminder.log.search</field>
+        <field name="model">casting.reminder.log</field>
+        <field name="arch" type="xml">
+            <search string="Reminder Log">
+                <field name="reminder_title"/>
+                <field name="user_from"/>
+                <field name="user_to"/>
+                <filter string="Read" name="read" domain="[('is_read','=',True)]"/>
+                <filter string="Unread" name="unread" domain="[('is_read','=',False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- ==================== SENDER CONFIRMATION LOG ==================== -->
+
+    <record id="view_casting_sender_confirmation_log_list" model="ir.ui.view">
+        <field name="name">casting.sender.confirmation.log.list</field>
+        <field name="model">casting.sender.confirmation.log</field>
+        <field name="arch" type="xml">
+            <list string="Sender Confirmation Log" create="false" edit="false" delete="false">
+                <field name="reminder_title" string="Reminder Title"/>
+                <field name="user_from" string="User From"/>
+                <field name="user_to" string="User To"/>
+                <field name="reminder_time" string="Reminder Time"/>
+                <field name="is_read" string="Read" widget="boolean"/>
+                <field name="read_datetime" string="Read DateTime"/>
+                <field name="read_difference" string="Read Difference (In Hr:Mn)"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_casting_sender_confirmation_log_search" model="ir.ui.view">
+        <field name="name">casting.sender.confirmation.log.search</field>
+        <field name="model">casting.sender.confirmation.log</field>
+        <field name="arch" type="xml">
+            <search string="Sender Confirmation Log">
+                <field name="reminder_title"/>
+                <field name="user_from"/>
+                <field name="user_to"/>
+                <filter string="Sent" name="sent" domain="[('is_read','=',True)]"/>
+                <filter string="Pending" name="pending" domain="[('is_read','=',False)]"/>
+            </search>
+        </field>
+    </record>
+
+</odoo>

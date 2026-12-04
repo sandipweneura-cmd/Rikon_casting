@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+
+<t t-name="casting_management.CastingPurchaseReport">
+    <div class="o_pr_container">
+
+        <!-- Print-only header -->
+        <div class="o_report_print_header d-none d-print-block w-100 mb-4 text-center">
+            <h2 class="m-0 font-weight-bold" style="font-family: Arial, sans-serif; font-size: 20pt; color: #111;"><t t-esc="state.companyName"/></h2>
+            <p class="m-0 text-muted" style="font-family: Arial, sans-serif; font-size: 10pt;">
+                <t t-if="state.companyAddress"><t t-esc="state.companyAddress"/></t>
+                <t t-if="state.companyPhone"> | Ph: <t t-esc="state.companyPhone"/></t>
+                <t t-if="state.companyEmail"> | Email: <t t-esc="state.companyEmail"/></t>
+                <t t-if="state.companyGstin"> | GSTIN: <t t-esc="state.companyGstin"/></t>
+            </p>
+            <hr class="my-2" style="border-top: 2px solid #000;"/>
+            <h3 class="font-weight-bold text-uppercase" style="font-family: Arial, sans-serif; font-size: 14pt; margin-top: 10px;"><t t-esc="reportName"/></h3>
+            <p class="text-muted small" style="font-family: Arial, sans-serif; font-size: 9pt;">Generated on: <t t-esc="currentDate"/></p>
+        </div>
+
+        <!-- Header Banner with Company details & Download Buttons -->
+        <div class="o_report_header_banner d-flex align-items-center justify-content-between p-3 bg-white border-bottom no-print">
+            <div class="d-flex align-items-center gap-3">
+                <div class="o_report_logo_wrap bg-primary text-white d-flex align-items-center justify-content-center rounded" style="width: 40px; height: 40px;">
+                    <i class="fa fa-building fa-lg"/>
+                </div>
+                <div>
+                    <h4 class="m-0 font-weight-bold text-dark" style="font-size: 14px;"><t t-esc="state.companyName"/></h4>
+                    <p class="m-0 text-muted small" style="font-size: 11px;">
+                        <t t-if="state.companyAddress"><t t-esc="state.companyAddress"/></t>
+                        <t t-if="state.companyGstin"> | GSTIN: <t t-esc="state.companyGstin"/></t>
+                    </p>
+                </div>
+            </div>
+            <div class="text-center">
+                <h3 class="m-0 font-weight-bold text-primary text-uppercase" style="font-size: 18px; letter-spacing: 0.5px;"><t t-esc="reportName"/></h3>
+            </div>
+            <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-success d-flex align-items-center gap-1" t-on-click="exportExcel" style="font-weight: 600; border-radius: 6px; padding: 6px 12px;">
+                    <i class="fa fa-file-excel-o"/> Download Excel
+                </button>
+                <button class="btn btn-sm btn-danger d-flex align-items-center gap-1" t-on-click="exportPDF" style="font-weight: 600; border-radius: 6px; padding: 6px 12px;">
+                    <i class="fa fa-file-pdf-o"/> Download PDF
+                </button>
+            </div>
+        </div>
+
+        <!-- Filter and Info Bar (Orange background like screenshot) -->
+        <div class="o_pr_filter_bar d-flex align-items-center justify-content-between px-3 py-2 flex-wrap gap-2">
+            <div class="o_pr_filter_info text-white font-weight-bold">
+                Filter By : Invoice From : <span t-esc="formattedDateFrom"/> To : <span t-esc="formattedDateTo"/>
+            </div>
+            
+            <div class="d-flex align-items-center gap-3">
+                <!-- Date Picker Controls -->
+                <div class="d-flex align-items-center gap-2">
+                    <label class="text-white font-weight-bold m-0" for="pr_date_from">From:</label>
+                    <input type="date" id="pr_date_from" class="form-control form-control-sm border-0 bg-white" t-model="state.dateFrom" t-on-change="onFilterChange"/>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <label class="text-white font-weight-bold m-0" for="pr_date_to">To:</label>
+                    <input type="date" id="pr_date_to" class="form-control form-control-sm border-0 bg-white" t-model="state.dateTo" t-on-change="onFilterChange"/>
+                </div>
+                <!-- Search Input -->
+                <div class="o_pr_search_input_wrap d-flex align-items-center bg-white rounded px-2">
+                    <i class="fa fa-search text-muted me-1"/>
+                    <input type="text" class="border-0 bg-transparent text-dark" placeholder="Search Party/Voucher/Item..." t-model="state.searchQuery"/>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading / Error / Empty States -->
+        <t t-if="state.loading">
+            <div class="o_pr_state_wrap d-flex align-items-center justify-content-center bg-white flex-grow-1">
+                <i class="fa fa-spinner fa-spin fa-2x text-primary me-2"/>
+                <span class="fs-5 text-muted">Generating Purchase Report...</span>
+            </div>
+        </t>
+        <t t-elif="state.error">
+            <div class="alert alert-danger m-3" t-esc="state.error"/>
+        </t>
+        <t t-elif="filteredRows.length === 0 and !state.loading">
+            <div class="o_pr_state_wrap d-flex flex-column align-items-center justify-content-center bg-white flex-grow-1">
+                <i class="fa fa-inbox fa-3x text-muted mb-2"/>
+                <p class="text-muted fs-5">No purchase records found for the selected range</p>
+            </div>
+        </t>
+        <t t-else="">
+            <!-- Main Grid View -->
+            <div class="o_pr_body flex-grow-1">
+                <div class="o_pr_table_wrap">
+                    <table class="o_pr_table">
+                        <thead>
+                            <tr class="o_pr_thead">
+                                <th>Sr. No.</th>
+                                <th>Party GSTTIN</th>
+                                <th>GST Party Type</th>
+                                <th>Party Code</th>
+                                <th>Party Description</th>
+                                <th>Address</th>
+                                <th>PAN NO</th>
+                                <th>Party State Code</th>
+                                <th>Party State</th>
+                                <th>Reverse Charge Applicable</th>
+                                <th>Transaction Type</th>
+                                <th>Voucher Type</th>
+                                <th>Document Type</th>
+                                <th>Supply Type</th>
+                                <th>Eligibility Indicator</th>
+                                <th>Voucher No</th>
+                                <th>Voucher Date</th>
+                                <th>Item Line Number</th>
+                                <th>Supplier Invoice No</th>
+                                <th>Supplier Invoice Date</th>
+                                <th>Po NO</th>
+                                <th>PO Date</th>
+                                <th>GRN No</th>
+                                <th>GRN Date</th>
+                                <th>Narration</th>
+                                <th>HSN/SAC Code</th>
+                                <th>Item / Service Code</th>
+                                <th>Item / Service Description</th>
+                                <th>Purchase Account Code</th>
+                                <th>Purchase Service Account Description</th>
+                                <th>UOM</th>
+                                <th>Qty</th>
+                                <th>Rate</th>
+                                <th>Total Amount</th>
+                                <th>GST Rate</th>
+                                <th>Total Taxes</th>
+                                <th>Total Item Value</th>
+                                <th>Input Credits Applicable</th>
+                                <th>Charge Amount</th>
+                                <th>Total Taxable Value</th>
+                                <th>CGST - Basic Rate (%)</th>
+                                <th>CGST - Basic Amount</th>
+                                <th>SGST / UTGST - Basic Rate (%)</th>
+                                <th>SGST / UTGST - Basic Amount</th>
+                                <th>IGST - Basic Rate (%)</th>
+                                <th>IGST - Basic Amount</th>
+                                <th>Rounded Amount</th>
+                                <th>Total Voucher Invoice Amount</th>
+                                <th>Exempted Tax Code</th>
+                                <th>Nil Rated Tax Code</th>
+                                <th>Compensation Cess Tax Code</th>
+                                <th>TDS Amount</th>
+                                <th>TDS Type</th>
+                                <th>Contact No</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="filteredRows" t-as="row" t-key="row.aml_id">
+                                <tr class="o_pr_data_row">
+                                    <td class="text-center font-weight-bold text-muted"><t t-esc="row.sr_no"/></td>
+                                    <td><t t-esc="row.party_gstin"/></td>
+                                    <td><t t-esc="row.gst_party_type"/></td>
+                                    <td><t t-esc="row.party_code"/></td>
+                                    <td class="o_pr_party_name"><t t-esc="row.party_name"/></td>
+                                    <td class="o_pr_address" t-att-title="row.address"><t t-esc="row.address"/></td>
+                                    <td><t t-esc="row.pan_no"/></td>
+                                    <td class="text-center"><t t-esc="row.state_code"/></td>
+                                    <td><t t-esc="row.state_name"/></td>
+                                    <td class="text-center"><t t-esc="row.reverse_charge"/></td>
+                                    <td><t t-esc="row.transaction_type"/></td>
+                                    <td><t t-esc="row.voucher_type"/></td>
+                                    <td><t t-esc="row.document_type"/></td>
+                                    <td><t t-esc="row.supply_type"/></td>
+                                    <td class="text-center"><t t-esc="row.eligibility"/></td>
+                                    <td class="o_pr_voucher_no"><t t-esc="row.voucher_no"/></td>
+                                    <td class="text-nowrap"><t t-esc="row.voucher_date"/></td>
+                                    <td class="text-center"><t t-esc="row.item_line_no"/></td>
+                                    <td><t t-esc="row.supplier_invoice_no"/></td>
+                                    <td class="text-nowrap"><t t-esc="row.supplier_invoice_date"/></td>
+                                    <td><t t-esc="row.po_no"/></td>
+                                    <td class="text-nowrap"><t t-esc="row.po_date"/></td>
+                                    <td><t t-esc="row.grn_no"/></td>
+                                    <td class="text-nowrap"><t t-esc="row.grn_date"/></td>
+                                    <td class="o_pr_narration" t-att-title="row.narration"><t t-esc="row.narration"/></td>
+                                    <td><t t-esc="row.hsn_code"/></td>
+                                    <td><t t-esc="row.item_code"/></td>
+                                    <td class="o_pr_item_name"><t t-esc="row.item_name"/></td>
+                                    <td><t t-esc="row.purchase_account_code"/></td>
+                                    <td><t t-esc="row.purchase_account_desc"/></td>
+                                    <td class="text-center"><t t-esc="row.uom_name"/></td>
+                                    <!-- Metrics columns -->
+                                    <td class="text-end"><t t-esc="_fmt(row.qty, 2)"/></td>
+                                    <td class="text-end"><t t-esc="_fmt(row.rate, 2)"/></td>
+                                    <td class="text-end"><t t-esc="_fmt(row.total_amount, 2)"/></td>
+                                    <td class="text-end"><t t-esc="_fmt(row.gst_rate, 2)"/>%</td>
+                                    <td class="text-end"><t t-esc="_fmt(row.total_taxes, 2)"/></td>
+                                    <td class="text-end font-weight-bold"><t t-esc="_fmt(row.total_item_value, 2)"/></td>
+                                    <td class="text-center"><t t-esc="row.input_credits"/></td>
+                                    <td class="text-end"><t t-esc="_fmt(row.charge_amount, 2)"/></td>
+                                    <td class="text-end"><t t-esc="_fmt(row.taxable_value, 2)"/></td>
+                                    <td class="text-end"><t t-esc="_fmt(row.cgst_rate, 2)"/>%</td>
+                                    <td class="text-end"><t t-esc="_fmt(row.cgst_amount, 2)"/></td>
+                                    <td class="text-end"><t t-esc="_fmt(row.sgst_rate, 2)"/>%</td>
+                                    <td class="text-end"><t t-esc="_fmt(row.sgst_amount, 2)"/></td>
+                                    <td class="text-end"><t t-esc="_fmt(row.igst_rate, 2)"/>%</td>
+                                    <td class="text-end"><t t-esc="_fmt(row.igst_amount, 2)"/></td>
+                                    <td class="text-end"><t t-esc="_fmt(row.rounded_amount, 2)"/></td>
+                                    <td class="text-end font-weight-bold text-primary"><t t-esc="_fmt(row.voucher_invoice_amount, 2)"/></td>
+                                    <td><t t-esc="row.exempted_tax_code"/></td>
+                                    <td><t t-esc="row.nil_rated_tax_code"/></td>
+                                    <td><t t-esc="row.compensation_cess"/></td>
+                                    <td class="text-end"><t t-esc="_fmt(row.tds_amount, 2)"/></td>
+                                    <td><t t-esc="row.tds_type"/></td>
+                                    <td><t t-esc="row.contact_no"/></td>
+                                </tr>
+                            </t>
+                        </tbody>
+                        <!-- Grand Totals footer -->
+                        <tfoot>
+                            <tr class="o_pr_total_row">
+                                <td colspan="31" class="text-end pe-3 font-weight-bold">Grand Total</td>
+                                <td class="text-end font-weight-bold"><t t-esc="_fmt(totals.qty, 2)"/></td>
+                                <td></td> <!-- Rate -->
+                                <td class="text-end font-weight-bold"><t t-esc="_fmt(totals.total_amount, 2)"/></td>
+                                <td></td> <!-- GST Rate -->
+                                <td class="text-end font-weight-bold"><t t-esc="_fmt(totals.total_taxes, 2)"/></td>
+                                <td class="text-end font-weight-bold"><t t-esc="_fmt(totals.total_item_value, 2)"/></td>
+                                <td></td> <!-- Input credits -->
+                                <td></td> <!-- Charge amount -->
+                                <td class="text-end font-weight-bold"><t t-esc="_fmt(totals.taxable_value, 2)"/></td>
+                                <td></td> <!-- CGST rate -->
+                                <td class="text-end font-weight-bold"><t t-esc="_fmt(totals.cgst_amount, 2)"/></td>
+                                <td></td> <!-- SGST rate -->
+                                <td class="text-end font-weight-bold"><t t-esc="_fmt(totals.sgst_amount, 2)"/></td>
+                                <td></td> <!-- IGST rate -->
+                                <td class="text-end font-weight-bold"><t t-esc="_fmt(totals.igst_amount, 2)"/></td>
+                                <td></td> <!-- Rounded amount -->
+                                <td class="text-end font-weight-bold text-primary"><t t-esc="_fmt(totals.voucher_invoice_amount, 2)"/></td>
+                                <td colspan="7"></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </t>
+
+    </div>
+</t>
+
+</templates>

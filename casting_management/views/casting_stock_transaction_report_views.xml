@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Stock Transaction List View -->
+    <record id="view_casting_stock_transaction_report_list" model="ir.ui.view">
+        <field name="name">casting.stock.transaction.report.list</field>
+        <field name="model">casting.stock.transaction.report</field>
+        <field name="arch" type="xml">
+            <list string="Stock Transaction" create="false" edit="false" delete="false">
+                <field name="sr_no" string="Sr. No."/>
+                <field name="date" string="Date"/>
+                <field name="action" string="Action"/>
+                <field name="ref_no" string="Ref. No."/>
+                <field name="partner_id" string="Party Name"/>
+                <field name="stock_qty" string="Stock Qty" sum="Total Stock Qty"/>
+                <field name="inward_qty" string="Inward Qty" sum="Total Inward Qty"/>
+                <field name="outward_qty" string="Outward" sum="Total Outward Qty"/>
+                <field name="balance_qty" string="Balance" sum="Total Balance"/>
+                <field name="product_tmpl_id" string="Item Name"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Stock Transaction Search View -->
+    <record id="view_casting_stock_transaction_report_search" model="ir.ui.view">
+        <field name="name">casting.stock.transaction.report.search</field>
+        <field name="model">casting.stock.transaction.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Stock Transactions">
+                <field name="ref_no" string="Ref. No."/>
+                <field name="partner_id" string="Party Name"/>
+                <field name="product_tmpl_id" string="Item Name"/>
+                <separator/>
+                <filter name="group_by_item" string="Group by Item" context="{'group_by': 'product_tmpl_id'}"/>
+            </search>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Issue Report Value Wise – List View -->
+    <record id="view_casting_issue_value_report_list" model="ir.ui.view">
+        <field name="name">casting.issue.value.report.list</field>
+        <field name="model">casting.issue.value.report</field>
+        <field name="arch" type="xml">
+            <list string="Issue Report Value Wise"
+                  create="false" edit="false" delete="false">
+                <field name="sr_no"           string="Sr No"/>
+                <field name="group_id"        string="Group Name"/>
+                <field name="sub_group_id"    string="Sub Group Name"/>
+                <field name="item_name"       string="Item Name"/>
+                <field name="quantity"        string="Quantity"  sum="Total Qty"/>
+                <field name="uom_id"          string="UOM"/>
+                <field name="rate"            string="Rate"/>
+                <field name="value"           string="Value"     sum="Total Value"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_casting_issue_value_report_search" model="ir.ui.view">
+        <field name="name">casting.issue.value.report.search</field>
+        <field name="model">casting.issue.value.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Issues">
+                <field name="item_name"   string="Item Name"/>
+                <field name="group_id"    string="Group Name"/>
+                <field name="sub_group_id" string="Sub Group Name"/>
+                <separator/>
+                <filter name="group_by_group"
+                        string="Group by Group Name"
+                        context="{'group_by': 'group_id'}"/>
+                <filter name="group_by_sub_group"
+                        string="Group by Sub Group"
+                        context="{'group_by': 'sub_group_id'}"/>
+            </search>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Production Report View List View -->
+    <record id="view_casting_production_report_view_list" model="ir.ui.view">
+        <field name="name">casting.production.report.view.list</field>
+        <field name="model">casting.production.report.view</field>
+        <field name="arch" type="xml">
+            <list string="Production Report" create="false" edit="false" delete="false">
+                <field name="sequence_display" string="SrNo" optional="show"/>
+                <field name="date" string="Date"/>
+                <field name="heat_no" string="Heat No"/>
+                <field name="pattern_code" string="Pattern Code"/>
+                <field name="casting_code" string="Casting Code"/>
+                <field name="product_tmpl_id" string="Casting Name"/>
+                <field name="metal_grade_id" string="Metal"/>
+                <field name="metal_group_id" string="Metal Type"/>
+                <field name="mold_line_id" string="Mold Line"/>
+                <field name="qty" string="Production Qty" sum="Total Production Qty"/>
+                <field name="ok_qty" string="OK Qty" sum="Total OK Qty"/>
+                <field name="gross_weight" string="Gross Wt (KG)"/>
+                <field name="net_weight" string="Net Wt (KG)"/>
+                <field name="total_gross_weight" string="Total Gross Wt (KG)" sum="Total Gross Weight"/>
+                <field name="total_net_weight" string="Total Net Wt (KG)" sum="Total Net Weight"/>
+                <field name="ok_gross_weight" string="OK Gross Wt (KG)" sum="Total OK Gross Wt"/>
+                <field name="ok_net_weight" string="OK Net Wt (KG)" sum="Total OK Net Wt"/>
+                <field name="rej_qty" string="Rejection" sum="Total Rejection Qty"/>
+                <field name="rej_weight" string="Rej (KG)" sum="Total Rejection Weight"/>
+                <field name="rej_percent" string="Rej (%)"/>
+                <field name="dispatch_qty" string="Dispatch Qty" sum="Total Dispatch Qty"/>
+                <field name="pending_qty" string="Pending Qty" sum="Total Pending Qty"/>
+                <field name="employee_id" string="Operator"/>
+                <field name="logsheet_no" string="Logsheet No"/>
+                <field name="melting_temp" string="Melting Temp"/>
+                <field name="first_box_pouring_temp" string="First Box Pouring Temp"/>
+                <field name="last_box_pouring_temp" string="Last Box Pouring Temp"/>
+                <field name="start_time" string="Start Time"/>
+                <field name="end_time" string="End Time"/>
+                <field name="time_duration" string="Timeduration"/>
+                <field name="furnace_id" string="Furnace"/>
+                <field name="shift_id" string="Shift"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Production Report View Search View -->
+    <record id="view_casting_production_report_view_search" model="ir.ui.view">
+        <field name="name">casting.production.report.view.search</field>
+        <field name="model">casting.production.report.view</field>
+        <field name="arch" type="xml">
+            <search string="Search Production Report">
+                <field name="product_tmpl_id" string="Casting"/>
+                <field name="pattern_code" string="Pattern Code"/>
+                <field name="casting_code" string="Casting Code"/>
+                <field name="heat_no" string="Heat No"/>
+                <field name="metal_grade_id" string="Metal"/>
+                <field name="furnace_id" string="Furnace"/>
+                <field name="shift_id" string="Shift"/>
+                <group>
+                    <filter string="Date" name="group_by_date" context="{'group_by': 'date:day'}"/>
+                    <filter string="Casting" name="group_by_casting" context="{'group_by': 'product_tmpl_id'}"/>
+                    <filter string="Furnace" name="group_by_furnace" context="{'group_by': 'furnace_id'}"/>
+                    <filter string="Shift" name="group_by_shift" context="{'group_by': 'shift_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

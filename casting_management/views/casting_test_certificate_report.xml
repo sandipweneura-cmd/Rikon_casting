@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Custom Paperformat for Exact Test Certificate Template -->
+    <record id="paperformat_casting_test_certificate" model="report.paperformat">
+        <field name="name">Casting Test Certificate Paperformat</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">6</field>
+        <field name="margin_bottom">6</field>
+        <field name="margin_left">6</field>
+        <field name="margin_right">6</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <!-- Test Certificate Report Action -->
+    <record id="action_report_casting_test_certificate" model="ir.actions.report">
+        <field name="name">Material Test Certificate (EN 10204 3.1)</field>
+        <field name="model">casting.test.certificate</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">casting_management.report_test_certificate_document</field>
+        <field name="report_file">casting_management.report_test_certificate_document</field>
+        <field name="print_report_name">'Test_Certificate_%s' % (object.name.replace('/', '_'))</field>
+        <field name="binding_model_id" ref="model_casting_test_certificate"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="paperformat_casting_test_certificate"/>
+    </record>
+
+    <!-- Test Certificate PDF Template (Exact 1:1 Replica of Vishal Foundry Template Layout) -->
+    <template id="report_test_certificate_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <div class="page" style="font-family: Arial, sans-serif; font-size: 10px; color: #000; padding: 0;">
+                        
+                        <!-- Outer Bordered Container -->
+                        <div style="border: 1.5px solid #000; padding: 0; margin: 0;">
+                            
+                            <!-- Top Header (Logo + Company Name & Address - Fetched Dynamically) -->
+                            <t t-set="company" t-value="o.company_id or res_company"/>
+                            <table style="width: 100%; border-collapse: collapse; border-bottom: 1.5px solid #000;">
+                                <tr>
+                                    <td style="width: 22%; padding: 6px 10px; vertical-align: middle; border-right: 1px solid #aaa; text-align: center;">
+                                        <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="max-height: 55px; max-width: 140px;"/>
+                                        <img t-else="" src="/casting_management/static/src/img/mcast_logo.jpg" style="max-height: 55px; max-width: 140px;"/>
+                                    </td>
+                                    <td style="width: 78%; padding: 6px 10px; text-align: center; vertical-align: middle;">
+                                        <h2 style="font-family: 'Times New Roman', Times, serif; font-weight: bold; letter-spacing: 2px; color: #333; margin: 0; font-size: 24px; text-transform: uppercase;">
+                                            <span t-field="company.name"/>
+                                        </h2>
+                                        <p style="font-size: 8.5px; font-weight: bold; margin: 3px 0 0 0; color: #222; line-height: 1.3;">
+                                            <t t-set="comp_partner" t-value="company.partner_id"/>
+                                            ADDRESS : 
+                                            <span t-if="comp_partner and comp_partner.street" t-out="comp_partner.street"/>
+                                            <span t-if="comp_partner and comp_partner.street2">, <span t-out="comp_partner.street2"/></span>
+                                            <span t-if="comp_partner and comp_partner.city">, <span t-out="comp_partner.city"/></span>
+                                            <span t-if="comp_partner and comp_partner.zip"> - <span t-out="comp_partner.zip"/></span>
+                                            <span t-if="comp_partner and comp_partner.state_id">, <span t-out="comp_partner.state_id.name"/></span>
+                                            <span t-if="comp_partner and comp_partner.country_id"> (<span t-out="comp_partner.country_id.name"/>)</span>
+                                            <br/>
+                                            <span t-if="company.email or (comp_partner and comp_partner.email)">
+                                                EMAIL: <span t-out="company.email or comp_partner.email"/>
+                                            </span>
+                                            <span t-if="(company.email or (comp_partner and comp_partner.email)) and (company.website or (comp_partner and comp_partner.website))">&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;</span>
+                                            <span t-if="company.website or (comp_partner and comp_partner.website)">
+                                                WEB: <span t-out="company.website or comp_partner.website"/>
+                                            </span>
+                                            <span t-if="company.phone or (comp_partner and comp_partner.phone)">
+                                                &amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; PHONE: <span t-out="company.phone or comp_partner.phone"/>
+                                            </span>
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Title & Standard Header -->
+                            <table style="width: 100%; border-collapse: collapse; border-bottom: 1.5px solid #000;">
+                                <tr>
+                                    <td style="text-align: center; padding: 4px 0; position: relative;">
+                                        <h4 style="font-weight: bold; margin: 0; font-size: 13px;">Test Certificate</h4>
+                                        <div style="font-size: 9px; font-weight: bold; margin-top: 1px;">AS PER EN 10204:2004:3.1</div>
+                                        <span style="position: absolute; right: 8px; top: 4px; font-size: 8px; font-weight: bold;" t-out="o.name.rsplit('/', 1)[0] if o.name and '/' in o.name else 'TC/2026'"/>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Customer & Certificate Info Table -->
+                            <table style="width: 100%; border-collapse: collapse; border-bottom: 1.5px solid #000; font-size: 9.5px;">
+                                <tr>
+                                    <!-- Left: Customer Name & Full Address -->
+                                    <td style="width: 48%; border-right: 1.5px solid #000; vertical-align: top; padding: 4px 6px; line-height: 1.3;">
+                                        <b><span t-field="o.partner_id.name"/></b><br/>
+                                        <span t-if="o.partner_id.street"><span t-field="o.partner_id.street"/></span>
+                                        <span t-if="o.partner_id.street2">, <span t-field="o.partner_id.street2"/></span><br/>
+                                        <span t-if="o.partner_id.city"><span t-field="o.partner_id.city"/></span>
+                                        <span t-if="o.partner_id.zip"> - <span t-field="o.partner_id.zip"/></span>
+                                    </td>
+
+                                    <!-- Right: TC No, Dates, Grade -->
+                                    <td style="width: 52%; vertical-align: top; padding: 2px 4px;">
+                                        <table style="width: 100%; border-collapse: collapse; font-size: 9.5px;">
+                                            <tr>
+                                                <td style="width: 25%; padding: 2px 0;"><b>T C No :</b></td>
+                                                <td style="width: 25%; padding: 2px 0;"><span t-out="o.name.rsplit('/', 1)[1] if o.name and '/' in o.name else o.name"/></td>
+                                                <td style="width: 25%; padding: 2px 0;"><b>Date :</b></td>
+                                                <td style="width: 25%; padding: 2px 0;"><span t-field="o.date" t-options='{"widget": "date", "format": "dd/MM/yyyy"}'/></td>
+                                            </tr>
+                                            <tr>
+                                                <td style="padding: 2px 0;"><b>Invoice No:</b></td>
+                                                <td style="padding: 2px 0;"><span t-field="o.invoice_no"/></td>
+                                                <td style="padding: 2px 0;"><b>Date :</b></td>
+                                                <td style="padding: 2px 0;"><span t-field="o.invoice_date" t-options='{"widget": "date", "format": "dd/MM/yyyy"}'/></td>
+                                            </tr>
+                                            <tr>
+                                                <td style="padding: 2px 0;"><b>Grade :</b></td>
+                                                <td style="padding: 2px 0;"><b><span t-field="o.metal_grade_id.name"/></b></td>
+                                                <td style="padding: 2px 0;"><b>Grade Standard :</b></td>
+                                                <td style="padding: 2px 0;"><span t-field="o.grade_standard"/></td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Dispatch Details Header Bar -->
+                            <div style="border-bottom: 1px solid #000; font-weight: bold; text-align: center; padding: 2px 0; font-size: 9.5px; background-color: #ffffff;">
+                                Dispatch Details
+                            </div>
+
+                            <!-- Dispatch Details Table -->
+                            <table style="width: 100%; border-collapse: collapse; border-bottom: 1.5px solid #000; font-size: 9.5px;">
+                                <thead>
+                                    <tr style="border-bottom: 1px solid #000;">
+                                        <th style="width: 62%; text-align: left; padding: 3px 6px; border-right: 1px solid #000;">Item Description</th>
+                                        <th style="width: 14%; text-align: center; padding: 3px 4px; border-right: 1px solid #000;">HeatNo</th>
+                                        <th style="width: 14%; text-align: center; padding: 3px 4px; border-right: 1px solid #000;">Drawing No</th>
+                                        <th style="width: 10%; text-align: right; padding: 3px 6px;">Qty</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-if="o.dispatch_line_ids">
+                                        <t t-foreach="o.dispatch_line_ids" t-as="d_line">
+                                            <tr>
+                                                <td style="padding: 2px 6px; border-right: 1px solid #000;"><span t-field="d_line.item_description"/></td>
+                                                <td style="text-align: center; padding: 2px 4px; border-right: 1px solid #000;"><span t-field="d_line.heat_no"/></td>
+                                                <td style="text-align: center; padding: 2px 4px; border-right: 1px solid #000;"><span t-field="d_line.drawing_no"/></td>
+                                                <td style="text-align: right; padding: 2px 6px;"><span t-field="d_line.qty"/></td>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                    <t t-else="">
+                                        <tr>
+                                            <td style="padding: 2px 6px; border-right: 1px solid #000;"><span t-field="o.pattern_id.name"/></td>
+                                            <td style="text-align: center; padding: 2px 4px; border-right: 1px solid #000;"><span t-field="o.heat_no_id.heat_no"/></td>
+                                            <td style="text-align: center; padding: 2px 4px; border-right: 1px solid #000;"><span t-field="o.drawing_no"/></td>
+                                            <td style="text-align: right; padding: 2px 6px;"><span t-field="o.dispatch_qty_pcs"/></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                                <tfoot>
+                                    <tr style="border-top: 1px solid #000; font-weight: bold;">
+                                        <td colspan="3" style="text-align: right; padding: 3px 6px; border-right: 1px solid #000;">Total :</td>
+                                        <td style="text-align: right; padding: 3px 6px;"><span t-field="o.total_dispatch_qty"/></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+
+                            <!-- Chemical Composition (% Weight) Header Bar -->
+                            <div style="border-bottom: 1px solid #000; font-weight: bold; text-align: center; padding: 2px 0; font-size: 9.5px; background-color: #ffffff;">
+                                Chemical Composition (% Weight)
+                            </div>
+
+                            <!-- Chemical Composition Table -->
+                            <table style="width: 100%; border-collapse: collapse; border-bottom: 1.5px solid #000; font-size: 9px; text-align: center;">
+                                <thead>
+                                    <tr style="border-bottom: 1px solid #000;">
+                                        <th style="text-align: left; padding: 3px 6px; border-right: 1px solid #000;">Chemical Element</th>
+                                        <th style="padding: 3px; border-right: 1px solid #000;">Specified Min</th>
+                                        <th style="padding: 3px; border-right: 1px solid #000;">Specified Max</th>
+                                        <th style="padding: 3px; border-right: 1px solid #000;">Achieved Result</th>
+                                        <th style="padding: 3px;">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="o.chemical_line_ids" t-as="c_line">
+                                        <tr style="border-bottom: 0.5px solid #eee;">
+                                            <td style="text-align: left; padding: 2px 6px; border-right: 1px solid #000;"><b><span t-field="c_line.element_name"/></b></td>
+                                            <td style="padding: 2px; border-right: 1px solid #000;"><span t-field="c_line.min_val"/> %</td>
+                                            <td style="padding: 2px; border-right: 1px solid #000;"><span t-field="c_line.max_val"/> %</td>
+                                            <td style="padding: 2px; border-right: 1px solid #000;"><b><span t-field="c_line.achieved_val"/> %</b></td>
+                                            <td style="padding: 2px;">
+                                                <span t-if="c_line.is_out_of_range" style="color: red; font-weight: bold;">OUT OF SPEC</span>
+                                                <span t-else="" style="color: green; font-weight: bold;">OK</span>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+
+                            <!-- Mechanical & Microstructure Properties Header Bar -->
+                            <div style="border-bottom: 1px solid #000; font-weight: bold; text-align: center; padding: 2px 0; font-size: 9.5px; background-color: #ffffff;">
+                                Mechanical &amp; Microstructure Properties
+                            </div>
+
+                            <!-- Mechanical Table -->
+                            <table style="width: 100%; border-collapse: collapse; font-size: 9px; text-align: center;">
+                                <thead>
+                                    <tr style="border-bottom: 1px solid #000;">
+                                        <th style="padding: 3px; border-right: 1px solid #000;">Tensile Strength (N/mm²)</th>
+                                        <th style="padding: 3px; border-right: 1px solid #000;">Yield Strength (N/mm²)</th>
+                                        <th style="padding: 3px; border-right: 1px solid #000;">Elongation (%)</th>
+                                        <th style="padding: 3px; border-right: 1px solid #000;">Hardness (BHN)</th>
+                                        <th style="padding: 3px; border-right: 1px solid #000;">Nodularity (%)</th>
+                                        <th style="padding: 3px;">Pearlite (%)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="padding: 3px; border-right: 1px solid #000;"><b><span t-field="o.tensile_strength"/></b></td>
+                                        <td style="padding: 3px; border-right: 1px solid #000;"><span t-field="o.yield_strength"/></td>
+                                        <td style="padding: 3px; border-right: 1px solid #000;"><span t-field="o.elongation"/> %</td>
+                                        <td style="padding: 3px; border-right: 1px solid #000;"><b><span t-field="o.hardness_bhn"/> BHN</b></td>
+                                        <td style="padding: 3px; border-right: 1px solid #000;"><span t-field="o.nodularity_percent"/> %</td>
+                                        <td style="padding: 3px;"><span t-field="o.pearlite_percent"/> %</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                        </div>
+
+                        <!-- Signatures Box at bottom -->
+                        <div style="margin-top: 45px;">
+                            <table style="width: 100%; font-size: 9.5px; border-collapse: collapse;">
+                                <tr>
+                                    <td style="width: 33%; text-align: left; vertical-align: bottom;">
+                                        <b>Metallurgist</b>
+                                    </td>
+                                    <td style="width: 34%; text-align: center; vertical-align: bottom;">
+                                        <b>Third Party/Customer</b>
+                                    </td>
+                                    <td style="width: 33%; text-align: right; vertical-align: bottom;">
+                                        <b>For, <span t-field="company.name"/></b><br/><br/>
+                                        <b>Lab Inspector</b>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

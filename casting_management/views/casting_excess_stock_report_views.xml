@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Excess Stock Report List View -->
+    <record id="view_casting_excess_stock_report_list" model="ir.ui.view">
+        <field name="name">casting.excess.stock.report.list</field>
+        <field name="model">casting.excess.stock.report</field>
+        <field name="arch" type="xml">
+            <list string="Excess Stock Report" create="false" edit="false" delete="false">
+                <field name="sr_no" string="Sr No"/>
+                <field name="pattern_id" string="Pattern Code"/>
+                <field name="item_code" string="Casting Code"/>
+                <field name="product_tmpl_id" string="Casting Name"/>
+                <field name="metal_grade_id" string="Metal Grade"/>
+                <field name="drawing_no" string="Drawing No"/>
+                <field name="pending_qty" string="Pending Qty" sum="Total Pending"/>
+                <field name="safety_stock" string="Safety Stock" sum="Total Safety Stock"/>
+                <field name="stock_qty" string="Stock" sum="Total Stock"/>
+                <field name="per_pc_weight" string="Per Pc Weight"/>
+                <field name="excess_stock" string="Excess Stock" sum="Total Excess Stock"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Excess Stock Report Search View -->
+    <record id="view_casting_excess_stock_report_search" model="ir.ui.view">
+        <field name="name">casting.excess.stock.report.search</field>
+        <field name="model">casting.excess.stock.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Excess Stock">
+                <field name="product_tmpl_id" string="Casting Name"/>
+                <field name="pattern_id" string="Pattern Code"/>
+                <field name="metal_grade_id" string="Metal Grade"/>
+            </search>
+        </field>
+    </record>
+</odoo>

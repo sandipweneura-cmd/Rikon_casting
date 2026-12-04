@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Standard Recipe Vs Actual Material Consumption Report List View -->
+    <record id="view_casting_standard_recipe_actual_report_list" model="ir.ui.view">
+        <field name="name">casting.standard.recipe.actual.report.list</field>
+        <field name="model">casting.standard.recipe.actual.report</field>
+        <field name="arch" type="xml">
+            <list string="Standard Recipe Vs Actual Material Consumption Report" create="false" edit="false" delete="false">
+                <field name="raw_material_id" string="Item Name (Item Code)"/>
+                <field name="standard_price" string="MAP (Per Kg)"/>
+                <field name="std_qty" string="Std Qty" sum="Total Std Qty"/>
+                <field name="std_cost" string="Std Cost" sum="Total Std Cost"/>
+                <field name="actual_qty" string="Actual Consumption" sum="Total Actual Consumption"/>
+                <field name="actual_cost" string="Actual Cost" sum="Total Actual Cost"/>
+                <field name="difference" string="Difference" sum="Total Difference"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Standard Recipe Vs Actual Material Consumption Report Search View -->
+    <record id="view_casting_standard_recipe_actual_report_search" model="ir.ui.view">
+        <field name="name">casting.standard.recipe.actual.report.search</field>
+        <field name="model">casting.standard.recipe.actual.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Report">
+                <field name="melting_id" string="Heat/Melting Entry"/>
+                <field name="raw_material_id" string="Item"/>
+            </search>
+        </field>
+    </record>
+</odoo>

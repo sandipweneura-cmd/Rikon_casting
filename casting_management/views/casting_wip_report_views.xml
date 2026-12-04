@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- WIP Report List View -->
+    <record id="view_casting_wip_report_list" model="ir.ui.view">
+        <field name="name">casting.wip.report.list</field>
+        <field name="model">casting.wip.report</field>
+        <field name="arch" type="xml">
+            <list string="WIP Report" create="false" edit="false" delete="false">
+                <field name="casting_id" string="Casting Name"/>
+                <field name="metal_grade_id" string="Metal Name"/>
+                <field name="net_weight" string="Casting Net Weight"/>
+                
+                <!-- Inhouse WIP Columns -->
+                <field name="wip_knockout" string="KO" sum="Total KO"/>
+                <field name="wip_fettling" string="FET" sum="Total FET"/>
+                <field name="wip_shotblast" string="SB" sum="Total SB"/>
+                <field name="wip_grinder" string="GR" sum="Total GR"/>
+                <field name="wip_visual_inspection" string="VIS. INSP." sum="Total VIS. INSP."/>
+                <field name="wip_galvanize" string="GALV." sum="Total GALV."/>
+                <field name="wip_machining" string="M/C" sum="Total M/C"/>
+                <field name="wip_ced_coating" string="CED" sum="Total CED"/>
+                <field name="wip_painting" string="PAINT" sum="Total PAINT"/>
+                <field name="wip_finish_goods" string="FG" sum="Total FG"/>
+                
+                <field name="total_inhouse" string="Total Inhouse" sum="Total Inhouse"/>
+                <field name="total_machine_shop" string="Total Machine Shop" sum="Total Machine Shop"/>
+                <field name="on_hold" string="On Hold" sum="Total On Hold"/>
+                <field name="total_overall" string="Total" sum="Total Overall"/>
+                <field name="standard_total_weight" string="Standard Total Weight" sum="Total Weight"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- WIP Report Pivot View -->
+    <record id="view_casting_wip_report_pivot" model="ir.ui.view">
+        <field name="name">casting.wip.report.pivot</field>
+        <field name="model">casting.wip.report</field>
+        <field name="arch" type="xml">
+            <pivot string="WIP Analysis">
+                <field name="casting_id" type="row"/>
+                <field name="wip_knockout" type="measure"/>
+                <field name="wip_fettling" type="measure"/>
+                <field name="wip_shotblast" type="measure"/>
+                <field name="wip_grinder" type="measure"/>
+                <field name="wip_visual_inspection" type="measure"/>
+                <field name="wip_galvanize" type="measure"/>
+                <field name="wip_machining" type="measure"/>
+                <field name="wip_ced_coating" type="measure"/>
+                <field name="wip_painting" type="measure"/>
+                <field name="wip_finish_goods" type="measure"/>
+                <field name="total_inhouse" type="measure"/>
+                <field name="total_overall" type="measure"/>
+                <field name="standard_total_weight" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- WIP Report Graph View -->
+    <record id="view_casting_wip_report_graph" model="ir.ui.view">
+        <field name="name">casting.wip.report.graph</field>
+        <field name="model">casting.wip.report</field>
+        <field name="arch" type="xml">
+            <graph string="WIP Graph" type="bar" stacked="True">
+                <field name="casting_id"/>
+                <field name="wip_knockout" type="measure"/>
+                <field name="wip_fettling" type="measure"/>
+                <field name="wip_shotblast" type="measure"/>
+                <field name="wip_grinder" type="measure"/>
+                <field name="wip_visual_inspection" type="measure"/>
+                <field name="wip_galvanize" type="measure"/>
+                <field name="wip_machining" type="measure"/>
+                <field name="wip_ced_coating" type="measure"/>
+                <field name="wip_painting" type="measure"/>
+                <field name="wip_finish_goods" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- WIP Report Search View -->
+    <record id="view_casting_wip_report_search" model="ir.ui.view">
+        <field name="name">casting.wip.report.search</field>
+        <field name="model">casting.wip.report</field>
+        <field name="arch" type="xml">
+            <search string="Search WIP Report">
+                <field name="casting_id"/>
+                <field name="casting_code"/>
+                <field name="metal_grade_id"/>
+                <group>
+                    <filter string="Casting Name" name="group_by_casting" context="{'group_by': 'casting_id'}"/>
+                    <filter string="Metal Grade" name="group_by_metal" context="{'group_by': 'metal_grade_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- WIP Report Action -->
+    <record id="action_casting_wip_report" model="ir.actions.act_window">
+        <field name="name">WIP Report</field>
+        <field name="res_model">casting.wip.report</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="search_view_id" ref="view_casting_wip_report_search"/>
+        <field name="context">{}</field>
+    </record>
+</odoo>

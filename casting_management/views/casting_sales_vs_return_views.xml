@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sales Vs Return List View -->
+    <record id="view_casting_sales_vs_return_list" model="ir.ui.view">
+        <field name="name">casting.sales.vs.return.list</field>
+        <field name="model">casting.sales.vs.return</field>
+        <field name="arch" type="xml">
+            <list string="Sales Vs Return" create="0" edit="0" delete="0">
+                <field name="sr_no" string="Sr No"/>
+                <field name="customer_name" string="Customer Name"/>
+                <field name="invoice_no" string="Invoice No"/>
+                <field name="casting_name" string="Casting Name"/>
+                <field name="casting_code" string="Casting Code"/>
+                <field name="invoice_qty" string="Invoice Qty" sum="Total Invoice Qty"/>
+                <field name="return_qty" string="Return Qty" sum="Total Return Qty"/>
+                <field name="invoice_rate" string="Invoice Rate"/>
+                <field name="return_rate" string="Return Rate"/>
+                <field name="uom" string="UOM"/>
+                <field name="invoice_value" string="Invoice Value" sum="Total Invoice Value"/>
+                <field name="return_value" string="Return Value" sum="Total Return Value"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Sales Vs Return Pivot View -->
+    <record id="view_casting_sales_vs_return_pivot" model="ir.ui.view">
+        <field name="name">casting.sales.vs.return.pivot</field>
+        <field name="model">casting.sales.vs.return</field>
+        <field name="arch" type="xml">
+            <pivot string="Sales Vs Return">
+                <field name="customer_name" type="row"/>
+                <field name="casting_name" type="row"/>
+                <field name="invoice_value" type="measure"/>
+                <field name="return_value" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Sales Vs Return Graph View -->
+    <record id="view_casting_sales_vs_return_graph" model="ir.ui.view">
+        <field name="name">casting.sales.vs.return.graph</field>
+        <field name="model">casting.sales.vs.return</field>
+        <field name="arch" type="xml">
+            <graph string="Sales Vs Return" type="bar">
+                <field name="customer_name"/>
+                <field name="invoice_value" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Sales Vs Return Search View -->
+    <record id="view_casting_sales_vs_return_search" model="ir.ui.view">
+        <field name="name">casting.sales.vs.return.search</field>
+        <field name="model">casting.sales.vs.return</field>
+        <field name="arch" type="xml">
+            <search string="Search Sales Vs Return">
+                <field name="invoice_no"/>
+                <field name="customer_name"/>
+                <field name="casting_name"/>
+                <field name="casting_code"/>
+                <filter string="Customer" name="group_by_customer" context="{'group_by': 'customer_name'}"/>
+                <filter string="Casting" name="group_by_casting" context="{'group_by': 'casting_name'}"/>
+            </search>
+        </field>
+    </record>
+</odoo>

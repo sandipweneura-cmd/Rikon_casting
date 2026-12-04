@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- GSTR-1 HSN/SAC Summary List View -->
+    <record id="view_casting_gstr1_hsn_summary_list" model="ir.ui.view">
+        <field name="name">casting.gstr1.hsn.summary.list</field>
+        <field name="model">casting.gstr1.hsn.summary</field>
+        <field name="arch" type="xml">
+            <list string="GSTR-1 HSN/SAC Summary" create="0" edit="0" delete="0">
+                <field name="sr_no" string="Sr No"/>
+                <field name="hsn" string="HSN"/>
+                <field name="description" string="Description"/>
+                <field name="uqc" string="UQC"/>
+                <field name="total_quantity" sum="Total Quantity"/>
+                <field name="total_value" sum="Total Value"/>
+                <field name="rate" string="Rate"/>
+                <field name="taxable_value" sum="Taxable Value"/>
+                <field name="igst" sum="Total IGST"/>
+                <field name="cgst" sum="Total CGST"/>
+                <field name="sgst" sum="Total SGST"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- GSTR-1 HSN/SAC Summary Pivot View -->
+    <record id="view_casting_gstr1_hsn_summary_pivot" model="ir.ui.view">
+        <field name="name">casting.gstr1.hsn.summary.pivot</field>
+        <field name="model">casting.gstr1.hsn.summary</field>
+        <field name="arch" type="xml">
+            <pivot string="GSTR-1 HSN/SAC Summary">
+                <field name="hsn" type="row"/>
+                <field name="taxable_value" type="measure"/>
+                <field name="igst" type="measure"/>
+                <field name="cgst" type="measure"/>
+                <field name="sgst" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- GSTR-1 HSN/SAC Summary Graph View -->
+    <record id="view_casting_gstr1_hsn_summary_graph" model="ir.ui.view">
+        <field name="name">casting.gstr1.hsn.summary.graph</field>
+        <field name="model">casting.gstr1.hsn.summary</field>
+        <field name="arch" type="xml">
+            <graph string="GSTR-1 HSN/SAC Summary" type="bar">
+                <field name="hsn"/>
+                <field name="taxable_value" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- GSTR-1 HSN/SAC Summary Search View -->
+    <record id="view_casting_gstr1_hsn_summary_search" model="ir.ui.view">
+        <field name="name">casting.gstr1.hsn.summary.search</field>
+        <field name="model">casting.gstr1.hsn.summary</field>
+        <field name="arch" type="xml">
+            <search string="Search GSTR-1 HSN/SAC Summary">
+                <field name="hsn"/>
+                <field name="description"/>
+                <field name="uqc"/>
+                <filter string="HSN Code" name="group_by_hsn" context="{'group_by': 'hsn'}"/>
+                <filter string="Tax Rate" name="group_by_rate" context="{'group_by': 'rate'}"/>
+            </search>
+        </field>
+    </record>
+</odoo>

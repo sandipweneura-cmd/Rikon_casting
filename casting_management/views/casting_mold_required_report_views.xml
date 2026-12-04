@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Mold Required For Production List View -->
+    <record id="view_casting_mold_required_report_list" model="ir.ui.view">
+        <field name="name">casting.mold.required.report.list</field>
+        <field name="model">casting.mold.required.report</field>
+        <field name="arch" type="xml">
+            <list string="Mold Required For Production" create="false" edit="false" delete="false">
+                <field name="sr_no" string="Sr No"/>
+                <field name="pattern_code" string="Pattern Code"/>
+                <field name="casting_name" string="Casting Name"/>
+                <field name="casting_plan_qty" string="Casting Plan Qty" sum="Total Plan Qty"/>
+                <field name="poured_qty" string="Poured Qty" sum="Total Poured Qty"/>
+                <field name="pending_plan_qty" string="Pending Plan Qty" sum="Total Pending Plan Qty"/>
+                <field name="avail_mold" string="Avail Mold" sum="Total Avail Mold"/>
+                <field name="casting_to_be_pour" string="Casting To Be Pour" sum="Total Casting To Be Pour"/>
+                <field name="required_mold" string="Required Mold" sum="Total Required Mold"/>
+                <field name="planned_mold_qty" string="Planned Mold Qty" sum="Total Planned Mold Qty"/>
+                <field name="to_be_planned_mold" string="To be Planned Mold" sum="Total To be Planned Mold"/>
+                <field name="gross_weight" string="Gross Weight" sum="Total Gross Weight"/>
+                <field name="pending_weight" string="Pending Weight" sum="Total Pending Weight"/>
+                <field name="molded_gross_weight" string="Molded Gross Weight" sum="Total Molded Gross Weight"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Mold Required For Production Search View -->
+    <record id="view_casting_mold_required_report_search" model="ir.ui.view">
+        <field name="name">casting.mold.required.report.search</field>
+        <field name="model">casting.mold.required.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Mold Required">
+                <field name="pattern_code" string="Pattern Code"/>
+                <field name="casting_name" string="Casting Name"/>
+            </search>
+        </field>
+    </record>
+</odoo>

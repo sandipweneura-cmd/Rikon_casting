@@ -1,0 +1,860 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ==================== PATTERN MASTER DEDICATED VIEWS ==================== -->
+
+    <!-- Pattern Master List View -->
+    <record id="view_product_template_pattern_list" model="ir.ui.view">
+        <field name="name">product.template.pattern.list</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <list string="Pattern Master">
+                <field name="name" string="Pattern Code"/>
+                <field name="revision_no" string="Rev No"/>
+                <field name="drawing_no" string="Drawing No"/>
+                <field name="pattern_type" string="Pattern Type"/>
+                <field name="no_of_pattern" string="No of Pattern"/>
+                <field name="pattern_location_id" string="Location" optional="show"/>
+                <field name="status_pattern" string="Status"/>
+                <field name="active" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Pattern Master Dedicated Form View -->
+    <record id="view_product_template_pattern_form" model="ir.ui.view">
+        <field name="name">product.template.pattern.form</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <form string="Pattern Master">
+                <sheet>
+                    <field name="pattern_ok" invisible="1"/>
+                    <field name="purchase_ok" invisible="1"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_history_cards" type="object" class="oe_stat_button" icon="fa-history">
+                            <field name="history_card_count" widget="statinfo" string="History Cards"/>
+                        </button>
+                    </div>
+                    <h2 class="fw-bold">Pattern Master</h2>
+                    <notebook>
+                        <page string="Pattern Details" name="pattern_details">
+                            <div class="row">
+                                <!-- Left Column -->
+                                <div class="col-md-6">
+                                    <group>
+                                        <field name="name" string="Pattern Code" required="1"/>
+                                        <field name="last_pattern_code" readonly="1"/>
+                                        <field name="pattern_item_name" string="Item Name"/>
+                                        <field name="pattern_casting_code" string="Casting Code"/>
+                                        <field name="revision_no" required="1"/>
+                                        <field name="drawing_no"/>
+                                        <field name="no_of_pattern"/>
+                                        <field name="pattern_material"/>
+                                        <field name="another_methoding"/>
+                                        <field name="molding_process_id"/>
+                                        <field name="sand_type_id"/>
+                                        <label for="pattern_type"/>
+                                        <div class="o_row">
+                                            <field name="pattern_type" class="oe_inline"/>
+                                            <button name="action_open_methoding_wizard" type="object" string="Methoding" class="btn btn-secondary oe_inline" invisible="not another_methoding"/>
+                                        </div>
+                                        <field name="moldbox_set_id" string="Moldbox size"/>
+                                        <field name="pattern_value" />
+                                        <field name="cavity_per_mold"/>
+                                    </group>
+                                </div>
+                                <!-- Right Column -->
+                                <div class="col-md-6">
+                                    <group>
+                                        <field name="loose_pcs_per_pattern"/>
+                                        <field name="loose_piece_material_pattern"/>
+                                        <field name="pattern_life"/>
+                                        <field name="status_pattern" widget="radio" options="{'horizontal': true}"/>
+                                        <field name="active_date"/>
+                                        <field name="ownership" widget="radio" options="{'horizontal': true}"/>
+                                        <field name="pattern_manufecture" string="Pattern Manufecture"/>
+                                        <label for="pattern_weight" string="Pattern Weight"/>
+                                        <div class="o_row" style="max-width: 180px;">
+                                            <field name="pattern_weight" string="Pattern Weight"/>
+                                            <span class="o_form_label oe_inline">Kg</span>
+                                        </div>
+                                        <field name="pattern_location_id" string="Location"/>
+                                        <field name="remarks" string="Remarks" style="height: 80px;"/>
+                                    </group>
+                                </div>
+                            </div>
+                            <div class="row mt-2">
+                                <div class="col-md-6">
+                                    <group string="Customer Details">
+                                        <field name="customer_ids" widget="many2many_checkboxes" nolabel="1"/>
+                                    </group>
+                                </div>
+                                <div class="col-md-6">
+                                    <separator string="Pattern Image"/>
+                                    <div class="row g-3 mt-1">
+                                        <div class="col-sm-6">
+                                            <div class="border rounded p-2 text-center bg-white h-100 d-flex flex-column align-items-center justify-content-between">
+                                                <div class="fw-bold small text-uppercase text-muted mb-1">Cope</div>
+                                                <field name="pattern_image" widget="image" options="{'size': [180, 140], 'zoom': true}" style="width: 180px; height: 140px; object-fit: contain; border: 1px solid #ccc; border-radius: 6px; padding: 4px; background-color: #fafafa;" nolabel="1"/>
+                                                <div class="d-inline-flex align-items-center gap-2 mt-2">
+                                                    <field name="pattern_image_show_in_card"/>
+                                                    <label for="pattern_image_show_in_card" string="Show in Tool History Card" class="m-0 fw-normal small"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="border rounded p-2 text-center bg-white h-100 d-flex flex-column align-items-center justify-content-between">
+                                                <div class="fw-bold small text-uppercase text-muted mb-1">Drag</div>
+                                                <field name="pattern_image_2" widget="image" options="{'size': [180, 140], 'zoom': true}" style="width: 180px; height: 140px; object-fit: contain; border: 1px solid #ccc; border-radius: 6px; padding: 4px; background-color: #fafafa;" nolabel="1"/>
+                                                <div class="d-inline-flex align-items-center gap-2 mt-2">
+                                                    <field name="pattern_image_2_show_in_card"/>
+                                                    <label for="pattern_image_2_show_in_card" string="Show in Tool History Card" class="m-0 fw-normal small"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="border rounded p-2 text-center bg-white h-100 d-flex flex-column align-items-center justify-content-between">
+                                                <div class="fw-bold small text-uppercase text-muted mb-1">Side / Other 1</div>
+                                                <field name="pattern_image_3" widget="image" options="{'size': [180, 140], 'zoom': true}" style="width: 180px; height: 140px; object-fit: contain; border: 1px solid #ccc; border-radius: 6px; padding: 4px; background-color: #fafafa;" nolabel="1"/>
+                                                <div class="d-inline-flex align-items-center gap-2 mt-2">
+                                                    <field name="pattern_image_3_show_in_card"/>
+                                                    <label for="pattern_image_3_show_in_card" string="Show in Tool History Card" class="m-0 fw-normal small"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="border rounded p-2 text-center bg-white h-100 d-flex flex-column align-items-center justify-content-between">
+                                                <div class="fw-bold small text-uppercase text-muted mb-1">Side / Other 2</div>
+                                                <field name="pattern_image_4" widget="image" options="{'size': [180, 140], 'zoom': true}" style="width: 180px; height: 140px; object-fit: contain; border: 1px solid #ccc; border-radius: 6px; padding: 4px; background-color: #fafafa;" nolabel="1"/>
+                                                <div class="d-inline-flex align-items-center gap-2 mt-2">
+                                                    <field name="pattern_image_4_show_in_card"/>
+                                                    <label for="pattern_image_4_show_in_card" string="Show in Tool History Card" class="m-0 fw-normal small"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </page>
+
+                        <page string="Other Details" name="pattern_other">
+                            <div class="row">
+                                <!-- Left Column -->
+                                <div class="col-md-6">
+                                    <group>
+
+                                        <field name="mold_line_id"/>
+                                        
+                                        <label for="mold_production"/>
+                                        <div class="o_row">
+                                            <field name="mold_production" class="oe_inline"/>
+                                            <span class="o_form_label oe_inline">Per</span>
+                                            <field name="mold_production_hour" class="oe_inline" style="width: 50px;"/>
+                                            <span class="o_form_label oe_inline">Hr</span>
+                                        </div>
+                                        <field name="coat_id"/>
+                                        
+                                        <field name="sand_weight_per_mold"/>
+                                     
+                                        <field name="mold_value"/>
+                                    </group>
+                                </div>
+                                <!-- Right Column -->
+                                <div class="col-md-6">
+                                    <group>
+                                        <field name="letter_detail"/>
+                                       
+                                        <field name="cost_modification"/>
+                                        <label for="casting_prod_till_creation"/>
+                                        <div class="o_row">
+                                            <field name="casting_prod_till_creation" class="oe_inline"/>
+                                            <span class="o_form_label oe_inline">Total</span>
+                                            <field name="casting_prod_total" class="oe_inline" readonly="1"/>
+                                        </div>
+                                        <field name="inward_date"/>
+                                  
+                                        <field name="pouring_time"/>
+                                    </group>
+                                </div>
+                            </div>
+                        </page>
+
+                        <page string="Moldbox Detail" name="pattern_moldbox">
+                            <notebook>
+                                <!-- Top Sub-tab -->
+                                <page string="Top">
+                                    <div class="row">
+                                        <div class="col-lg-6 col-12 mb-3">
+                                            <group string="Chill Details">
+                                                <field name="chill_ids" nolabel="1" context="{'default_is_bottom': False}" domain="[('is_bottom', '=', False)]">
+                                                    <list editable="bottom">
+                                                        <field name="chill_id"/>
+                                                        <field name="qty"/>
+                                                        <field name="size"/>
+                                                    </list>
+                                                </field>
+                                            </group>
+                                        </div>
+                                        <!-- <div class="col-lg-6 col-12 mb-3">
+                                            <group string="Down Sprue">
+                                                <field name="sprue_ids" nolabel="1" context="{'default_is_bottom': False}" domain="[('is_bottom', '=', False)]">
+                                                    <list editable="bottom">
+                                                        <field name="qty"/>
+                                                        <field name="size"/>
+                                                        <field name="item_name"/>
+                                                    </list>
+                                                </field>
+                                            </group>
+                                        </div>
+                                        <div class="col-lg-6 col-12 mb-3">
+                                            <group string="Runner">
+                                                <field name="runner_ids" nolabel="1" context="{'default_is_bottom': False}" domain="[('is_bottom', '=', False)]">
+                                                    <list editable="bottom">
+                                                        <field name="qty"/>
+                                                        <field name="size"/>
+                                                        <field name="item_name"/>
+                                                    </list>
+                                                </field>
+                                            </group>
+                                        </div>
+                                        <div class="col-lg-6 col-12 mb-3">
+                                            <group string="InGate">
+                                                <field name="ingate_ids" nolabel="1" context="{'default_is_bottom': False}" domain="[('is_bottom', '=', False)]">
+                                                    <list editable="bottom">
+                                                        <field name="qty"/>
+                                                        <field name="size"/>
+                                                        <field name="item_name"/>
+                                                    </list>
+                                                </field>
+                                            </group>
+                                        </div> -->
+                                        <div class="col-lg-6 col-12 mb-3">
+                                            <group string="Riser">
+                                                <field name="riser_ids" nolabel="1" context="{'default_is_bottom': False}" domain="[('is_bottom', '=', False)]">
+                                                    <list editable="bottom">
+                                                        <field name="qty"/>
+                                                        <field name="size"/>
+                                                        <field name="item_name"/>
+                                                    </list>
+                                                </field>
+                                            </group>
+                                        </div>
+                                        <div class="col-lg-6 col-12 mb-3">
+                                            <group string="Other">
+                                                <field name="consumable_ids" nolabel="1" context="{'default_is_bottom': False}" domain="[('is_bottom', '=', False)]">
+                                                    <list editable="bottom">
+                                                        <field name="qty"/>
+                                                        <field name="size"/>
+                                                        <field name="item_name"/>
+                                                    </list>
+                                                </field>
+                                            </group>
+                                        </div>
+                                    </div>
+                                </page>
+                                <!-- Bottom Sub-tab -->
+                                <page string="Bottom">
+                                    <div class="row">
+                                        <div class="col-lg-6 col-12 mb-3">
+                                            <group string="Chill Details">
+                                                <field name="chill_ids" nolabel="1" context="{'default_is_bottom': True}" domain="[('is_bottom', '=', True)]">
+                                                    <list editable="bottom">
+                                                        <field name="chill_id"/>
+                                                        <field name="qty"/>
+                                                        <field name="size"/>
+                                                    </list>
+                                                </field>
+                                            </group>
+                                        </div>
+                                        <!-- <div class="col-lg-6 col-12 mb-3">
+                                            <group string="Down Sprue">
+                                                <field name="sprue_ids" nolabel="1" context="{'default_is_bottom': True}" domain="[('is_bottom', '=', True)]">
+                                                    <list editable="bottom">
+                                                        <field name="qty"/>
+                                                        <field name="size"/>
+                                                        <field name="item_name"/>
+                                                    </list>
+                                                </field>
+                                            </group>
+                                        </div>
+                                        <div class="col-lg-6 col-12 mb-3">
+                                            <group string="Runner">
+                                                <field name="runner_ids" nolabel="1" context="{'default_is_bottom': True}" domain="[('is_bottom', '=', True)]">
+                                                    <list editable="bottom">
+                                                        <field name="qty"/>
+                                                        <field name="size"/>
+                                                        <field name="item_name"/>
+                                                    </list>
+                                                </field>
+                                            </group>
+                                        </div>
+                                        <div class="col-lg-6 col-12 mb-3">
+                                            <group string="InGate">
+                                                <field name="ingate_ids" nolabel="1" context="{'default_is_bottom': True}" domain="[('is_bottom', '=', True)]">
+                                                    <list editable="bottom">
+                                                        <field name="qty"/>
+                                                        <field name="size"/>
+                                                        <field name="item_name"/>
+                                                    </list>
+                                                </field>
+                                            </group>
+                                        </div> -->
+                                        <div class="col-lg-6 col-12 mb-3">
+                                            <group string="Riser">
+                                                <field name="riser_ids" nolabel="1" context="{'default_is_bottom': True}" domain="[('is_bottom', '=', True)]">
+                                                    <list editable="bottom">
+                                                        <field name="qty"/>
+                                                        <field name="size"/>
+                                                        <field name="item_name"/>
+                                                    </list>
+                                                </field>
+                                            </group>
+                                        </div>
+                                        <div class="col-lg-6 col-12 mb-3">
+                                            <group string="Other">
+                                                <field name="consumable_ids" nolabel="1" context="{'default_is_bottom': True}" domain="[('is_bottom', '=', True)]">
+                                                    <list editable="bottom">
+                                                        <field name="qty"/>
+                                                        <field name="size"/>
+                                                        <field name="item_name"/>
+                                                    </list>
+                                                </field>
+                                            </group>
+                                        </div>
+                                    </div>
+                                </page>
+                            </notebook>
+                            <group class="mt-3">
+                                <field name="special_instruction" placeholder="Special Instructions..."/>
+                                <field name="reinforcement_detail" placeholder="Re-Inforcement Details..."/>
+                            </group>
+                        </page>
+
+                        <page string="Ref. Doc" name="pattern_ref_doc">
+                            <group string="Attach Documents">
+                                <field name="attachment_ids" widget="many2many_binary" string="Upload Files"/>
+                            </group>
+                            <field name="attachment_ids" readonly="1">
+                                <list>
+                                    <field name="name" string="File Name"/>
+                                    <field name="create_uid" string="Uploaded By"/>
+                                    <field name="create_date" string="Date"/>
+                                    <button name="action_preview_attachment" string="Open" type="object" icon="fa-eye" class="btn-primary"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <!-- Pattern Master Search View -->
+    <record id="view_product_template_pattern_search" model="ir.ui.view">
+        <field name="name">product.template.pattern.search</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <search string="Search Pattern Items">
+                <field name="name" string="Pattern Code"/>
+                <field name="revision_no" string="Revision No"/>
+                <field name="drawing_no" string="Drawing No"/>
+                <field name="pattern_location_id" string="Location"/>
+                <filter string="Active" name="pattern_active" domain="[('status_pattern', '=', 'active')]"/>
+                <filter string="Inactive" name="pattern_inactive" domain="[('status_pattern', '=', 'inactive')]"/>
+                <group>
+                    <filter string="Pattern Type" name="group_by_pattern_type" context="{'group_by': 'pattern_type'}"/>
+                    <filter string="Status" name="group_by_pattern_status" context="{'group_by': 'status_pattern'}"/>
+                    <filter string="Location" name="group_by_location" context="{'group_by': 'pattern_location_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Pattern Master Action -->
+    <record id="action_casting_pattern_form_view" model="ir.actions.act_window">
+        <field name="name">Pattern Master</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('pattern_ok', '=', True)]</field>
+        <field name="context">{'default_pattern_ok': True, 'default_type': 'consu'}</field>
+        <field name="search_view_id" ref="view_product_template_pattern_search"/>
+    </record>
+
+    <record id="action_casting_pattern_form_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_product_template_pattern_list"/>
+        <field name="act_window_id" ref="action_casting_pattern_form_view"/>
+    </record>
+
+    <record id="action_casting_pattern_form_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_product_template_pattern_form"/>
+        <field name="act_window_id" ref="action_casting_pattern_form_view"/>
+    </record>
+
+    <!-- ==================== STANDARD PRODUCT FORM INHERITANCE ==================== -->
+    <!-- Adds pattern_ok checkbox + "Pattern Details" notebook tab in standard Inventory product form -->
+
+    <record id="product_template_only_form_view_inherit_casting_pattern" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.casting.pattern</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <!-- Add pattern_ok checkbox to options row -->
+            <xpath expr="//div[@name='options']" position="inside">
+                <span class="d-inline-flex" invisible="type == 'combo'">
+                    <field name="pattern_ok"/>
+                    <label for="pattern_ok"/>
+                </span>
+            </xpath>
+
+            <!-- Add Pattern Details tab to notebook, visible only when pattern_ok is checked -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Pattern Details" name="pattern_details" invisible="not pattern_ok">
+                    <div class="row">
+                        <!-- Left Column -->
+                        <div class="col-md-6">
+                            <group>
+                                <field name="last_pattern_code" readonly="1"/>
+                                <field name="pattern_item_name" string="Item Name"/>
+                                <field name="pattern_casting_code" string="Casting Code"/>
+                                <field name="revision_no" required="pattern_ok"/>
+                                <field name="drawing_no"/>
+                                <field name="no_of_pattern"/>
+                                <field name="pattern_material"/>
+                                <field name="another_methoding"/>
+                                <field name="pattern_type"/>
+                                <field name="cavity_per_mold"/>
+                                <field name="runner_weight_per_mold"/>
+                            </group>
+                        </div>
+                        <!-- Right Column -->
+                        <div class="col-md-6">
+                            <group>
+                                <field name="loose_pcs_per_pattern"/>
+                                <field name="loose_piece_material_pattern"/>
+                                <field name="status_pattern" widget="radio" options="{'horizontal': true}"/>
+                                <field name="active_date"/>
+                                <field name="ownership" widget="radio" options="{'horizontal': true}"/>
+                                <field name="pattern_manufecture" string="Pattern Manufecture"/>
+                                <field name="pattern_location_id" string="Location"/>
+                                <field name="remarks" string="Remarks" style="height: 100px;"/>
+                            </group>
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-md-6">
+                            <group string="Customer Details">
+                                <field name="customer_ids" widget="many2many_checkboxes" nolabel="1"/>
+                            </group>
+                        </div>
+                        <div class="col-md-6">
+                            <separator string="Pattern Image"/>
+                            <div class="row g-3 mt-1">
+                                <div class="col-sm-6">
+                                    <div class="border rounded p-2 text-center bg-white h-100 d-flex flex-column align-items-center justify-content-between">
+                                        <div class="fw-bold small text-uppercase text-muted mb-1">Cope</div>
+                                        <field name="pattern_image" widget="image" options="{'size': [180, 140], 'zoom': true}" style="width: 180px; height: 140px; object-fit: contain; border: 1px solid #ccc; border-radius: 6px; padding: 4px; background-color: #fafafa;" nolabel="1"/>
+                                        <div class="d-inline-flex align-items-center gap-2 mt-2">
+                                            <field name="pattern_image_show_in_card"/>
+                                            <label for="pattern_image_show_in_card" string="Show in Tool History Card" class="m-0 fw-normal small"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="border rounded p-2 text-center bg-white h-100 d-flex flex-column align-items-center justify-content-between">
+                                        <div class="fw-bold small text-uppercase text-muted mb-1">Drag</div>
+                                        <field name="pattern_image_2" widget="image" options="{'size': [180, 140], 'zoom': true}" style="width: 180px; height: 140px; object-fit: contain; border: 1px solid #ccc; border-radius: 6px; padding: 4px; background-color: #fafafa;" nolabel="1"/>
+                                        <div class="d-inline-flex align-items-center gap-2 mt-2">
+                                            <field name="pattern_image_2_show_in_card"/>
+                                            <label for="pattern_image_2_show_in_card" string="Show in Tool History Card" class="m-0 fw-normal small"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="border rounded p-2 text-center bg-white h-100 d-flex flex-column align-items-center justify-content-between">
+                                        <div class="fw-bold small text-uppercase text-muted mb-1">Side / Other 1</div>
+                                        <field name="pattern_image_3" widget="image" options="{'size': [180, 140], 'zoom': true}" style="width: 180px; height: 140px; object-fit: contain; border: 1px solid #ccc; border-radius: 6px; padding: 4px; background-color: #fafafa;" nolabel="1"/>
+                                        <div class="d-inline-flex align-items-center gap-2 mt-2">
+                                            <field name="pattern_image_3_show_in_card"/>
+                                            <label for="pattern_image_3_show_in_card" string="Show in Tool History Card" class="m-0 fw-normal small"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="border rounded p-2 text-center bg-white h-100 d-flex flex-column align-items-center justify-content-between">
+                                        <div class="fw-bold small text-uppercase text-muted mb-1">Side / Other 2</div>
+                                        <field name="pattern_image_4" widget="image" options="{'size': [180, 140], 'zoom': true}" style="width: 180px; height: 140px; object-fit: contain; border: 1px solid #ccc; border-radius: 6px; padding: 4px; background-color: #fafafa;" nolabel="1"/>
+                                        <div class="d-inline-flex align-items-center gap-2 mt-2">
+                                            <field name="pattern_image_4_show_in_card"/>
+                                            <label for="pattern_image_4_show_in_card" string="Show in Tool History Card" class="m-0 fw-normal small"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <notebook>
+                        <page string="Other Details">
+                            <div class="row">
+                                <!-- Left Column -->
+                                <div class="col-md-6">
+                                    <group>
+                                        <field name="molding_process_id"/>
+                                        <field name="mold_line_id"/>
+                                        <field name="sand_type_id"/>
+                                        <label for="mold_production"/>
+                                        <div class="o_row">
+                                            <field name="mold_production" class="oe_inline"/>
+                                            <span class="o_form_label oe_inline">Per</span>
+                                            <field name="mold_production_hour" class="oe_inline" style="width: 50px;"/>
+                                            <span class="o_form_label oe_inline">Hr</span>
+                                        </div>
+                                        <field name="coat_id"/>
+                                        <field name="moldbox_set_id"/>
+                                        <field name="sand_weight_per_mold"/>
+                                        <field name="runner_weight_per_mold"/>
+                                        <field name="mold_value"/>
+                                    </group>
+                                </div>
+                                <!-- Right Column -->
+                                <div class="col-md-6">
+                                    <group>
+                                        <field name="letter_detail"/>
+                                        <field name="pattern_value"/>
+                                        <field name="cost_modification"/>
+                                        <label for="casting_prod_till_creation"/>
+                                        <div class="o_row">
+                                            <field name="casting_prod_till_creation" class="oe_inline"/>
+                                            <span class="o_form_label oe_inline">Total</span>
+                                            <field name="casting_prod_total" class="oe_inline" readonly="1"/>
+                                        </div>
+                                        <field name="inward_date"/>
+                                        <field name="pattern_life"/>
+                                        <field name="pouring_time"/>
+                                    </group>
+                                </div>
+                            </div>
+                        </page>
+
+                        <page string="Moldbox Detail">
+                            <notebook>
+                                <!-- Top Sub-tab -->
+                                <page string="Top">
+                                    <div class="row">
+                                        <div class="col-lg-6 col-12 mb-3">
+                                            <group string="Chill Details">
+                                                <field name="chill_ids" nolabel="1" context="{'default_is_bottom': False}" domain="[('is_bottom', '=', False)]">
+                                                    <list editable="bottom">
+                                                        <field name="chill_id"/>
+                                                        <field name="qty"/>
+                                                        <field name="size"/>
+                                                    </list>
+                                                </field>
+                                            </group>
+                                        </div>
+                                        <!-- <div class="col-lg-6 col-12 mb-3">
+                                            <group string="Down Sprue">
+                                                <field name="sprue_ids" nolabel="1" context="{'default_is_bottom': False}" domain="[('is_bottom', '=', False)]">
+                                                    <list editable="bottom">
+                                                        <field name="qty"/>
+                                                        <field name="size"/>
+                                                        <field name="item_name"/>
+                                                    </list>
+                                                </field>
+                                            </group>
+                                        </div>
+                                        <div class="col-lg-6 col-12 mb-3">
+                                            <group string="Runner">
+                                                <field name="runner_ids" nolabel="1" context="{'default_is_bottom': False}" domain="[('is_bottom', '=', False)]">
+                                                    <list editable="bottom">
+                                                        <field name="qty"/>
+                                                        <field name="size"/>
+                                                        <field name="item_name"/>
+                                                    </list>
+                                                </field>
+                                            </group>
+                                        </div>
+                                        <div class="col-lg-6 col-12 mb-3">
+                                            <group string="InGate">
+                                                <field name="ingate_ids" nolabel="1" context="{'default_is_bottom': False}" domain="[('is_bottom', '=', False)]">
+                                                    <list editable="bottom">
+                                                        <field name="qty"/>
+                                                        <field name="size"/>
+                                                        <field name="item_name"/>
+                                                    </list>
+                                                </field>
+                                            </group>
+                                        </div> -->
+                                        <div class="col-lg-6 col-12 mb-3">
+                                            <group string="Riser">
+                                                <field name="riser_ids" nolabel="1" context="{'default_is_bottom': False}" domain="[('is_bottom', '=', False)]">
+                                                    <list editable="bottom">
+                                                        <field name="qty"/>
+                                                        <field name="size"/>
+                                                        <field name="item_name"/>
+                                                    </list>
+                                                </field>
+                                            </group>
+                                        </div>
+                                        <div class="col-lg-6 col-12 mb-3">
+                                            <group string="Other">
+                                                <field name="consumable_ids" nolabel="1" context="{'default_is_bottom': False}" domain="[('is_bottom', '=', False)]">
+                                                    <list editable="bottom">
+                                                        <field name="qty"/>
+                                                        <field name="size"/>
+                                                        <field name="item_name"/>
+                                                    </list>
+                                                </field>
+                                            </group>
+                                        </div>
+                                    </div>
+                                </page>
+                                <!-- Bottom Sub-tab -->
+                                <page string="Bottom">
+                                    <div class="row">
+                                        <div class="col-lg-6 col-12 mb-3">
+                                            <group string="Chill Details">
+                                                <field name="chill_ids" nolabel="1" context="{'default_is_bottom': True}" domain="[('is_bottom', '=', True)]">
+                                                    <list editable="bottom">
+                                                        <field name="chill_id"/>
+                                                        <field name="qty"/>
+                                                        <field name="size"/>
+                                                    </list>
+                                                </field>
+                                            </group>
+                                        </div>
+                                        <!-- <div class="col-lg-6 col-12 mb-3">
+                                            <group string="Down Sprue">
+                                                <field name="sprue_ids" nolabel="1" context="{'default_is_bottom': True}" domain="[('is_bottom', '=', True)]">
+                                                    <list editable="bottom">
+                                                        <field name="qty"/>
+                                                        <field name="size"/>
+                                                        <field name="item_name"/>
+                                                    </list>
+                                                </field>
+                                            </group>
+                                        </div>
+                                        <div class="col-lg-6 col-12 mb-3">
+                                            <group string="Runner">
+                                                <field name="runner_ids" nolabel="1" context="{'default_is_bottom': True}" domain="[('is_bottom', '=', True)]">
+                                                    <list editable="bottom">
+                                                        <field name="qty"/>
+                                                        <field name="size"/>
+                                                        <field name="item_name"/>
+                                                    </list>
+                                                </field>
+                                            </group>
+                                        </div>
+                                        <div class="col-lg-6 col-12 mb-3">
+                                            <group string="InGate">
+                                                <field name="ingate_ids" nolabel="1" context="{'default_is_bottom': True}" domain="[('is_bottom', '=', True)]">
+                                                    <list editable="bottom">
+                                                        <field name="qty"/>
+                                                        <field name="size"/>
+                                                        <field name="item_name"/>
+                                                    </list>
+                                                </field>
+                                            </group>
+                                        </div> -->
+                                        <div class="col-lg-6 col-12 mb-3">
+                                            <group string="Riser">
+                                                <field name="riser_ids" nolabel="1" context="{'default_is_bottom': True}" domain="[('is_bottom', '=', True)]">
+                                                    <list editable="bottom">
+                                                        <field name="qty"/>
+                                                        <field name="size"/>
+                                                        <field name="item_name"/>
+                                                    </list>
+                                                </field>
+                                            </group>
+                                        </div>
+                                        <div class="col-lg-6 col-12 mb-3">
+                                            <group string="Other">
+                                                <field name="consumable_ids" nolabel="1" context="{'default_is_bottom': True}" domain="[('is_bottom', '=', True)]">
+                                                    <list editable="bottom">
+                                                        <field name="qty"/>
+                                                        <field name="size"/>
+                                                        <field name="item_name"/>
+                                                    </list>
+                                                </field>
+                                            </group>
+                                        </div>
+                                    </div>
+                                </page>
+                            </notebook>
+                            <group class="mt-3">
+                                <field name="special_instruction" placeholder="Special Instructions..."/>
+                                <field name="reinforcement_detail" placeholder="Re-Inforcement Details..."/>
+                            </group>
+                        </page>
+
+                        <page string="Ref. Doc" name="pattern_ref_doc">
+                            <group string="Attach Documents">
+                                <field name="attachment_ids" widget="many2many_binary" string="Upload Files"/>
+                            </group>
+                            <field name="attachment_ids" readonly="1">
+                                <list>
+                                    <field name="name" string="File Name"/>
+                                    <field name="create_uid" string="Uploaded By"/>
+                                    <field name="create_date" string="Date"/>
+                                    <button name="action_preview_attachment" string="Open" type="object" icon="fa-eye" class="btn-primary"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Pattern Methoding Wizard Form View -->
+    <record id="view_casting_pattern_methoding_wizard_form" model="ir.ui.view">
+        <field name="name">casting.pattern.methoding.wizard.form</field>
+        <field name="model">casting.pattern.methoding.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Methoding">
+                <sheet>
+                    <field name="pattern_id" invisible="1"/>
+                    
+                    <h3 class="fw-bold border-bottom pb-2 mb-3">Match Plate Details</h3>
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <group>
+                                <field name="match_plate_code" string="Match Plate Code" required="1" placeholder="Enter Match Plate Code..."/>
+                            </group>
+                        </div>
+                        <div class="col-md-6">
+                            <group>
+                                <field name="match_plate_size" string="Match Plate Size" placeholder="Enter Match Plate Size..."/>
+                            </group>
+                        </div>
+                    </div>
+
+                    <h3 class="fw-bold border-bottom pb-2 mb-3">Methoding</h3>
+                    <div class="row mb-4 bg-light p-3 rounded border">
+                        <div class="col-md-5">
+                            <group>
+                                <field name="casting_id" string="Casting Name" options="{'no_create': True}" placeholder="Select Casting Name..."/>
+                                <field name="no_of_cavity" string="No Of Cavity"/>
+                            </group>
+                        </div>
+                        <div class="col-md-5">
+                            <group>
+                                <field name="casting_code_id" string="Casting Code" options="{'no_create': True}" placeholder="Select Casting Code..."/>
+                            </group>
+                        </div>
+                        <div class="col-md-2 d-flex flex-column justify-content-center">
+                            <button name="action_add_line" type="object" string="Add" class="btn btn-primary mb-2 w-100"/>
+                            <button name="action_clear_inputs" type="object" string="Clear" class="btn btn-secondary w-100"/>
+                        </div>
+                    </div>
+
+                    <h3 class="fw-bold border-bottom pb-2 mb-3">Casting Details</h3>
+                    <field name="line_ids" nolabel="1" class="mb-4">
+                        <list editable="bottom" create="0">
+                            <field name="casting_id" readonly="1" string="Casting Name"/>
+                            <field name="casting_code" readonly="1" string="Casting Code"/>
+                            <field name="no_of_cavity" string="No Of Cavity"/>
+                        </list>
+                    </field>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                        </div>
+                        <div class="col-md-6">
+                            <group>
+                                <label for="bunch_weight" string="Bunch Weight"/>
+                                <div class="o_row">
+                                    <field name="bunch_weight" readonly="1" class="oe_inline"/>
+                                    <span class="o_form_label oe_inline font-weight-bold">KG</span>
+                                </div>
+                            </group>
+                        </div>
+                    </div>
+                </sheet>
+                <footer>
+                    <button name="action_save" type="object" string="Save" class="btn btn-primary"/>
+                    <button string="Close" class="btn btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Pattern Age Report List View -->
+    <record id="view_product_template_pattern_age_list" model="ir.ui.view">
+        <field name="name">product.template.pattern.age.list</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <list string="Pattern Age Report" create="false" edit="false" delete="false">
+                <field name="name" string="Pattern Code"/>
+                <field name="pattern_casting_display" string="Casting"/>
+                <field name="pattern_inward_date" string="Pattern Inward Date"/>
+                <field name="pattern_age_days" string="Pattern Age (Remaining Life)"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Pattern Age Report Action -->
+    <record id="action_pattern_age_report" model="ir.actions.act_window">
+        <field name="name">Pattern Age Report</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('pattern_ok', '=', True)]</field>
+        <field name="context">{'default_pattern_ok': True}</field>
+        <field name="view_id" ref="view_product_template_pattern_age_list"/>
+        <field name="search_view_id" ref="view_product_template_pattern_search"/>
+    </record>
+
+    <!-- Pattern Amortise Cost Report List View -->
+    <record id="view_product_template_pattern_amortise_cost_list" model="ir.ui.view">
+        <field name="name">product.template.pattern.amortise.cost.list</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <list string="Pattern Amortise Cost Report" create="false" edit="false" delete="false">
+                <field name="name" string="Pattern Code"/>
+                <field name="pattern_casting_display" string="Casting"/>
+                <field name="pattern_total_mold" string="Total Mold" sum="Total Mold"/>
+                <field name="pattern_total_cost" string="Total Cost" sum="Total Cost"/>
+                <field name="pattern_prod_qty_between_dates" string="Production Qty b/w Dates" sum="Total Production"/>
+                <field name="pattern_casting_weight" string="Weight"/>
+                <field name="pattern_amortise_cost" string="Pattern Amortise Cost" sum="Total Amortise Cost"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Pattern Amortise Cost Report Search View -->
+    <record id="view_product_template_pattern_amortise_cost_search" model="ir.ui.view">
+        <field name="name">product.template.pattern.amortise.cost.search</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <search string="Search Amortise Cost Report">
+                <field name="name" string="Pattern Code"/>
+                <filter string="This Month Production" name="prod_this_month" domain="[]" context="{'prod_filter': 'this_month'}"/>
+                <filter string="Last Month Production" name="prod_last_month" domain="[]" context="{'prod_filter': 'last_month'}"/>
+                <filter string="This Year Production" name="prod_this_year" domain="[]" context="{'prod_filter': 'this_year'}"/>
+                <separator/>
+                <filter string="Active" name="pattern_active" domain="[('status_pattern', '=', 'active')]"/>
+                <filter string="Inactive" name="pattern_inactive" domain="[('status_pattern', '=', 'inactive')]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Pattern Amortise Cost Report Action -->
+    <record id="action_pattern_amortise_cost_report" model="ir.actions.act_window">
+        <field name="name">Pattern Amortise Cost Report</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('pattern_ok', '=', True)]</field>
+        <field name="context">{'default_pattern_ok': True}</field>
+        <field name="view_id" ref="view_product_template_pattern_amortise_cost_list"/>
+        <field name="search_view_id" ref="view_product_template_pattern_amortise_cost_search"/>
+    </record>
+
+</odoo>

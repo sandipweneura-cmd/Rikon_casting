@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_casting_bank_tree" model="ir.ui.view">
+        <field name="name">casting.bank.list</field>
+        <field name="model">casting.bank</field>
+        <field name="arch" type="xml">
+            <list string="Banks">
+                <field name="name" string="Bank Name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_casting_bank_form" model="ir.ui.view">
+        <field name="name">casting.bank.form</field>
+        <field name="model">casting.bank</field>
+        <field name="arch" type="xml">
+            <form string="Bank Master">
+                <sheet>
+                    <group>
+                        <field name="name" string="Bank Name" required="1"/>
+                    </group>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+</odoo>

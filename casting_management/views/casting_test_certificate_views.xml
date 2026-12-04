@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sequence for Test Certificate -->
+    <record id="seq_casting_test_certificate" model="ir.sequence">
+        <field name="name">Casting Test Certificate Sequence</field>
+        <field name="code">casting.test.certificate</field>
+        <field name="prefix">TC/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <!-- Test Certificate Form View -->
+    <record id="view_casting_test_certificate_form" model="ir.ui.view">
+        <field name="name">casting.test.certificate.form</field>
+        <field name="model">casting.test.certificate</field>
+        <field name="arch" type="xml">
+            <form string="Material Test Certificate (EN 10204 3.1)">
+                <header>
+                    <button name="action_fetch_heat_data" string="⚡ Fetch Quality Data from Heat" type="object" class="btn btn-primary" invisible="state == 'approved'"/>
+                    <button name="action_approve" string="✔ Approve &amp; Certify" type="object" class="btn btn-success" invisible="state == 'approved'"/>
+                    <button name="action_set_to_draft" string="Set to Draft" type="object" class="btn btn-secondary" invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved"/>
+                </header>
+                <sheet>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2>Certificate No: <field name="name" class="oe_inline"/></h2>
+                        <field name="compliance_status" widget="badge" 
+                               decoration-success="compliance_status == 'pass'" 
+                               decoration-danger="compliance_status == 'fail'"/>
+                    </div>
+
+                    <group>
+                        <group string="Customer &amp; Certificate Header">
+                            <field name="partner_id" string="Customer Name" options="{'no_create': True}"/>
+                            <field name="sale_order_id" string="Customer PO / Order" options="{'no_create': True}"/>
+                            <field name="invoice_no" string="Invoice / Gatepass No"/>
+                            <field name="invoice_date" string="Invoice Date"/>
+                            <field name="date" string="TC Date"/>
+                            <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                        </group>
+                        <group string="Grade &amp; Specifications">
+                            <field name="heat_no_id" string="Heat No" options="{'no_create': True}"/>
+                            <field name="metal_grade_id" string="Metal Grade" readonly="1" force_save="1"/>
+                            <field name="grade_standard" string="Grade Standard"/>
+                            <field name="pattern_id" string="Part Name / Pattern" options="{'no_create': True}"/>
+                            <field name="drawing_no" string="Drawing No"/>
+                            <label for="dispatch_qty_pcs" string="Dispatch Quantity"/>
+                            <div class="o_row">
+                                <field name="dispatch_qty_pcs" class="oe_inline"/> Pcs | 
+                                <field name="dispatch_wt_kg" class="oe_inline"/> KG | 
+                                Total: <field name="total_dispatch_qty" class="oe_inline fw-bold"/>
+                            </div>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="📦 Dispatch Details" name="dispatch_tab">
+                            <field name="dispatch_line_ids" nolabel="1">
+                                <list editable="bottom" create="true" delete="true">
+                                    <field name="item_description" string="Item Description"/>
+                                    <field name="heat_no" string="Heat No"/>
+                                    <field name="drawing_no" string="Drawing No"/>
+                                    <field name="qty" string="Qty" sum="Total Qty"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="🧪 Chemical Analysis (Spectrometer)" name="chemical_tab">
+                            <button name="action_fetch_heat_data" string="Re-Fetch Spectro Readings" type="object" class="btn btn-link mb-2"/>
+                            <field name="chemical_line_ids" nolabel="1">
+                                <list editable="bottom" create="true" delete="true" decoration-danger="is_out_of_range">
+                                    <field name="element_name" string="Chemical Element"/>
+                                    <field name="min_val" string="Min Spec"/>
+                                    <field name="max_val" string="Max Spec"/>
+                                    <field name="achieved_val" string="Achieved Result" class="fw-bold"/>
+                                    <field name="is_out_of_range" string="Out of Spec" readonly="1"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="⚙️ Mechanical &amp; Hardness Properties" name="mechanical_tab">
+                            <group>
+                                <group string="Mechanical Tensile &amp; Yield">
+                                    <field name="tensile_strength" string="Tensile Strength (N/mm²)"/>
+                                    <field name="yield_strength" string="Yield Strength (N/mm²)"/>
+                                    <field name="elongation" string="Elongation (%)"/>
+                                </group>
+                                <group string="Hardness Testing">
+                                    <field name="hardness_bhn" string="Hardness (BHN)"/>
+                                    <field name="ndt_status" string="NDT Testing Status"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="🔬 Microstructure (Metallography)" name="micro_tab">
+                            <group>
+                                <group string="SG / Ductile Iron Characteristics">
+                                    <field name="nodularity_percent" string="Nodularity (%)"/>
+                                    <field name="pearlite_percent" string="Pearlite (%)"/>
+                                    <field name="ferrite_percent" string="Ferrite (%)"/>
+                                </group>
+                                <group string="Grey Iron Characteristics">
+                                    <field name="graphite_type" string="Graphite Type &amp; Size"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="📝 QC Remarks" name="remarks_tab">
+                            <field name="remark" placeholder="Enter additional quality inspection notes or customer specific standards..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Test Certificate List View -->
+    <record id="view_casting_test_certificate_list" model="ir.ui.view">
+        <field name="name">casting.test.certificate.list</field>
+        <field name="model">casting.test.certificate</field>
+        <field name="arch" type="xml">
+            <list string="Material Test Certificates">
+                <field name="name" string="Certificate No"/>
+                <field name="date" string="Date"/>
+                <field name="partner_id" string="Customer"/>
+                <field name="heat_no_id" string="Heat No"/>
+                <field name="metal_grade_id" string="Metal Grade"/>
+                <field name="pattern_id" string="Part Name"/>
+                <field name="dispatch_qty_pcs" string="Qty (Pcs)"/>
+                <field name="dispatch_wt_kg" string="Weight (KG)"/>
+                <field name="compliance_status" widget="badge" 
+                       decoration-success="compliance_status == 'pass'" 
+                       decoration-danger="compliance_status == 'fail'"/>
+                <field name="state" widget="badge" 
+                       decoration-info="state == 'draft'" 
+                       decoration-success="state == 'approved'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Test Certificate Action -->
+    <record id="action_casting_test_certificate" model="ir.actions.act_window">
+        <field name="name">Material Test Certificates (EN 10204 3.1)</field>
+        <field name="res_model">casting.test.certificate</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new Material Test Certificate (MTC) for Customer Shipments!
+            </p>
+            <p>
+                Select a Heat No and click <b>Fetch Quality Data</b> to auto-populate Chemical Spectro, Mechanical, and Microstructure readings.
+            </p>
+        </field>
+    </record>
+</odoo>

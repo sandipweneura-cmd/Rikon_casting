@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Customer Tonnage Report List View -->
+    <record id="view_casting_customer_tonnage_report_list" model="ir.ui.view">
+        <field name="name">casting.customer.tonnage.report.list</field>
+        <field name="model">casting.customer.tonnage.report</field>
+        <field name="arch" type="xml">
+            <list string="Customer Tonnage Report" create="0" edit="0" delete="0">
+                <field name="sr_no" string="Sr No"/>
+                <field name="financial_year"/>
+                <field name="partner_id"/>
+                <field name="casting_code"/>
+                <field name="product_id"/>
+                <field name="dispatch_qty" sum="Total Qty"/>
+                <field name="dispatch_wt_ton" sum="Total Weight (Tons)"/>
+                <field name="avg_wt_ton"/>
+                <field name="month_apr" sum="Apr Total"/>
+                <field name="month_may" sum="May Total"/>
+                <field name="month_jun" sum="Jun Total"/>
+                <field name="month_jul" sum="Jul Total"/>
+                <field name="month_aug" sum="Aug Total"/>
+                <field name="month_sep" sum="Sep Total"/>
+                <field name="month_oct" sum="Oct Total"/>
+                <field name="month_nov" sum="Nov Total"/>
+                <field name="month_dec" sum="Dec Total"/>
+                <field name="month_jan" sum="Jan Total"/>
+                <field name="month_feb" sum="Feb Total"/>
+                <field name="month_mar" sum="Mar Total"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Customer Tonnage Report Pivot View -->
+    <record id="view_casting_customer_tonnage_report_pivot" model="ir.ui.view">
+        <field name="name">casting.customer.tonnage.report.pivot</field>
+        <field name="model">casting.customer.tonnage.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Customer Tonnage Report">
+                <field name="partner_id" type="row"/>
+                <field name="product_id" type="row"/>
+                <field name="dispatch_wt_ton" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Customer Tonnage Report Graph View -->
+    <record id="view_casting_customer_tonnage_report_graph" model="ir.ui.view">
+        <field name="name">casting.customer.tonnage.report.graph</field>
+        <field name="model">casting.customer.tonnage.report</field>
+        <field name="arch" type="xml">
+            <graph string="Customer Tonnage Report" type="bar">
+                <field name="partner_id"/>
+                <field name="dispatch_wt_ton" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Customer Tonnage Report Search View -->
+    <record id="view_casting_customer_tonnage_report_search" model="ir.ui.view">
+        <field name="name">casting.customer.tonnage.report.search</field>
+        <field name="model">casting.customer.tonnage.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Customer Tonnage Report">
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="casting_code"/>
+                <field name="financial_year"/>
+                <filter string="Financial Year" name="group_by_financial_year" context="{'group_by': 'financial_year'}"/>
+                <filter string="Customer" name="group_by_customer" context="{'group_by': 'partner_id'}"/>
+                <filter string="Casting" name="group_by_product" context="{'group_by': 'product_id'}"/>
+            </search>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Pattern Log List View -->
+    <record id="view_casting_pattern_log_list" model="ir.ui.view">
+        <field name="name">casting.pattern.log.list</field>
+        <field name="model">casting.pattern.log</field>
+        <field name="arch" type="xml">
+            <list string="Pattern Log">
+                <field name="pattern_tmpl_id" string="Pattern Name"/>
+                <field name="pattern_code" string="Pattern Code"/>
+                <field name="apply_date" string="Apply Date"/>
+                <field name="status" string="Status"/>
+                <field name="reason" string="Reason"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Pattern Log Search View -->
+    <record id="view_casting_pattern_log_search" model="ir.ui.view">
+        <field name="name">casting.pattern.log.search</field>
+        <field name="model">casting.pattern.log</field>
+        <field name="arch" type="xml">
+            <search string="Search Pattern Log">
+                <field name="pattern_code" string="Pattern Code"/>
+                <field name="status" string="Status"/>
+                <separator/>
+                <filter name="filter_active" string="Active" domain="[('status', '=', 'active')]"/>
+                <filter name="filter_inactive" string="Inactive" domain="[('status', '=', 'inactive')]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Inherit product.template form to add reason field near status -->
+    <!--
+    <record id="view_product_template_form_inherit_pattern_reason" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.pattern.reason</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='status_pattern']" position="after">
+                <field name="reason_pattern_change" placeholder="Reason for status change..." invisible="not pattern_ok"/>
+            </xpath>
+        </field>
+    </record>
+    -->
+</odoo>

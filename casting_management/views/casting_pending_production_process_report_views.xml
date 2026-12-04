@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Pending Production Processes List View -->
+    <record id="view_casting_pending_production_process_report_list" model="ir.ui.view">
+        <field name="name">casting.pending.production.process.report.list</field>
+        <field name="model">casting.pending.production.process.report</field>
+        <field name="arch" type="xml">
+            <list string="Pending Production Processes" create="false" edit="false" delete="false">
+                <field name="sequence_display" string="Sr No" optional="show"/>
+                <field name="partner_id" string="Customer Name"/>
+                <field name="product_tmpl_id" string="Casting Name"/>
+                <field name="casting_code" string="Casting Code"/>
+                <field name="metal_grade_id" string="Grade"/>
+                <field name="pending_qty" string="Pending Qty" sum="Total Pending Qty"/>
+                <field name="net_weight" string="Per Pc Weight"/>
+                <field name="total_weight" string="Total Weight" sum="Total Pending Weight"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Pending Production Processes Search View -->
+    <record id="view_casting_pending_production_process_report_search" model="ir.ui.view">
+        <field name="name">casting.pending.production.process.report.search</field>
+        <field name="model">casting.pending.production.process.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Pending Production Processes">
+                <field name="partner_id" string="Customer"/>
+                <field name="product_tmpl_id" string="Casting"/>
+                <field name="casting_code" string="Casting Code"/>
+                <field name="metal_grade_id" string="Grade"/>
+                <group>
+                    <filter string="Customer" name="group_by_customer" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Casting" name="group_by_casting" context="{'group_by': 'product_tmpl_id'}"/>
+                    <filter string="Grade" name="group_by_grade" context="{'group_by': 'metal_grade_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

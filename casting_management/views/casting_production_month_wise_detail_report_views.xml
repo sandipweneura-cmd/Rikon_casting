@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Month Wise Production Detail List View -->
+    <record id="view_casting_production_month_wise_detail_report_list" model="ir.ui.view">
+        <field name="name">casting.production.month.wise.detail.report.list</field>
+        <field name="model">casting.production.month.wise.detail.report</field>
+        <field name="arch" type="xml">
+            <list string="Month Wise Production Detail" create="false" edit="false" delete="false">
+                <field name="month_date" string="Months"/>
+                <field name="production_qty" string="Production Qty" sum="Total Production Qty"/>
+                <field name="production_weight" string="Production Weight" sum="Total Production Weight"/>
+                <field name="rej_qty" string="Rej Qty" sum="Total Rej Qty"/>
+                <field name="rej_weight" string="Rej Weight" sum="Total Rej Weight"/>
+                <field name="party_rej_qty" string="Party Rej Qty" sum="Total Party Rej Qty"/>
+                <field name="party_rej_weight" string="Party Rej Weight" sum="Total Party Rej Weight"/>
+                <field name="dispatch_qty" string="Dispatch Qty" sum="Total Dispatch Qty"/>
+                <field name="dispatch_weight" string="Dispatch Weight" sum="Total Dispatch Weight"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Month Wise Production Detail Search View -->
+    <record id="view_casting_production_month_wise_detail_report_search" model="ir.ui.view">
+        <field name="name">casting.production.month.wise.detail.report.search</field>
+        <field name="model">casting.production.month.wise.detail.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Month Wise Production Detail">
+                <field name="month_date" string="Month"/>
+            </search>
+        </field>
+    </record>
+</odoo>

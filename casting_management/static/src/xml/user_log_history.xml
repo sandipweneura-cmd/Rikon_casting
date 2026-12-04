@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+
+<t t-name="casting_management.UserLogHistory">
+    <div class="o_user_log_container">
+
+        <!-- Print-only header -->
+        <div class="o_report_print_header d-none d-print-block w-100 mb-4 text-center">
+            <h2 class="m-0 font-weight-bold" style="font-family: Arial, sans-serif; font-size: 20pt; color: #111;"><t t-esc="state.companyName"/></h2>
+            <p class="m-0 text-muted" style="font-family: Arial, sans-serif; font-size: 10pt;">
+                <t t-if="state.companyAddress"><t t-esc="state.companyAddress"/></t>
+                <t t-if="state.companyPhone"> | Ph: <t t-esc="state.companyPhone"/></t>
+                <t t-if="state.companyEmail"> | Email: <t t-esc="state.companyEmail"/></t>
+                <t t-if="state.companyGstin"> | GSTIN: <t t-esc="state.companyGstin"/></t>
+            </p>
+            <hr class="my-2" style="border-top: 2px solid #000;"/>
+            <h3 class="font-weight-bold text-uppercase" style="font-family: Arial, sans-serif; font-size: 14pt; margin-top: 10px;"><t t-esc="reportName"/></h3>
+            <p class="text-muted small" style="font-family: Arial, sans-serif; font-size: 9pt;">Generated on: <t t-esc="currentDate"/></p>
+        </div>
+
+        <!-- Header Banner with Company details & Download Buttons -->
+        <div class="o_report_header_banner d-flex align-items-center justify-content-between p-3 bg-white border-bottom no-print">
+            <div class="d-flex align-items-center gap-3">
+                <div class="o_report_logo_wrap bg-primary text-white d-flex align-items-center justify-content-center rounded" style="width: 40px; height: 40px;">
+                    <i class="fa fa-building fa-lg"/>
+                </div>
+                <div>
+                    <h4 class="m-0 font-weight-bold text-dark" style="font-size: 14px;"><t t-esc="state.companyName"/></h4>
+                    <p class="m-0 text-muted small" style="font-size: 11px;">
+                        <t t-if="state.companyAddress"><t t-esc="state.companyAddress"/></t>
+                        <t t-if="state.companyGstin"> | GSTIN: <t t-esc="state.companyGstin"/></t>
+                    </p>
+                </div>
+            </div>
+            <div class="text-center">
+                <h3 class="m-0 font-weight-bold text-primary text-uppercase" style="font-size: 18px; letter-spacing: 0.5px;"><t t-esc="reportName"/></h3>
+            </div>
+            <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-success d-flex align-items-center gap-1" t-on-click="exportExcel" style="font-weight: 600; border-radius: 6px; padding: 6px 12px;">
+                    <i class="fa fa-file-excel-o"/> Download Excel
+                </button>
+                <button class="btn btn-sm btn-danger d-flex align-items-center gap-1" t-on-click="exportPDF" style="font-weight: 600; border-radius: 6px; padding: 6px 12px;">
+                    <i class="fa fa-file-pdf-o"/> Download PDF
+                </button>
+            </div>
+        </div>
+
+        <!-- Controls Header Bar (secondary filter controls) -->
+        <header class="o_user_log_header d-flex align-items-center justify-content-between no-print px-3 py-2" style="background: #e2e8f0; border-radius: 8px; margin: 10px 0;">
+            <div class="text-dark font-weight-bold">
+                Filter and Search Activity Logs
+            </div>
+            
+            <!-- User search -->
+            <div class="o_user_log_search_wrap d-flex align-items-center gap-2 bg-white rounded px-2" style="height: 34px;">
+                <i class="fa fa-search text-muted"/>
+                <input
+                    type="text"
+                    class="border-0 bg-transparent text-dark"
+                    placeholder="Search by User Name..."
+                    t-model="state.searchUser"
+                />
+                <t t-if="state.selectedDate">
+                    <button class="btn btn-sm btn-outline-secondary" t-on-click="onClearFilter">
+                        <i class="fa fa-times me-1"/> Clear Filter
+                    </button>
+                </t>
+            </div>
+        </header>
+
+        <!-- Loading / Error -->
+        <t t-if="state.loading">
+            <div class="o_user_log_loading d-flex align-items-center justify-content-center">
+                <i class="fa fa-spinner fa-spin fa-2x text-primary me-3"/>
+                <span class="fs-5 text-muted">Loading data...</span>
+            </div>
+        </t>
+        <t t-elif="state.error">
+            <div class="alert alert-danger m-4" t-esc="state.error"/>
+        </t>
+        <t t-else="">
+            <div class="o_user_log_body">
+
+                <!-- Summary Table -->
+                <section class="o_user_log_section">
+                    <div class="o_user_log_section_header">
+                        <i class="fa fa-table me-2"/>
+                        <span>Summary</span>
+                        <t t-if="state.selectedDate">
+                            <span class="badge bg-primary ms-2">
+                                Filtered: <t t-esc="state.selectedDate"/>
+                            </span>
+                        </t>
+                    </div>
+                    <div class="o_user_log_table_wrap">
+                        <table class="o_user_log_table">
+                            <thead>
+                                <tr>
+                                    <th class="col-srno">Sr.No.</th>
+                                    <th class="col-date">Date</th>
+                                    <th class="col-maxlogin">Max Login</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-if="state.summaryRows.length === 0">
+                                    <tr>
+                                        <td colspan="3" class="text-center text-muted py-4">No data available</td>
+                                    </tr>
+                                </t>
+                                <t t-foreach="state.summaryRows" t-as="row" t-key="row.id">
+                                    <tr
+                                        t-attf-class="o_summary_row #{state.selectedDate === row.log_date ? 'o_row_selected' : ''}"
+                                        t-on-click="() => this.onDateClick(row)"
+                                        title="Click to filter detail by this date"
+                                    >
+                                        <td class="col-srno"><t t-esc="row.srno"/></td>
+                                        <td class="col-date">
+                                            <i class="fa fa-calendar-o me-1 text-muted"/>
+                                            <t t-esc="row.log_date"/>
+                                        </td>
+                                        <td class="col-maxlogin">
+                                            <span class="o_login_badge">
+                                                <t t-esc="row.max_login"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Detail Table -->
+                <section class="o_user_log_section">
+                    <div class="o_user_log_section_header">
+                        <i class="fa fa-list-ul me-2"/>
+                        <span>Detail</span>
+                        <span class="ms-2 text-muted fs-6">(<t t-esc="filteredDetailRows.length"/> records)</span>
+                    </div>
+                    <div class="o_user_log_table_wrap">
+                        <table class="o_user_log_table">
+                            <thead>
+                                <tr>
+                                    <th class="col-srno">Sr.No.</th>
+                                    <th>User Name</th>
+                                    <th>Login Date</th>
+                                    <th>Logout Date</th>
+                                    <th>Duration</th>
+                                    <th>IP Address</th>
+                                    <th>Machine Name</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-if="filteredDetailRows.length === 0">
+                                    <tr>
+                                        <td colspan="7" class="text-center text-muted py-4">No records found</td>
+                                    </tr>
+                                </t>
+                                <t t-foreach="filteredDetailRows" t-as="row" t-key="row.id">
+                                    <tr class="o_detail_row">
+                                        <td class="col-srno"><t t-esc="row.srno"/></td>
+                                        <td>
+                                            <i class="fa fa-user-circle-o me-1 text-muted"/>
+                                            <t t-esc="row.user_name or '-'"/>
+                                        </td>
+                                        <td>
+                                            <span class="o_date_chip o_date_login">
+                                                <t t-esc="row.login_date_fmt"/>
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <span class="o_date_chip o_date_logout">
+                                                <t t-esc="row.logout_date_fmt"/>
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <t t-if="row.duration">
+                                                <span class="o_duration_badge">
+                                                    <i class="fa fa-clock-o me-1"/>
+                                                    <t t-esc="row.duration"/>
+                                                </span>
+                                            </t>
+                                            <t t-else="">
+                                                <span class="text-muted">-</span>
+                                            </t>
+                                        </td>
+                                        <td>
+                                            <code class="o_ip_code"><t t-esc="row.ip_address or '-'"/></code>
+                                        </td>
+                                        <td>
+                                            <i class="fa fa-desktop me-1 text-muted"/>
+                                            <t t-esc="row.machine_name or '-'"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div>
+        </t>
+
+    </div>
+</t>
+
+</templates>

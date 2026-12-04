@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Operator Wise Casting Rejection Report List View -->
+    <record id="view_casting_operator_rejection_report_list" model="ir.ui.view">
+        <field name="name">casting.operator.rejection.report.list</field>
+        <field name="model">casting.operator.rejection.report</field>
+        <field name="arch" type="xml">
+            <list string="Operator Wise Casting Rejection" create="false" edit="false" delete="false">
+                <field name="molder_id" string="Molder Name"/>
+                <field name="casting_id" string="Casting Name"/>
+                <field name="casting_code" string="CastingCode"/>
+                <field name="rej_qty" string="Rej Qty" sum="Total Rej Qty"/>
+                <field name="weight" string="Weight"/>
+                <field name="reason" string="Reason"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Operator Wise Casting Rejection Report Search View -->
+    <record id="view_casting_operator_rejection_report_search" model="ir.ui.view">
+        <field name="name">casting.operator.rejection.report.search</field>
+        <field name="model">casting.operator.rejection.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Report">
+                <field name="molder_id" string="Molder Name"/>
+                <field name="casting_id" string="Casting Name"/>
+                <field name="casting_code" string="Casting Code"/>
+            </search>
+        </field>
+    </record>
+</odoo>

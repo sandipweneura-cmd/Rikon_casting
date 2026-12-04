@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Pouring Entry Views -->
+    <record id="view_casting_pouring_entry_list" model="ir.ui.view">
+        <field name="name">casting.pouring.entry.list</field>
+        <field name="model">casting.pouring.entry</field>
+        <field name="arch" type="xml">
+            <list string="Pouring Entries">
+                <field name="sequence" string="Sr No"/>
+                <field name="name" string="Entry No"/>
+                <field name="heat_no_id" string="Heat No"/>
+                <field name="date" string="Production Date"/>
+                <field name="metal" string="Metal Name"/>
+                <field name="furnace_id" string="Furnace"/>
+                <field name="shift_id" string="Shift"/>
+                <field name="total_melt" string="Molten Metal Qty"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_casting_pouring_entry_form" model="ir.ui.view">
+        <field name="name">casting.pouring.entry.form</field>
+        <field name="model">casting.pouring.entry</field>
+        <field name="arch" type="xml">
+            <form string="Pouring Entry">
+                <header>
+                    <button name="action_register" string="SAVE" type="object" class="oe_highlight" invisible="state == 'registered'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,registered"/>
+                </header>
+                <sheet>
+                    <div style="border: 1px solid #a0a0a0; padding: 25px 15px 15px 15px; border-radius: 4px; background-color: #fdfdfd; margin-top: 15px; position: relative;">
+                        <!-- Title Label on the border -->
+                        <div style="font-weight: bold; font-size: 1.05em; color: #000; background-color: #fdfdfd; position: absolute; top: -12px; left: 15px; padding: 0 8px;">Pouring Entry</div>
+                        
+                        <!-- Header Row -->
+                        <div class="row align-items-center mb-4">
+                            <div class="col-md-3">
+                                <group>
+                                    <field name="heat_no_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="operator_id"
+                                           domain="[('department_id.name', '=', 'Melting/Pouring')]"
+                                           options="{'no_create': True, 'no_open': True}"/>
+                                </group>
+                            </div>
+                            <div class="col-md-3">
+                                <group>
+                                    <field name="metal"/>
+                                    <field name="helper_id"
+                                           domain="[('department_id.name', '=', 'Melting/Pouring')]"
+                                           options="{'no_create': True, 'no_open': True}"/>
+                                </group>
+                            </div>
+                            <div class="col-md-3">
+                                <group>
+                                    <field name="date"/>
+                                </group>
+                            </div>
+                            <div class="col-md-3">
+                                <group>
+                                    <field name="name" readonly="1" string="Entry No" style="font-weight: bold; font-size: 1.15em; border: none; background: transparent; padding: 0;"/>
+                                </group>
+                            </div>
+                        </div>
+
+                        <!-- Main Grid / Bottom Table (Standard Odoo Editable List) -->
+                        <h3 class="mt-4 mb-3 text-secondary">Pouring Details</h3>
+                        <div style="border: 1px solid #777; padding: 2px; background-color: #fff; margin-bottom: 20px;">
+                            <field name="line_ids" nolabel="1">
+                                <list editable="bottom" create="true" delete="true">
+                                    <field name="sequence" string="Sr No" readonly="1"/>
+                                    <field name="casting_id" string="Casting Name" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="casting_code_id" string="Casting Code" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="pattern_id" string="Combi/Pattern" readonly="1" force_save="1"/>
+                                    <field name="sand_type_id" string="Sand Type" readonly="1" force_save="1"/>
+                                    <field name="available_mold" string="Available Mold" readonly="1" force_save="1"/>
+                                    <field name="mold_qty" string="Poured Qty"/>
+                                    <field name="available_cavity" string="Available Cavity" readonly="1" force_save="1"/>
+                                    <field name="cavity" string="Cavity" readonly="1" force_save="1"/>
+                                    <field name="qty" string="Total Qty" readonly="1" force_save="1"/>
+                                    <field name="net_weight" string="Net Weight" readonly="1" force_save="1"/>
+                                    <field name="gross_weight" string="GrossWeight" readonly="1" force_save="1"/>
+                                </list>
+                            </field>
+                        </div>
+
+                        <!-- Bottom Summary Fields -->
+                        <div class="row align-items-start mt-3">
+                            <!-- Left Column: Totals -->
+                            <div class="col-md-4">
+                                <div class="d-flex flex-column gap-1" style="font-size: 0.95em;">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <span style="font-weight: 500; color: #000;">Total Melt(Kg) :</span>
+                                        <field name="total_melt" style="width: 100px; text-align: right; font-weight: bold;"/>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <span style="font-weight: 500; color: #000;">Total Pour(Kg) :</span>
+                                        <field name="total_pour" style="width: 100px; text-align: right; font-weight: bold;" readonly="1"/>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <span style="font-weight: 500; color: #000;">RR :</span>
+                                        <field name="rr" style="width: 100px; text-align: right; font-weight: bold; color: #0040ff;" readonly="1"/>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <span style="font-weight: 500; color: #000;">Nt Wt. (Kg) :</span>
+                                        <field name="net_wt" style="width: 100px; text-align: right; font-weight: bold;" readonly="1"/>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <span style="font-weight: 500; color: #000;">Loss (Kg) :</span>
+                                        <field name="loss" style="width: 100px; text-align: right; font-weight: bold;" readonly="1"/>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-end mt-1">
+                                        <span style="font-weight: bold; font-size: 1.05em; color: #000;">
+                                            <field name="loss_percent" readonly="1" style="font-weight: bold;"/> %
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Middle Column: Remarks -->
+                            <div class="col-md-5">
+                                <div class="d-flex align-items-start gap-2">
+                                    <span style="font-weight: bold; white-space: nowrap; margin-top: 4px;">Remarks :</span>
+                                    <field name="remarks" placeholder="Enter remarks..." style="width: 100%; height: 75px; border: 1px solid #777; padding: 4px;"/>
+                                </div>
+                            </div>
+
+                            <!-- Right Column: Ref Doc -->
+                            <div class="col-md-3 text-end">
+                                <div class="d-flex flex-column align-items-end gap-1">
+                                    <field name="ref_doc_filename" invisible="1"/>
+                                    <field name="ref_doc" filename="ref_doc_filename" widget="binary" string="Ref Doc" style="text-decoration: underline; color: blue; font-weight: bold;"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_casting_pouring_entry_search" model="ir.ui.view">
+        <field name="name">casting.pouring.entry.search</field>
+        <field name="model">casting.pouring.entry</field>
+        <field name="arch" type="xml">
+            <search string="Search Pouring Entries">
+                <field name="name" string="Entry No"/>
+                <field name="heat_no_id"/>
+                <field name="operator_id"/>
+                <group>
+                    <filter string="Heat No" name="group_by_heat" context="{'group_by': 'heat_no_id'}"/>
+                    <filter string="Operator" name="group_by_operator" context="{'group_by': 'operator_id'}"/>
+                    <filter string="Date" name="group_by_date" context="{'group_by': 'date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

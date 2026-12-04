@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inhouse Vs Purchased Casting Stock – List View -->
+    <record id="view_casting_inhouse_vs_purchased_stock_list" model="ir.ui.view">
+        <field name="name">casting.inhouse.vs.purchased.stock.list</field>
+        <field name="model">casting.inhouse.vs.purchased.stock</field>
+        <field name="arch" type="xml">
+            <list string="Inhouse Vs Purchased Casting Stock"
+                  create="false" edit="false" delete="false">
+                <field name="stock_type" string="Stock Type" optional="hide"/>
+                <field name="heat_no"    string="Heat No."/>
+                <field name="heat_code"  string="Heat Code"/>
+                <field name="stock"      string="Stock" sum="Total Stock"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_casting_inhouse_vs_purchased_stock_search" model="ir.ui.view">
+        <field name="name">casting.inhouse.vs.purchased.stock.search</field>
+        <field name="model">casting.inhouse.vs.purchased.stock</field>
+        <field name="arch" type="xml">
+            <search string="Search">
+                <field name="heat_no"   string="Heat No."/>
+                <field name="heat_code" string="Heat Code"/>
+                <separator/>
+                <filter name="filter_inhouse"
+                        string="Production Stock"
+                        domain="[('stock_type','=','inhouse')]"/>
+                <filter name="filter_purchased"
+                        string="Purchase Stock"
+                        domain="[('stock_type','=','purchased')]"/>
+                <separator/>
+                <filter name="group_by_type"
+                        string="Group by Stock Type"
+                        context="{'group_by': 'stock_type'}"/>
+            </search>
+        </field>
+    </record>
+</odoo>

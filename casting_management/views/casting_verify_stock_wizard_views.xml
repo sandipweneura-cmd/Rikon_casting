@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Verify Stock Wizard Form View -->
+    <record id="view_casting_verify_stock_wizard_form" model="ir.ui.view">
+        <field name="name">casting.verify.stock.wizard.form</field>
+        <field name="model">casting.verify.stock.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Verify Stock">
+                <sheet>
+                    <div class="oe_title mb-3">
+                        <h2 class="mb-0 text-info">
+                            <i class="fa fa-cubes me-2"/>
+                            Verify Stock
+                        </h2>
+                    </div>
+
+                    <group>
+                        <field name="production_id" invisible="1"/>
+                        <field name="sand_type_id"
+                               string="Sand Type"
+                               readonly="1"
+                               options="{'no_open': True}"/>
+                    </group>
+
+                    <separator string="Sand Materials Stock Details"/>
+                    <field name="line_ids" nolabel="1">
+                        <list create="false" edit="false" delete="false" decoration-danger="available_stock &lt; consumed_qty">
+                            <field name="item_name" string="Item Name" decoration-danger="available_stock &lt; consumed_qty"/>
+                            <field name="item_code" string="Item Code" decoration-danger="available_stock &lt; consumed_qty"/>
+                            <field name="ratio" string="Ratio" decoration-danger="available_stock &lt; consumed_qty"/>
+                            <field name="available_stock" string="Available Stock" decoration-danger="available_stock &lt; consumed_qty"/>
+                            <field name="consumed_qty" string="Consumed Qty" sum="Total" decoration-danger="available_stock &lt; consumed_qty"/>
+                            <field name="rate" string="Rate" decoration-danger="available_stock &lt; consumed_qty"/>
+                            <field name="total_rate" string="Total Rate" sum="Total Value" decoration-danger="available_stock &lt; consumed_qty"/>
+                        </list>
+                    </field>
+                </sheet>
+
+                <footer>
+                    <button string="Close"
+                            class="btn-secondary"
+                            special="cancel"
+                            data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Equipment Master List View -->
+    <record id="view_casting_equipment_list" model="ir.ui.view">
+        <field name="name">casting.equipment.list</field>
+        <field name="model">casting.equipment</field>
+        <field name="arch" type="xml">
+            <list string="Equipment Masters">
+                <field name="code" string="Equipment Code"/>
+                <field name="name" string="Equipment Name"/>
+                <field name="category" string="Equipment Category"/>
+                <field name="brand" string="Brand"/>
+                <field name="model" string="Model"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Equipment Master Form View -->
+    <record id="view_casting_equipment_form" model="ir.ui.view">
+        <field name="name">casting.equipment.form</field>
+        <field name="model">casting.equipment</field>
+        <field name="arch" type="xml">
+            <form string="Equipment Master">
+                <sheet>
+<!--                    <div class="oe_button_box" name="button_box">-->
+<!--                        <button name="action_view_registers" type="object" class="oe_stat_button" icon="fa-list-alt" string="Register"/>-->
+<!--                    </div>-->
+                    <div class="oe_title">
+                        <h1>Equipment Master</h1>
+                    </div>
+
+                    <notebook>
+                        <!-- Tab 1: Equipment Details -->
+                        <page string="Equipment Details">
+                            <!-- Derive From Group -->
+                            <group string="Derive From">
+                                <group>
+                                    <field name="derive_from_code_id" options="{'no_create': True}"/>
+                                </group>
+                                <group>
+                                    <field name="derive_from_name_id" options="{'no_create': True}"/>
+                                </group>
+                            </group>
+
+                            <!-- Equipment Detail Group -->
+                            <group string="Equipment Detail">
+                                <group>
+                                    <field name="name" string="Equipment Name" required="1"/>
+                                    <field name="category" string="Equipment Category" required="1"/>
+                                    <field name="purchase_date" string="Purchase Date"/>
+                                    <field name="brand" string="Equipment Brand"/>
+                                    <label for="calibration_frequency" string="Calibration Frequency"/>
+                                    <div class="o_row">
+                                        <field name="calibration_frequency" class="oe_inline"/>
+                                        <span class="o_form_label oe_inline">Days</span>
+                                    </div>
+                                    <label for="remind_before_days" string="Remind Me Before" invisible="calibration_frequency == 0"/>
+                                    <div class="o_row" invisible="calibration_frequency == 0">
+                                        <field name="remind_before_days" class="oe_inline"/>
+                                        <span class="o_form_label oe_inline">Days</span>
+                                    </div>
+                                    <field name="remarks" string="Remarks" placeholder="Enter remarks..."/>
+                                </group>
+                                <group>
+                                    <field name="code" string="Equipment Code" required="1"/>
+                                    <field name="location" string="Equipment Location"/>
+                                    <field name="purchase_rate" string="Purchase Rate"/>
+                                    <label for="capacity" string="Capacity"/>
+                                    <div class="o_row">
+                                        <field name="capacity" class="oe_inline"/>
+                                        <field name="capacity_uom_id" class="oe_inline" options="{'no_create_edit': False}"/>
+                                    </div>
+                                    <field name="model" string="Equipment Model"/>
+                                    <field name="work_center_id" string="Work Center"/>
+                                    <field name="specification" string="Specification"/>
+                                    <field name="uom_id" string="Unit of Measure"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <!-- Tab 2: Part Details -->
+                        <page string="Part Details">
+                            <div class="row align-items-center py-2 bg-light border-bottom mb-3 mx-0">
+                                <div class="col-md-3">
+                                    <label for="tmp_item_name_id" string="Item Name" class="font-weight-bold d-block"/>
+                                    <field name="tmp_item_name_id" nolabel="1" class="w-100"/>
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="tmp_item_code_id" string="Item Code" class="font-weight-bold d-block"/>
+                                    <field name="tmp_item_code_id" nolabel="1" class="w-100"/>
+                                </div>
+                                <div class="col-md-2">
+                                    <label for="tmp_qty" string="No Of Qty" class="font-weight-bold d-block"/>
+                                    <field name="tmp_qty" nolabel="1" class="w-100"/>
+                                </div>
+                                <div class="col-md-2 text-center">
+                                    <label for="tmp_is_critical" string="Is Critical" class="font-weight-bold d-block"/>
+                                    <field name="tmp_is_critical" nolabel="1"/>
+                                </div>
+                                <div class="col-md-2 text-center pt-3">
+                                    <button name="action_add_part_line" type="object" string="Add" class="btn-primary btn-sm"/>
+                                    <button name="action_cancel_part_line" type="object" string="Cancel" class="btn-secondary btn-sm ml-1"/>
+                                </div>
+                            </div>
+
+                            <separator string="Parts List"/>
+                            <field name="part_line_ids" nolabel="1">
+                                <list create="false" edit="false">
+                                    <field name="item_name" string="Item Name"/>
+                                    <field name="item_code" string="Item Code"/>
+                                    <field name="qty" string="No Of Parts"/>
+                                    <field name="is_critical" string="Critical"/>
+                                </list>
+                            </field>
+                        </page>
+
+                         <!-- Tab 3: Ref. Doc -->
+                         <page string="Ref. Doc">
+                             <group string="Attach Documents">
+                                 <field name="attachment_ids" widget="many2many_binary" string="Upload Files"/>
+                             </group>
+                             <field name="attachment_ids" readonly="1">
+                                 <list>
+                                     <field name="name" string="File Name"/>
+                                     <field name="create_uid" string="Uploaded By"/>
+                                     <field name="create_date" string="Date"/>
+                                     <button name="action_preview_attachment" string="Open" type="object" icon="fa-eye" class="btn-primary"/>
+                                 </list>
+                             </field>
+                         </page>
+                    </notebook>
+
+                    <!-- Bottom panel: Suppliers & Departments Selection (Always visible) -->
+                    <hr style="border-top: 2px solid #ddd; margin-top: 25px; margin-bottom: 25px;"/>
+                    <div class="row">
+                        <!-- Left Column: Supplier Selection -->
+                        <div class="col-md-6">
+                            <h4 style="margin-bottom: 12px; font-weight: bold; color: #495057;">Supplier Selection</h4>
+                            <div style="max-height: 220px; overflow-y: auto; border: 1px solid #ced4da; padding: 10px; background-color: #fff; border-radius: 4px; margin-bottom: 10px;">
+                                <field name="supplier_ids" widget="many2many_checkboxes" nolabel="1"/>
+                            </div>
+                            <div class="mt-2">
+                                <button name="action_add_supplier" type="object" string="Add Supplier" class="btn btn-secondary"/>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Department Selection -->
+                        <div class="col-md-6">
+                            <h4 style="margin-bottom: 12px; font-weight: bold; color: #495057;">Department Selection</h4>
+                            <div style="max-height: 220px; overflow-y: auto; border: 1px solid #ced4da; padding: 10px; background-color: #fff; border-radius: 4px; margin-bottom: 10px;">
+                                <field name="department_ids" widget="many2many_checkboxes" nolabel="1"/>
+                            </div>
+                            <div class="mt-2">
+                                <button name="action_add_department" type="object" string="Add Dept" class="btn btn-secondary"/>
+                            </div>
+                        </div>
+                    </div>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+</odoo>

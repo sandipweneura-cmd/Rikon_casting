@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Chemical Analysis Report List View -->
+    <record id="view_casting_chemical_analysis_report_list" model="ir.ui.view">
+        <field name="name">casting.chemical.analysis.report.list</field>
+        <field name="model">casting.chemical.analysis.report</field>
+        <field name="arch" type="xml">
+            <list string="Chemical Analysis Report" create="false" edit="false" delete="false">
+                <field name="sequence" string="Sr No"/>
+                <field name="heat_no_id" string="Heat No"/>
+                <field name="metal_grade_id" string="Metal Name"/>
+                <field name="c_val" string="C"/>
+                <field name="si_val" string="Si"/>
+                <field name="mn_val" string="Mn"/>
+                <field name="p_val" string="P"/>
+                <field name="s_val" string="S"/>
+                <field name="cr_val" string="Cr"/>
+                <field name="cu_val" string="Cu"/>
+                <field name="sn_val" string="Sn"/>
+                <field name="mg_val" string="Mg"/>
+                <field name="fe_val" string="Fe"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Chemical Analysis Report Search View -->
+    <record id="view_casting_chemical_analysis_report_search" model="ir.ui.view">
+        <field name="name">casting.chemical.analysis.report.search</field>
+        <field name="model">casting.chemical.analysis.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Chemical Analysis Report">
+                <field name="heat_no_id" string="Heat No"/>
+                <field name="metal_grade_id" string="Metal Name"/>
+            </search>
+        </field>
+    </record>
+</odoo>

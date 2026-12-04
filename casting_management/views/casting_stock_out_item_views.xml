@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Stock Out Items Report List View -->
+    <record id="view_casting_stock_out_item_list" model="ir.ui.view">
+        <field name="name">casting.stock.out.item.list</field>
+        <field name="model">casting.stock.out.item</field>
+        <field name="arch" type="xml">
+            <list string="Stock Out Items" create="false" edit="false" delete="false">
+                <field name="item_name" string="Item Name"/>
+                <field name="item_code" string="Item Code"/>
+                <field name="uom_id" string="UOM"/>
+                <field name="stock" string="Stock" sum="Total Stock"/>
+                <field name="safety_stock" string="Safety Stock" sum="Total Safety Stock"/>
+                <field name="pending_po_qty" string="Pending PO Qty" sum="Total Pending PO Qty"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Stock Out Items Report Search View -->
+    <record id="view_casting_stock_out_item_search" model="ir.ui.view">
+        <field name="name">casting.stock.out.item.search</field>
+        <field name="model">casting.stock.out.item</field>
+        <field name="arch" type="xml">
+            <search string="Search Stock Out Items">
+                <field name="item_name" string="Item Name"/>
+                <field name="item_code" string="Item Code"/>
+            </search>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Rejection Report List View -->
+    <record id="view_casting_rejection_report_list" model="ir.ui.view">
+        <field name="name">casting.rejection.report.list</field>
+        <field name="model">casting.rejection.report</field>
+        <field name="arch" type="xml">
+            <list string="Rejection Report" create="false" edit="false" delete="false">
+                <field name="casting_code" string="Casting Code"/>
+                <field name="casting_id" string="Casting Name"/>
+                <field name="metal_name" string="Metal Name"/>
+                <field name="prod_qty" string="Production Qty" sum="Total Production Qty"/>
+                <field name="prod_weight" string="Production Weight" sum="Total Production Weight"/>
+                <field name="inhouse_rej_qty" string="Inhouse Rej. Qty" sum="Total Inhouse Rej Qty"/>
+                <field name="inhouse_rej_weight" string="Inhouse Rej. Weight" sum="Total Inhouse Rej Wt"/>
+                <field name="jobwork_rej_qty" string="JobWork Rej. Qty" sum="Total JobWork Rej Qty"/>
+                <field name="jobwork_rej_weight" string="JobWork Rej. Wt" sum="Total JobWork Rej Wt"/>
+                <field name="cust_return_qty" string="Cust. Return Qty" sum="Total Customer Return Qty"/>
+                <field name="cust_return_weight" string="Cust. Return Weight" sum="Total Customer Return Wt"/>
+                <field name="total_percent" string="Total (%)"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Rejection Report Search View -->
+    <record id="view_casting_rejection_report_search" model="ir.ui.view">
+        <field name="name">casting.rejection.report.search</field>
+        <field name="model">casting.rejection.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Rejection Report">
+                <field name="casting_id" string="Casting Name"/>
+                <field name="casting_code" string="Casting Code"/>
+            </search>
+        </field>
+    </record>
+</odoo>

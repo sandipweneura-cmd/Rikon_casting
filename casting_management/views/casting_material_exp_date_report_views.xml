@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Material With Exp Date – List View -->
+    <record id="view_casting_material_exp_date_report_list" model="ir.ui.view">
+        <field name="name">casting.material.exp.date.report.list</field>
+        <field name="model">casting.material.exp.date.report</field>
+        <field name="arch" type="xml">
+            <list string="Material With Expiry Date"
+                  create="false" edit="false" delete="false"
+                  decoration-danger="days_until_expiry &lt;= 0"
+                  decoration-warning="days_until_expiry &gt; 0 and days_until_expiry &lt;= 30">
+                <field name="sr_no"             string="Sr No"/>
+                <field name="batch_no"          string="Batch No"/>
+                <field name="item_name"         string="Item Name"/>
+                <field name="item_code"         string="Item Code"/>
+                <field name="grn_no"            string="GRN No"/>
+                <field name="grn_date"          string="GRN Date"               widget="date"/>
+                <field name="mfg_date"          string="Mfg Date"/>
+                <field name="bal_qty"           string="Bal. Qty"               sum="Total Qty"/>
+                <field name="uom_id"            string="UOM"/>
+                <field name="shelf_life_days"   string="Shelf Life (In Days)"/>
+                <field name="expiry_date"       string="Expiry Date"            widget="date"/>
+                <field name="days_until_expiry" string="No of Days Until Expiry"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_casting_material_exp_date_report_search" model="ir.ui.view">
+        <field name="name">casting.material.exp.date.report.search</field>
+        <field name="model">casting.material.exp.date.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Materials">
+                <field name="batch_no"  string="Batch No"/>
+                <field name="item_name" string="Item Name"/>
+                <field name="item_code" string="Item Code"/>
+                <field name="grn_no"    string="GRN No"/>
+                <separator/>
+                <filter name="filter_expired"
+                        string="Expired"
+                        domain="[('days_until_expiry','&lt;=',0)]"/>
+                <filter name="filter_expiring_30"
+                        string="Expiring within 30 Days"
+                        domain="[('days_until_expiry','&gt;',0),('days_until_expiry','&lt;=',30)]"/>
+                <filter name="filter_expiring_90"
+                        string="Expiring within 90 Days"
+                        domain="[('days_until_expiry','&gt;',0),('days_until_expiry','&lt;=',90)]"/>
+            </search>
+        </field>
+    </record>
+</odoo>

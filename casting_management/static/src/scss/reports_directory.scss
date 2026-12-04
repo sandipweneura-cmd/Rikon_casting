@@ -1,0 +1,753 @@
+/* Reports Directory Stylesheet */
+
+.o_reports_dir_container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: #f8fafc;
+    font-family: "Outfit", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #1e293b;
+    overflow: hidden;
+}
+
+/* Header styling */
+.o_reports_dir_header {
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 1.25rem 2rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    z-index: 10;
+}
+
+.o_reports_logo_wrapper {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
+}
+
+.o_reports_logo_icon {
+    font-size: 1.25rem;
+}
+
+.o_reports_dir_title {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.025em;
+}
+
+.o_reports_dir_subtitle {
+    font-size: 0.85rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* Search bar styling */
+.o_reports_search_wrapper {
+    position: relative;
+    max-width: 400px;
+    width: 100%;
+}
+
+.o_reports_search_icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 0.95rem;
+}
+
+.o_reports_search_input {
+    width: 100%;
+    padding: 0.65rem 1rem 0.65rem 2.5rem;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    background-color: #f8fafc;
+    transition: all 0.2s ease-in-out;
+}
+
+.o_reports_search_input:focus {
+    background-color: #ffffff;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+    outline: none;
+}
+
+/* Main workspace split layout */
+.o_reports_dir_body {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Sidebar navigation */
+.o_reports_sidebar {
+    width: 250px;
+    background-color: #ffffff;
+    border-right: 1px solid #e2e8f0;
+    padding: 1.5rem 1rem;
+    overflow-y: auto;
+}
+
+.o_reports_sidebar_title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #94a3b8;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+    padding-left: 0.5rem;
+}
+
+.o_sidebar_nav_item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.65rem 0.75rem;
+    border-radius: 10px;
+    color: #475569;
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+}
+
+.o_sidebar_nav_item i {
+    font-size: 1rem;
+    width: 20px;
+    text-align: center;
+}
+
+.o_sidebar_nav_item:hover {
+    background-color: #f1f5f9;
+    color: #0f172a;
+}
+
+.o_sidebar_nav_item.active {
+    background-color: rgba(59, 130, 246, 0.08);
+    color: #2563eb;
+}
+
+.o_category_badge {
+    background-color: #f1f5f9;
+    color: #64748b;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.1rem 0.45rem;
+    border-radius: 6px;
+}
+
+.o_sidebar_nav_item.active .o_category_badge {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+/* Reports listing area */
+.o_reports_content {
+    flex: 1;
+    padding: 2rem;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+}
+
+/* Category card section */
+.o_report_section {
+    margin-bottom: 3rem;
+}
+
+.o_report_section_header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.o_report_section_title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.o_report_section_title i {
+    font-size: 1.2rem;
+}
+
+/* Specific Category Color Themes */
+.cat-masters .o_report_section_header {
+    border-bottom-color: #2c3e50;
+}
+
+.cat-masters .o_report_section_title {
+    color: #2c3e50;
+}
+
+.cat-production .o_report_section_header {
+    border-bottom-color: #1a6fa8;
+}
+
+.cat-production .o_report_section_title {
+    color: #1a6fa8;
+}
+
+.cat-sales .o_report_section_header {
+    border-bottom-color: #7b3fa0;
+}
+
+.cat-sales .o_report_section_title {
+    color: #7b3fa0;
+}
+
+.cat-purchase .o_report_section_header {
+    border-bottom-color: #1a8a5a;
+}
+
+.cat-purchase .o_report_section_title {
+    color: #1a8a5a;
+}
+
+.cat-stores .o_report_section_header {
+    border-bottom-color: #5b6b7c;
+}
+
+.cat-stores .o_report_section_title {
+    color: #5b6b7c;
+}
+
+.cat-rejection .o_report_section_header {
+    border-bottom-color: #c0392b;
+}
+
+.cat-rejection .o_report_section_title {
+    color: #c0392b;
+}
+
+.cat-jobwork .o_report_section_header {
+    border-bottom-color: #d35400;
+}
+
+.cat-jobwork .o_report_section_title {
+    color: #d35400;
+}
+
+.cat-marketing .o_report_section_header {
+    border-bottom-color: #16a085;
+}
+
+.cat-marketing .o_report_section_title {
+    color: #16a085;
+}
+
+.cat-pattern .o_report_section_header {
+    border-bottom-color: #e67e22;
+}
+
+.cat-pattern .o_report_section_title {
+    color: #e67e22;
+}
+
+.cat-analysis .o_report_section_header {
+    border-bottom-color: #2980b9;
+}
+
+.cat-analysis .o_report_section_title {
+    color: #2980b9;
+}
+
+.cat-maintenance .o_report_section_header {
+    border-bottom-color: #27ae60;
+}
+
+.cat-maintenance .o_report_section_title {
+    color: #27ae60;
+}
+
+.cat-qc .o_report_section_header {
+    border-bottom-color: #f1c40f;
+}
+
+.cat-qc .o_report_section_title {
+    color: #f1c40f;
+}
+
+.cat-logs .o_report_section_header {
+    border-bottom-color: #8e44ad;
+}
+
+.cat-logs .o_report_section_title {
+    color: #8e44ad;
+}
+
+
+/* Reports Grid layout */
+.o_reports_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.25rem;
+}
+
+/* Card item */
+.o_report_card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 1.25rem;
+    cursor: pointer;
+    display: flex;
+    gap: 1rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.04);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.o_report_card_icon_wrap {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Default dynamic colors for icon containers by category parent */
+.cat-masters .o_report_card_icon_wrap {
+    background-color: rgba(44, 62, 80, 0.08);
+    color: #2c3e50;
+}
+
+.cat-production .o_report_card_icon_wrap {
+    background-color: rgba(26, 111, 168, 0.08);
+    color: #1a6fa8;
+}
+
+.cat-sales .o_report_card_icon_wrap {
+    background-color: rgba(123, 63, 160, 0.08);
+    color: #7b3fa0;
+}
+
+.cat-purchase .o_report_card_icon_wrap {
+    background-color: rgba(26, 138, 90, 0.08);
+    color: #1a8a5a;
+}
+
+.cat-stores .o_report_card_icon_wrap {
+    background-color: rgba(91, 107, 124, 0.08);
+    color: #5b6b7c;
+}
+
+.cat-rejection .o_report_card_icon_wrap {
+    background-color: rgba(192, 57, 43, 0.08);
+    color: #c0392b;
+}
+
+.cat-jobwork .o_report_card_icon_wrap {
+    background-color: rgba(211, 84, 0, 0.08);
+    color: #d35400;
+}
+
+.cat-marketing .o_report_card_icon_wrap {
+    background-color: rgba(22, 160, 133, 0.08);
+    color: #16a085;
+}
+
+.cat-pattern .o_report_card_icon_wrap {
+    background-color: rgba(230, 126, 34, 0.08);
+    color: #e67e22;
+}
+
+.cat-analysis .o_report_card_icon_wrap {
+    background-color: rgba(41, 128, 185, 0.08);
+    color: #2980b9;
+}
+
+.cat-maintenance .o_report_card_icon_wrap {
+    background-color: rgba(39, 174, 96, 0.08);
+    color: #27ae60;
+}
+
+.cat-qc .o_report_card_icon_wrap {
+    background-color: rgba(241, 196, 15, 0.08);
+    color: #d4ac0d;
+}
+
+.cat-logs .o_report_card_icon_wrap {
+    background-color: rgba(142, 68, 173, 0.08);
+    color: #8e44ad;
+}
+
+.o_report_card_body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex: 1;
+}
+
+.o_report_card_name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.25;
+}
+
+.o_report_card_desc {
+    font-size: 0.78rem;
+    color: #64748b;
+    line-height: 1.4;
+}
+
+/* Card hover interactions */
+.o_report_card:hover {
+    transform: translateY(-4px);
+    border-color: transparent;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+}
+
+.cat-masters .o_report_card:hover {
+    box-shadow: 0 8px 20px rgba(44, 62, 80, 0.12);
+    border-color: rgba(44, 62, 80, 0.3);
+}
+
+.cat-production .o_report_card:hover {
+    box-shadow: 0 8px 20px rgba(26, 111, 168, 0.12);
+    border-color: rgba(26, 111, 168, 0.3);
+}
+
+.cat-sales .o_report_card:hover {
+    box-shadow: 0 8px 20px rgba(123, 63, 160, 0.12);
+    border-color: rgba(123, 63, 160, 0.3);
+}
+
+.cat-purchase .o_report_card:hover {
+    box-shadow: 0 8px 20px rgba(26, 138, 90, 0.12);
+    border-color: rgba(26, 138, 90, 0.3);
+}
+
+.cat-stores .o_report_card:hover {
+    box-shadow: 0 8px 20px rgba(91, 107, 124, 0.12);
+    border-color: rgba(91, 107, 124, 0.3);
+}
+
+.cat-rejection .o_report_card:hover {
+    box-shadow: 0 8px 20px rgba(192, 57, 43, 0.12);
+    border-color: rgba(192, 57, 43, 0.3);
+}
+
+.cat-jobwork .o_report_card:hover {
+    box-shadow: 0 8px 20px rgba(211, 84, 0, 0.12);
+    border-color: rgba(211, 84, 0, 0.3);
+}
+
+.cat-marketing .o_report_card:hover {
+    box-shadow: 0 8px 20px rgba(22, 160, 133, 0.12);
+    border-color: rgba(22, 160, 133, 0.3);
+}
+
+.cat-pattern .o_report_card:hover {
+    box-shadow: 0 8px 20px rgba(230, 126, 34, 0.12);
+    border-color: rgba(230, 126, 34, 0.3);
+}
+
+.cat-analysis .o_report_card:hover {
+    box-shadow: 0 8px 20px rgba(41, 128, 185, 0.12);
+    border-color: rgba(41, 128, 185, 0.3);
+}
+
+.cat-maintenance .o_report_card:hover {
+    box-shadow: 0 8px 20px rgba(39, 174, 96, 0.12);
+    border-color: rgba(39, 174, 96, 0.3);
+}
+
+.cat-qc .o_report_card:hover {
+    box-shadow: 0 8px 20px rgba(241, 196, 15, 0.12);
+    border-color: rgba(241, 196, 15, 0.3);
+}
+
+.cat-logs .o_report_card:hover {
+    box-shadow: 0 8px 20px rgba(142, 68, 173, 0.12);
+    border-color: rgba(142, 68, 173, 0.3);
+}
+
+.o_report_card:hover .o_report_card_icon_wrap {
+    transform: scale(1.1);
+}
+
+.o_report_card_arrow {
+    position: absolute;
+    right: 1.25rem;
+    top: 1.25rem;
+    font-size: 0.85rem;
+    color: #cbd5e1;
+    opacity: 0;
+    transition: all 0.2s ease-in-out;
+}
+
+.o_report_card:hover .o_report_card_arrow {
+    opacity: 1;
+    transform: translateX(3px);
+    color: #475569;
+}
+
+/* Empty search result state */
+.o_reports_empty_state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 5rem 2rem;
+    text-align: center;
+    background: #ffffff;
+    border-radius: 18px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.o_reports_empty_icon {
+    font-size: 3rem;
+    color: #94a3b8;
+    margin-bottom: 1.25rem;
+}
+
+.o_reports_empty_title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 0.5rem;
+}
+
+.o_reports_empty_desc {
+    font-size: 0.85rem;
+    color: #64748b;
+    max-width: 320px;
+}
+
+/* Sidebar Custom Scrollbar styling */
+.o_reports_sidebar::-webkit-scrollbar,
+.o_reports_content::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.o_reports_sidebar::-webkit-scrollbar-track,
+.o_reports_content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.o_reports_sidebar::-webkit-scrollbar-thumb,
+.o_reports_content::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+.o_reports_sidebar::-webkit-scrollbar-thumb:hover,
+.o_reports_content::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Responsive adjustment */
+@media (max-width: 768px) {
+    .o_reports_sidebar {
+        display: none;
+    }
+}
+
+/* Odoo Standard List View Styling Overrides for Reports and Tables */
+.o_list_renderer {
+    background-color: #f8fafc !important;
+    padding: 16px !important;
+
+    .o_list_table {
+        border-collapse: collapse !important;
+        empty-cells: show !important;
+        width: 100% !important;
+        background: #ffffff !important;
+        border-radius: 8px !important;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08) !important;
+        border: 1px solid #ced4da !important;
+
+        /* Table Header Styling */
+        thead {
+            tr {
+                th {
+                    background-color: #337ab7 !important;
+                    color: #ffffff !important;
+                    font-weight: 700 !important;
+                    text-align: center !important;
+                    vertical-align: middle !important;
+                    padding: 10px 12px !important;
+                    border: 1px solid #ced4da !important;
+                    font-size: 0.85rem !important;
+                    letter-spacing: 0.5px !important;
+
+                    /* Make text/links in header white */
+                    a,
+                    span {
+                        color: #ffffff !important;
+                        font-weight: 700 !important;
+                        text-decoration: none !important;
+                    }
+
+                    /* Sort carets / icons */
+                    .o_column_sortable {
+                        color: #ffffff !important;
+                    }
+
+                    /* Hover sort headers */
+                    &:hover {
+                        background-color: #2563eb !important;
+                    }
+                }
+            }
+        }
+
+        /* Table Body Styling */
+        tbody {
+            tr {
+                transition: background-color 0.12s ease-in-out !important;
+
+                /* Alternating striped rows */
+                &:nth-child(even) {
+                    background-color: #f9f9f9 !important;
+                }
+
+                &:nth-child(odd) {
+                    background-color: #ffffff !important;
+                }
+
+                /* Subtle row hover */
+                &:hover {
+                    background-color: #e0f2fe !important;
+                }
+
+                td {
+                    border: 1px solid #dee2e6 !important;
+                    padding: 8px 12px !important;
+                    vertical-align: middle !important;
+                    font-size: 0.82rem !important;
+                    color: #2c3e50 !important;
+
+                    /* Checkbox styling */
+                    &.o_list_record_selector {
+                        text-align: center !important;
+                    }
+                }
+            }
+        }
+
+        /* Table Footer Styling (aggregate sums) */
+        tfoot {
+            background-color: #eaedf0 !important;
+            empty-cells: show !important;
+
+            tr,
+            tr.o_list_footer {
+                background-color: #eaedf0 !important;
+                empty-cells: show !important;
+
+                td,
+                td.o_list_number,
+                td.o_list_record_selector,
+                td:empty {
+                    background: #eaedf0 !important;
+                    background-color: #eaedf0 !important;
+                    font-weight: 700 !important;
+                    border: 1px solid #ced4da !important;
+                    border-top: 1px solid #ced4da !important;
+                    border-bottom: 1px solid #ced4da !important;
+                    border-left: 1px solid #ced4da !important;
+                    border-right: 1px solid #ced4da !important;
+                    color: #2c3e50 !important;
+                    padding: 10px 12px !important;
+                    empty-cells: show !important;
+                }
+            }
+        }
+    }
+}
+
+/* Global maximum specificity fallback for table footer cells */
+html body .o_web_client .o_action_manager .o_content .o_list_renderer .o_list_table tfoot tr td,
+html body .o_web_client .o_action_manager .o_content .o_list_renderer .o_list_table tfoot tr.o_list_footer td {
+    background: #eaedf0 !important;
+    background-color: #eaedf0 !important;
+    color: #2c3e50 !important;
+    font-weight: 700 !important;
+    border: 1px solid #ced4da !important;
+    border-top: 1px solid #ced4da !important;
+    border-bottom: 1px solid #ced4da !important;
+    border-left: 1px solid #ced4da !important;
+    border-right: 1px solid #ced4da !important;
+    empty-cells: show !important;
+    padding: 10px 12px !important;
+}
+
+/* Casting Master Report: wrap long column headers and text cells cleanly onto multiple lines */
+html body .o_web_client .o_casting_master_report_list .o_list_renderer .o_list_table {
+    table-layout: auto !important;
+
+    thead tr th {
+        white-space: normal !important;
+        overflow: visible !important;
+        vertical-align: middle !important;
+        padding: 8px 10px !important;
+
+        &[data-name="sr_no"] {
+            min-width: 65px !important;
+        }
+
+        &[data-name]:not([data-name="sr_no"]) {
+            min-width: 115px !important;
+        }
+
+        >div.d-flex {
+            white-space: normal !important;
+            align-items: center !important;
+            justify-content: center !important;
+
+            span.text-truncate {
+                white-space: normal !important;
+                overflow: visible !important;
+                text-overflow: clip !important;
+                word-break: normal !important;
+                overflow-wrap: break-word !important;
+                line-height: 1.25 !important;
+                text-align: center !important;
+            }
+        }
+    }
+
+    tbody tr.o_data_row:not(.o_selected_row) td {
+
+        &.o_list_char,
+        &.o_list_many2one,
+        &.o_list_text {
+            white-space: normal !important;
+            overflow: visible !important;
+            text-overflow: clip !important;
+            word-break: break-word !important;
+
+            .o_field_widget span {
+                white-space: normal !important;
+                overflow: visible !important;
+                text-overflow: clip !important;
+            }
+        }
+    }
+}

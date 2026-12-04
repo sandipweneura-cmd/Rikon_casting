@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Casting Rate History List View -->
+    <record id="view_sale_order_line_casting_rate_history_list" model="ir.ui.view">
+        <field name="name">sale.order.line.casting.rate.history.list</field>
+        <field name="model">sale.order.line</field>
+        <field name="arch" type="xml">
+            <list string="Casting Rate History" create="false" edit="false" delete="false">
+                <field name="sr_no" string="Sr. No."/>
+                <field name="order_partner_id" string="Customer Name"/>
+                <field name="product_id" string="Casting Name"/>
+                <field name="casting_code" string="Casting Code"/>
+                <field name="metal_name" string="Metal Name"/>
+                <field name="price_unit" string="Rate"/>
+                <field name="rough_machining_rate" string="Rough Machining Rate"/>
+                <field name="fully_machined_rate" string="Fully Machined Rate"/>
+                <field name="currency_id" string="Currency"/>
+                <field name="effective_date" string="Effective Date"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Casting Rate History Search View -->
+    <record id="view_sale_order_line_casting_rate_history_search" model="ir.ui.view">
+        <field name="name">sale.order.line.casting.rate.history.search</field>
+        <field name="model">sale.order.line</field>
+        <field name="arch" type="xml">
+            <search string="Search Casting Rate History">
+                <field name="order_partner_id" string="Customer Name"/>
+                <field name="product_id" string="Casting Name"/>
+                <field name="casting_code" string="Casting Code"/>
+                <field name="metal_name" string="Metal Name"/>
+                <group>
+                    <filter string="Customer" name="group_by_customer" context="{'group_by': 'order_partner_id'}"/>
+                    <filter string="Casting" name="group_by_casting" context="{'group_by': 'product_id'}"/>
+                    <filter string="Metal" name="group_by_metal" context="{'group_by': 'metal_name'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Casting Rate History Action -->
+    <record id="action_marketing_casting_rate_history" model="ir.actions.act_window">
+        <field name="name">Casting Rate History</field>
+        <field name="res_model">sale.order.line</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('product_id.casting_ok', '=', True)]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_sale_order_line_casting_rate_history_list"/>
+        <field name="search_view_id" ref="view_sale_order_line_casting_rate_history_search"/>
+    </record>
+
+    <!-- Delivery Status List View -->
+    <record id="view_stock_move_delivery_status_list" model="ir.ui.view">
+        <field name="name">stock.move.delivery.status.list</field>
+        <field name="model">stock.move</field>
+        <field name="arch" type="xml">
+            <list string="Delivery Status" create="false" edit="false" delete="false">
+                <field name="sr_no" string="Sr. No."/>
+                <field name="order_no" string="Order No"/>
+                <field name="customer_name" string="Customer Name"/>
+                <field name="order_date" string="Order Date"/>
+                <field name="invoice_no" string="Invoice No"/>
+                <field name="dispatch_date" string="Dispatch Date"/>
+                <field name="casting_code" string="Casting Code"/>
+                <field name="casting_name" string="Casting Name"/>
+                <field name="order_qty" string="Order Qty"/>
+                <field name="dispatch_qty" string="Dispatch Qty"/>
+                <field name="total_value_inr" string="Total Value (INR)"/>
+                <field name="delay" string="Delay"/>
+                <field name="internal_delay_days" string="Internal Delay Days"/>
+                <field name="metal_name" string="Metal Name"/>
+                <field name="delivery_date" string="Delivery Date"/>
+                <field name="internal_commit_date" string="Internal Commit Date"/>
+                <field name="sales_against_form" string="Sales Against Form"/>
+                <field name="document_through" string="Document Through"/>
+                <field name="freight" string="Freight"/>
+                <field name="freight_amount" string="Freight Amount"/>
+                <field name="goods_dispatch_from" string="Goods Dispatch From"/>
+                <field name="goods_dispatch_to" string="Goods Dispatch To"/>
+                <field name="motor_registration_no" string="Motor Registration No"/>
+                <field name="lr_no_rr_no" string="L.R. No. / R.R. No."/>
+                <field name="packaging_details" string="Packaging Details"/>
+                <field name="mode_of_transport" string="Mode of Transport"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Delivery Status Search View -->
+    <record id="view_stock_move_delivery_status_search" model="ir.ui.view">
+        <field name="name">stock.move.delivery.status.search</field>
+        <field name="model">stock.move</field>
+        <field name="arch" type="xml">
+            <search string="Search Delivery Status">
+                <field name="order_no" string="Order No"/>
+                <field name="customer_name" string="Customer Name"/>
+                <field name="casting_code" string="Casting Code"/>
+                <field name="casting_name" string="Casting Name"/>
+                <field name="metal_name" string="Metal Name"/>
+                <field name="motor_registration_no" string="Motor Registration No"/>
+                <field name="lr_no_rr_no" string="L.R. No. / R.R. No."/>
+                <group>
+                    <filter string="Customer" name="group_by_customer" context="{'group_by': 'customer_name'}"/>
+                    <filter string="Casting" name="group_by_casting" context="{'group_by': 'product_id'}"/>
+                    <filter string="Order No" name="group_by_order" context="{'group_by': 'order_no'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Delivery Status Action -->
+    <record id="action_marketing_delivery_status" model="ir.actions.act_window">
+        <field name="name">Delivery Status</field>
+        <field name="res_model">stock.move</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('picking_id.picking_type_code', '=', 'outgoing'), ('product_id.casting_ok', '=', True), ('picking_id.state', '=', 'done')]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_stock_move_delivery_status_list"/>
+        <field name="search_view_id" ref="view_stock_move_delivery_status_search"/>
+    </record>
+
+    <!-- Order Status Report List View -->
+    <record id="view_sale_order_line_order_status_list" model="ir.ui.view">
+        <field name="name">sale.order.line.order.status.list</field>
+        <field name="model">sale.order.line</field>
+        <field name="arch" type="xml">
+            <list string="Order Status Report" create="false" edit="false" delete="false">
+                <field name="sr_no" string="Sr. No."/>
+                <field name="order_partner_id" string="Customer Name"/>
+                <field name="order_id" string="Order No"/>
+                <field name="order_sr_no" string="Order Sr No"/>
+                <field name="customer_order_no" string="Customer Order No."/>
+                <field name="customer_order_date" string="Customer Order Date"/>
+                <field name="line_no" string="Line No"/>
+                <field name="internal_commit_date" string="Int. Commit Date"/>
+                <field name="delivery_date" string="Delivery Date"/>
+                <field name="product_id" string="Item Name"/>
+                <field name="casting_code" string="Item Code"/>
+                <field name="name" string="Item Description"/>
+                <field name="alternate_name" string="Alternate Name"/>
+                <field name="metal_name" string="Metal Grade"/>
+                <field name="priority" string="Priority"/>
+                <field name="casting_weight" string="Weight"/>
+                <field name="product_uom_id" string="UOM"/>
+                <field name="std_pkd_qty" string="Std Pkd Qty"/>
+                <field name="product_uom_qty" string="Order Qty"/>
+                <field name="qty_delivered" string="Dispatched Qty"/>
+                <field name="pending_qty" string="Pending Qty"/>
+                <field name="short_close_qty" string="Short Close Qty"/>
+                <field name="total_order_weight" string="Total Order Weight"/>
+                <field name="total_dispatch_weight" string="Total Dispatch Weight"/>
+                <field name="total_pending_weight" string="Total Pending Weight"/>
+                <field name="price_subtotal" string="Total Order Value"/>
+                <field name="total_dispatch_value" string="Total Dispatch Value"/>
+                <field name="total_pending_value" string="Total Pending Value"/>
+                <field name="order_status" string="OrderStatus"/>
+                <field name="port_code" string="Port Code"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Order Status Report Search View -->
+    <record id="view_sale_order_line_order_status_search" model="ir.ui.view">
+        <field name="name">sale.order.line.order.status.search</field>
+        <field name="model">sale.order.line</field>
+        <field name="arch" type="xml">
+            <search string="Search Order Status">
+                <field name="order_partner_id" string="Customer Name"/>
+                <field name="order_id" string="Order No"/>
+                <field name="product_id" string="Item Name"/>
+                <field name="casting_code" string="Item Code"/>
+                <field name="metal_name" string="Metal Grade"/>
+                <group>
+                    <filter string="Customer" name="group_by_customer" context="{'group_by': 'order_partner_id'}"/>
+                    <filter string="Casting" name="group_by_casting" context="{'group_by': 'product_id'}"/>
+                    <filter string="Order No" name="group_by_order" context="{'group_by': 'order_id'}"/>
+                    <filter string="Metal Grade" name="group_by_metal" context="{'group_by': 'metal_name'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Order Status Report Action -->
+    <record id="action_marketing_order_status_report" model="ir.actions.act_window">
+        <field name="name">Order Status Report</field>
+        <field name="res_model">sale.order.line</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('product_id.casting_ok', '=', True)]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_sale_order_line_order_status_list"/>
+        <field name="search_view_id" ref="view_sale_order_line_order_status_search"/>
+    </record>
+
+    <!-- Pending Order Status List View -->
+    <record id="view_sale_order_line_pending_order_status_list" model="ir.ui.view">
+        <field name="name">sale.order.line.pending.order.status.list</field>
+        <field name="model">sale.order.line</field>
+        <field name="arch" type="xml">
+            <list string="Pending Order Status" create="false" edit="false" delete="false">
+                <field name="sr_no" string="Sr. No."/>
+                <field name="order_partner_id" string="Customer Name"/>
+                <field name="order_id" string="Order No"/>
+                <field name="order_sr_no" string="Order Sr No"/>
+                <field name="customer_order_no" string="Customer Order No."/>
+                <field name="customer_order_date" string="Customer Order Date"/>
+                <field name="line_no" string="Line No"/>
+                <field name="internal_commit_date" string="Int. Commit Date"/>
+                <field name="delivery_date" string="Delivery Date"/>
+                <field name="product_id" string="Item Name"/>
+                <field name="casting_code" string="Item Code"/>
+                <field name="name" string="Item Description"/>
+                <field name="alternate_name" string="Alternate Name"/>
+                <field name="metal_name" string="Metal Grade"/>
+                <field name="priority" string="Priority"/>
+                <field name="casting_weight" string="Weight"/>
+                <field name="product_uom_id" string="UOM"/>
+                <field name="std_pkd_qty" string="Std Pkd Qty"/>
+                <field name="product_uom_qty" string="Order Qty"/>
+                <field name="qty_delivered" string="Dispatched Qty"/>
+                <field name="pending_qty" string="Pending Qty"/>
+                <field name="total_order_weight" string="Total Order Weight"/>
+                <field name="total_dispatch_weight" string="Total Dispatch Weight"/>
+                <field name="total_pending_weight" string="Total Pending Weight"/>
+                <field name="price_subtotal" string="Total Order Value"/>
+                <field name="total_dispatch_value" string="Total Dispatch Value"/>
+                <field name="total_pending_value" string="Total Pending Value"/>
+                <field name="port_code" string="Port Code"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Pending Order Status Search View -->
+    <record id="view_sale_order_line_pending_order_status_search" model="ir.ui.view">
+        <field name="name">sale.order.line.pending.order.status.search</field>
+        <field name="model">sale.order.line</field>
+        <field name="arch" type="xml">
+            <search string="Search Pending Order Status">
+                <field name="order_partner_id" string="Customer Name"/>
+                <field name="order_id" string="Order No"/>
+                <field name="product_id" string="Item Name"/>
+                <field name="casting_code" string="Item Code"/>
+                <field name="metal_name" string="Metal Grade"/>
+                <group>
+                    <filter string="Customer" name="group_by_customer" context="{'group_by': 'order_partner_id'}"/>
+                    <filter string="Casting" name="group_by_casting" context="{'group_by': 'product_id'}"/>
+                    <filter string="Order No" name="group_by_order" context="{'group_by': 'order_id'}"/>
+                    <filter string="Metal Grade" name="group_by_metal" context="{'group_by': 'metal_name'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Pending Order Status Action -->
+    <record id="action_marketing_pending_order_status" model="ir.actions.act_window">
+        <field name="name">Pending Order Status</field>
+        <field name="res_model">sale.order.line</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('product_id.casting_ok', '=', True), ('pending_qty', '>', 0), ('state', 'in', ('draft', 'sent', 'sale'))]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_sale_order_line_pending_order_status_list"/>
+        <field name="search_view_id" ref="view_sale_order_line_pending_order_status_search"/>
+    </record>
+
+    <!-- Ready for Dispatch Report List View -->
+    <record id="view_sale_order_line_ready_for_dispatch_list" model="ir.ui.view">
+        <field name="name">sale.order.line.ready.for.dispatch.list</field>
+        <field name="model">sale.order.line</field>
+        <field name="arch" type="xml">
+            <list string="Ready for Dispatch Report" create="false" edit="false" delete="false">
+                <field name="sr_no" string="Sr No"/>
+                <field name="order_partner_id" string="Customer Name"/>
+                <field name="product_id" string="Casting Name"/>
+                <field name="casting_code" string="CastingCode"/>
+                <field name="metal_name" string="Grade"/>
+                <field name="product_uom_qty" string="Order Qty"/>
+                <field name="qty_delivered" string="Dispatch Qty"/>
+                <field name="pending_qty" string="Pending Qty"/>
+                <field name="ready_qty" string="Ready Qty"/>
+                <field name="casting_weight" string="Per Unit Wt."/>
+                <field name="total_ready_weight" string="Total Wt."/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Ready for Dispatch Report Search View -->
+    <record id="view_sale_order_line_ready_for_dispatch_search" model="ir.ui.view">
+        <field name="name">sale.order.line.ready.for.dispatch.search</field>
+        <field name="model">sale.order.line</field>
+        <field name="arch" type="xml">
+            <search string="Search Ready for Dispatch">
+                <field name="order_partner_id" string="Customer Name"/>
+                <field name="product_id" string="Casting Name"/>
+                <field name="casting_code" string="CastingCode"/>
+                <field name="metal_name" string="Grade"/>
+                <group>
+                    <filter string="Customer" name="group_by_customer" context="{'group_by': 'order_partner_id'}"/>
+                    <filter string="Casting" name="group_by_casting" context="{'group_by': 'product_id'}"/>
+                    <filter string="Metal Grade" name="group_by_metal" context="{'group_by': 'metal_name'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Ready for Dispatch Report Action -->
+    <record id="action_marketing_ready_for_dispatch" model="ir.actions.act_window">
+        <field name="name">Ready for Dispatch Report</field>
+        <field name="res_model">sale.order.line</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('product_id.casting_ok', '=', True), ('ready_qty', '>', 0), ('state', '=', 'sale')]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_sale_order_line_ready_for_dispatch_list"/>
+        <field name="search_view_id" ref="view_sale_order_line_ready_for_dispatch_search"/>
+    </record>
+
+    <!-- Customer Order Schedule Report List View -->
+    <record id="view_sale_order_line_schedule_report_list" model="ir.ui.view">
+        <field name="name">sale.order.line.schedule.report.list</field>
+        <field name="model">sale.order.line</field>
+        <field name="arch" type="xml">
+            <list string="Schedule Report" create="false" edit="false" delete="false">
+                <field name="sr_no" string="Sr No"/>
+                <field name="delivery_date" string="Delivery Date"/>
+                <field name="order_partner_id" string="Customer Name"/>
+                <field name="product_id" string="Casting Name"/>
+                <field name="casting_code" string="Casting Code"/>
+                <field name="customer_order_no" string="Customer Order No"/>
+                <field name="order_id" string="Convert to Order No."/>
+                <field name="effective_date" string="Order Date"/>
+                <field name="metal_name" string="Metal (cut off)"/>
+                <field name="schedule_qty" string="Schedule Qty"/>
+                <field name="product_uom_qty" string="Order Qty"/>
+                <field name="pending_qty" string="Pending Qty"/>
+                <field name="current_stock" string="Current Stock"/>
+                <field name="casting_weight" string="Per pc weight"/>
+                <field name="total_weight_status" string="Total Weight"/>
+                <field name="total_gross_weight" string="Total Gross Weight"/>
+                <field name="total_available_weight" string="Total Available Weight"/>
+                <field name="price_subtotal" string="Total Value (cut off)"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Customer Order Schedule Report Search View -->
+    <record id="view_sale_order_line_schedule_report_search" model="ir.ui.view">
+        <field name="name">sale.order.line.schedule.report.search</field>
+        <field name="model">sale.order.line</field>
+        <field name="arch" type="xml">
+            <search string="Search Schedule Report">
+                <field name="order_partner_id" string="Customer Name"/>
+                <field name="product_id" string="Casting Name"/>
+                <field name="casting_code" string="Casting Code"/>
+                <field name="metal_name" string="Metal Grade"/>
+                <group>
+                    <filter string="Customer" name="group_by_customer" context="{'group_by': 'order_partner_id'}"/>
+                    <filter string="Casting" name="group_by_casting" context="{'group_by': 'product_id'}"/>
+                    <filter string="Metal Grade" name="group_by_metal" context="{'group_by': 'metal_name'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Schedule Report Action -->
+    <record id="action_marketing_schedule_report" model="ir.actions.act_window">
+        <field name="name">Schedule Report</field>
+        <field name="res_model">sale.order.line</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('product_id.casting_ok', '=', True)]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_sale_order_line_schedule_report_list"/>
+        <field name="search_view_id" ref="view_sale_order_line_schedule_report_search"/>
+    </record>
+
+    <!-- Scheduled Deliveries List View -->
+    <record id="view_stock_move_scheduled_deliveries_list" model="ir.ui.view">
+        <field name="name">stock.move.scheduled.deliveries.list</field>
+        <field name="model">stock.move</field>
+        <field name="arch" type="xml">
+            <list string="Scheduled Deliveries" create="false" edit="false" delete="false">
+                <field name="sr_no" string="Sr No"/>
+                <field name="scheduled_delivery_date" string="Delivery Date"/>
+                <field name="customer_name" string="Customer Name"/>
+                <field name="casting_name" string="Casting Name"/>
+                <field name="casting_code" string="Casting Code"/>
+                <field name="customer_order_no" string="Customer Order No"/>
+                <field name="order_no" string="Order No."/>
+                <field name="order_date" string="Order Date"/>
+                <field name="metal_name" string="Metal (cut off)"/>
+                <field name="product_uom_qty" string="Qty to be Deliverd"/>
+                <field name="dispatch_qty" string="Dispatch Qty"/>
+                <field name="pending_qty_status" string="Pending Qty"/>
+                <field name="current_stock" string="Current Stock"/>
+                <field name="per_pc_weight" string="Per pc weight"/>
+                <field name="total_weight" string="Total Weight"/>
+                <field name="total_gross_weight" string="Total Gross Weight"/>
+                <field name="total_available_weight" string="Total Available Weight"/>
+                <field name="total_value_cutoff" string="Total Value (cut off)"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Scheduled Deliveries Search View -->
+    <record id="view_stock_move_scheduled_deliveries_search" model="ir.ui.view">
+        <field name="name">stock.move.scheduled.deliveries.search</field>
+        <field name="model">stock.move</field>
+        <field name="arch" type="xml">
+            <search string="Search Scheduled Deliveries">
+                <field name="customer_name" string="Customer Name"/>
+                <field name="casting_name" string="Casting Name"/>
+                <field name="casting_code" string="Casting Code"/>
+                <field name="metal_name" string="Metal Grade"/>
+                <group>
+                    <filter string="Customer" name="group_by_customer" context="{'group_by': 'customer_name'}"/>
+                    <filter string="Casting" name="group_by_casting" context="{'group_by': 'product_id'}"/>
+                    <filter string="Metal Grade" name="group_by_metal" context="{'group_by': 'metal_name'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Scheduled Deliveries Action -->
+    <record id="action_marketing_scheduled_deliveries" model="ir.actions.act_window">
+        <field name="name">Scheduled Deliveries</field>
+        <field name="res_model">stock.move</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('picking_id.picking_type_code', '=', 'outgoing'), ('product_id.casting_ok', '=', True), ('picking_id.state', 'not in', ('done', 'cancel'))]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_stock_move_scheduled_deliveries_list"/>
+        <field name="search_view_id" ref="view_stock_move_scheduled_deliveries_search"/>
+    </record>
+</odoo>

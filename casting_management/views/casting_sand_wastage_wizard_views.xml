@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Sand Wastage Wizard Form View -->
+    <record id="view_casting_sand_wastage_wizard_form" model="ir.ui.view">
+        <field name="name">casting.sand.wastage.wizard.form</field>
+        <field name="model">casting.sand.wastage.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Sand Wastage">
+                <sheet>
+                    <div class="oe_title mb-3">
+                        <h2 class="mb-0">
+                            <i class="fa fa-tint me-2 text-warning"/>
+                            Sand Wastage Entry
+                        </h2>
+                    </div>
+
+                    <group col="1">
+                        <field name="production_id" invisible="1"/>
+                        <field name="sand_type_id"
+                               string="Sand Type"
+                               readonly="1"/>
+                        <field name="wastage_sand"
+                               string="Wastage Sand (kg.)"
+                               required="1"/>
+                        <field name="reason"
+                               string="Reason"
+                               required="1"/>
+                    </group>
+                </sheet>
+
+                <footer>
+                    <button name="action_save"
+                            string="Save"
+                            type="object"
+                            class="btn btn-primary"
+                            data-hotkey="s"/>
+                    <button name="action_close"
+                            string="Close"
+                            type="object"
+                            class="btn btn-secondary"
+                            data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Sand Wastage Wizard Action -->
+    <record id="action_casting_sand_wastage_wizard" model="ir.actions.act_window">
+        <field name="name">Sand Wastage</field>
+        <field name="res_model">casting.sand.wastage.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="view_casting_sand_wastage_wizard_form"/>
+    </record>
+
+</odoo>

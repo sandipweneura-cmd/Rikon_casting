@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Monthly Bill Letter List View -->
+    <record id="view_casting_monthly_bill_letter_list" model="ir.ui.view">
+        <field name="name">casting.monthly.bill.letter.list</field>
+        <field name="model">casting.monthly.bill.letter</field>
+        <field name="arch" type="xml">
+            <list string="Monthly Bill Letter" create="false" edit="false" delete="false">
+                <field name="grn_no" string="GRN No."/>
+                <field name="grn_date" string="GRN Date"/>
+                <field name="dc_no" string="D.C.No"/>
+                <field name="challan_date" string="Challan Date"/>
+                <field name="vehicle_no" string="Vehicle No."/>
+                <field name="weight" string="Weight" sum="Total Weight"/>
+                <field name="partner_id" string="Supplier"/>
+                <field name="invoice_id" string="Invoice"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Monthly Bill Letter Search View -->
+    <record id="view_casting_monthly_bill_letter_search" model="ir.ui.view">
+        <field name="name">casting.monthly.bill.letter.search</field>
+        <field name="model">casting.monthly.bill.letter</field>
+        <field name="arch" type="xml">
+            <search string="Search Monthly Bill Letter">
+                <field name="grn_no" string="GRN No."/>
+                <field name="dc_no" string="D.C.No"/>
+                <field name="vehicle_no" string="Vehicle No."/>
+                <field name="partner_id" string="Supplier"/>
+                <field name="invoice_id" string="Invoice"/>
+                <separator/>
+                <filter name="group_by_supplier" string="Supplier" context="{'group_by': 'partner_id'}"/>
+                <filter name="group_by_invoice" string="Invoice" context="{'group_by': 'invoice_id'}"/>
+            </search>
+        </field>
+    </record>
+</odoo>

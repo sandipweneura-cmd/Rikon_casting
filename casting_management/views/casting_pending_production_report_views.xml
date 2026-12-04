@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Pending Production List View -->
+    <record id="view_casting_pending_production_report_list" model="ir.ui.view">
+        <field name="name">casting.pending.production.report.list</field>
+        <field name="model">casting.pending.production.report</field>
+        <field name="arch" type="xml">
+            <list string="Pending Production" create="false" edit="false" delete="false">
+                <field name="sequence_display" string="Sr No" optional="show"/>
+                <field name="product_tmpl_id" string="Casting Name"/>
+                <field name="metal_grade_id" string="Metal Grade"/>
+                <field name="short_qty" string="Short Qty" sum="Total Short Qty"/>
+                <field name="order_qty" string="Total Order Qty" sum="Total Order Qty"/>
+                <field name="dispatch_qty" string="Dispatch Qty" sum="Total Dispatch Qty"/>
+                <field name="plan_qty" string="PlanQty" sum="Total Plan Qty"/>
+                <field name="wip_qty" string="WIP" sum="Total WIP"/>
+                <field name="net_weight" string="Net Weight (PC)"/>
+                <field name="gross_weight" string="Gross Weight (PC)"/>
+                <field name="total_net_weight" string="Total Net Weight" sum="Total Net Weight"/>
+                <field name="total_pouring_weight" string="Total Pouring Weight" sum="Total Pouring Weight"/>
+                <field name="avail_mold" string="Avail Mold" sum="Total Avail Molds"/>
+                <field name="priority" string="Priority"/>
+                <field name="mold_line_id" string="Mold Line"/>
+                <field name="safety_stock" string="Safety Stock" sum="Total Safety Stock"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Pending Production Search View -->
+    <record id="view_casting_pending_production_report_search" model="ir.ui.view">
+        <field name="name">casting.pending.production.report.search</field>
+        <field name="model">casting.pending.production.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Pending Production">
+                <field name="product_tmpl_id" string="Casting"/>
+                <field name="metal_grade_id" string="Metal Grade"/>
+                <field name="mold_line_id" string="Mold Line"/>
+                <filter string="High Priority" name="high_priority" domain="[('priority', 'in', ['high'])]"/>
+            </search>
+        </field>
+    </record>
+</odoo>

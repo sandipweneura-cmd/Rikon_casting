@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Customerwise Sales Comparison List View -->
+    <record id="view_casting_customerwise_sales_comparison_list" model="ir.ui.view">
+        <field name="name">casting.customerwise.sales.comparison.list</field>
+        <field name="model">casting.customerwise.sales.comparison</field>
+        <field name="arch" type="xml">
+            <list string="Customerwise Sales Comparison" create="0" edit="0" delete="0">
+                <field name="sr_no" string="Sr No"/>
+                <field name="financial_year"/>
+                <field name="partner_id"/>
+                <field name="tonnage" sum="Total Tonnage"/>
+                <field name="qty" sum="Total Qty"/>
+                <field name="value_inr" sum="Total Value (INR)"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Customerwise Sales Comparison Pivot View -->
+    <record id="view_casting_customerwise_sales_comparison_pivot" model="ir.ui.view">
+        <field name="name">casting.customerwise.sales.comparison.pivot</field>
+        <field name="model">casting.customerwise.sales.comparison</field>
+        <field name="arch" type="xml">
+            <pivot string="Customerwise Sales Comparison">
+                <field name="partner_id" type="row"/>
+                <field name="tonnage" type="measure"/>
+                <field name="qty" type="measure"/>
+                <field name="value_inr" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Customerwise Sales Comparison Graph View -->
+    <record id="view_casting_customerwise_sales_comparison_graph" model="ir.ui.view">
+        <field name="name">casting.customerwise.sales.comparison.graph</field>
+        <field name="model">casting.customerwise.sales.comparison</field>
+        <field name="arch" type="xml">
+            <graph string="Customerwise Sales Comparison" type="bar">
+                <field name="partner_id"/>
+                <field name="value_inr" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Customerwise Sales Comparison Search View -->
+    <record id="view_casting_customerwise_sales_comparison_search" model="ir.ui.view">
+        <field name="name">casting.customerwise.sales.comparison.search</field>
+        <field name="model">casting.customerwise.sales.comparison</field>
+        <field name="arch" type="xml">
+            <search string="Search Customerwise Sales Comparison">
+                <field name="partner_id"/>
+                <field name="financial_year"/>
+                <filter string="Financial Year" name="group_by_financial_year" context="{'group_by': 'financial_year'}"/>
+                <filter string="Customer" name="group_by_customer" context="{'group_by': 'partner_id'}"/>
+            </search>
+        </field>
+    </record>
+</odoo>

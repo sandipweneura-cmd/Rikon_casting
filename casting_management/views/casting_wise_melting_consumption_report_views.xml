@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Casting Wise Melting Consumption List View -->
+    <record id="view_casting_wise_melting_consumption_report_list" model="ir.ui.view">
+        <field name="name">casting.wise.melting.consumption.report.list</field>
+        <field name="model">casting.wise.melting.consumption.report</field>
+        <field name="arch" type="xml">
+            <list string="Casting Wise Melting Consumption" create="false" edit="false" delete="false">
+                <field name="casting_id" string="Casting Name"/>
+                <field name="raw_material_id" string="Item Name"/>
+                <field name="item_code" string="Item Code"/>
+                <field name="consumed_qty" string="Consumed Qty" sum="Total Consumed Qty"/>
+                <field name="total_cost" string="Total Cost" sum="Total Cost"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Casting Wise Melting Consumption Search View -->
+    <record id="view_casting_wise_melting_consumption_report_search" model="ir.ui.view">
+        <field name="name">casting.wise.melting.consumption.report.search</field>
+        <field name="model">casting.wise.melting.consumption.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Melting Consumption">
+                <field name="casting_id" string="Casting Name"/>
+                <field name="raw_material_id" string="Item Name"/>
+                <field name="item_code" string="Item Code"/>
+                <separator/>
+                <filter name="group_by_casting" string="Casting Name" context="{'group_by': 'casting_id'}"/>
+            </search>
+        </field>
+    </record>
+</odoo>

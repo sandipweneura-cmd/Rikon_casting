@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ==================== CHILL MASTER DEDICATED VIEWS ==================== -->
+
+    <!-- Chill Master List View -->
+    <record id="view_product_template_chill_list" model="ir.ui.view">
+        <field name="name">product.template.chill.list</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <list string="Chill Master">
+                <field name="default_code" string="Chill Code"/>
+                <field name="name" string="Chill Name"/>
+                <field name="chill_size" string="Chill Size"/>
+                <field name="remarks" string="Remarks"/>
+                <field name="active" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Chill Master Dedicated Form View -->
+    <record id="view_product_template_chill_form" model="ir.ui.view">
+        <field name="name">product.template.chill.form</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <form string="Chill Master">
+                <sheet>
+                    <!-- Hidden flags -->
+                    <field name="chill_ok" invisible="1"/>
+                    <field name="purchase_ok" invisible="1"/>
+                    <h2 class="fw-bold">Chill Master</h2>
+                    <notebook>
+                        <page string="Chill Details" name="chill_details">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <group>
+                                        <field name="name" string="Chill Name" required="1"/>
+                                        <field name="default_code" string="Chill Code" required="1"/>
+                                        <field name="chill_size" string="Chill Size" placeholder="e.g. 90X80X10"/>
+                                    </group>
+                                </div>
+                                <div class="col-md-6">
+                                    <group>
+                                        <field name="remarks" string="Remarks" placeholder="Enter remarks..."/>
+                                    </group>
+                                </div>
+                            </div>
+                        </page>
+                        <page string="Ref. Doc" name="chill_ref_doc">
+                            <group string="Attach Documents">
+                                <field name="attachment_ids" widget="many2many_binary" string="Upload Files"/>
+                            </group>
+                            <field name="attachment_ids" readonly="1">
+                                <list>
+                                    <field name="name" string="File Name"/>
+                                    <field name="create_uid" string="Uploaded By"/>
+                                    <field name="create_date" string="Date"/>
+                                    <button name="action_preview_attachment" string="Open" type="object" icon="fa-eye" class="btn-primary"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <!-- Chill Master Search View -->
+    <record id="view_product_template_chill_search" model="ir.ui.view">
+        <field name="name">product.template.chill.search</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <search string="Search Chill Items">
+                <field name="name" string="Chill Name"/>
+                <field name="default_code" string="Chill Code"/>
+                <field name="chill_size" string="Chill Size"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Chill Master Action -->
+    <record id="action_casting_chill_form_view" model="ir.actions.act_window">
+        <field name="name">Chill Master</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('chill_ok', '=', True)]</field>
+        <field name="context">{'default_chill_ok': True, 'default_type': 'consu'}</field>
+        <field name="search_view_id" ref="view_product_template_chill_search"/>
+    </record>
+
+    <record id="action_casting_chill_form_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_product_template_chill_list"/>
+        <field name="act_window_id" ref="action_casting_chill_form_view"/>
+    </record>
+
+    <record id="action_casting_chill_form_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_product_template_chill_form"/>
+        <field name="act_window_id" ref="action_casting_chill_form_view"/>
+    </record>
+
+    <!-- ==================== STANDARD PRODUCT FORM INHERITANCE ==================== -->
+    <!-- Adds chill_ok checkbox + "Chill Details" notebook tab in standard Inventory product form -->
+
+    <record id="product_template_only_form_view_inherit_casting_chill" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.casting.chill</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <!-- Add chill_ok checkbox to options row -->
+            <xpath expr="//div[@name='options']" position="inside">
+                <span class="d-inline-flex" invisible="type == 'combo'">
+                    <field name="chill_ok"/>
+                    <label for="chill_ok"/>
+                </span>
+            </xpath>
+
+            <!-- Add Chill Details tab to notebook, visible only when chill_ok is checked -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Chill Details" name="chill_details" invisible="not chill_ok">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <group>
+                                        <field name="name" string="Chill Name" required="1"/>
+                                        <field name="default_code" string="Chill Code"/>
+                                        <field name="chill_size" string="Chill Size" placeholder="e.g. 90X80X10"/>
+                                    </group>
+                                </div>
+                                <div class="col-md-6">
+                                    <group>
+                                        <field name="remarks" string="Remarks" placeholder="Enter remarks..."/>
+                                    </group>
+                                </div>
+                            </div>
+                            <group string="Attach Documents">
+                                <field name="attachment_ids" widget="many2many_binary" string="Upload Files"/>
+                            </group>
+                            <field name="attachment_ids" readonly="1">
+                                <list>
+                                    <field name="name" string="File Name"/>
+                                    <field name="create_uid" string="Uploaded By"/>
+                                    <field name="create_date" string="Date"/>
+                                    <button name="action_preview_attachment" string="Open" type="object" icon="fa-eye" class="btn-primary"/>
+                                </list>
+                            </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

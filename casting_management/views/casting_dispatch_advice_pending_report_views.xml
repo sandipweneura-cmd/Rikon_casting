@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Dispatch Advice Pending Report List View -->
+    <record id="view_casting_dispatch_advice_pending_report_list" model="ir.ui.view">
+        <field name="name">casting.dispatch.advice.pending.report.list</field>
+        <field name="model">casting.dispatch.advice.pending.report</field>
+        <field name="arch" type="xml">
+            <list string="Dispatch Advice Pending Report" create="0" edit="0" delete="0">
+                <field name="sr_no" string="Sr No"/>
+                <field name="disp_adv_no" string="Disp. Adv. No"/>
+                <field name="disp_adv_date" string="Disp. Adv. Date"/>
+                <field name="customer_name" string="Customer Name"/>
+                <field name="casting_name" string="Casting Name"/>
+                <field name="casting_code" string="Casting Code"/>
+                <field name="quantity" sum="Total Quantity"/>
+                <field name="casting_weight" string="Casting Weight"/>
+                <field name="total_weight" sum="Total Weight"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Dispatch Advice Pending Report Pivot View -->
+    <record id="view_casting_dispatch_advice_pending_report_pivot" model="ir.ui.view">
+        <field name="name">casting.dispatch.advice.pending.report.pivot</field>
+        <field name="model">casting.dispatch.advice.pending.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Dispatch Advice Pending Report">
+                <field name="customer_name" type="row"/>
+                <field name="quantity" type="measure"/>
+                <field name="total_weight" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Dispatch Advice Pending Report Graph View -->
+    <record id="view_casting_dispatch_advice_pending_report_graph" model="ir.ui.view">
+        <field name="name">casting.dispatch.advice.pending.report.graph</field>
+        <field name="model">casting.dispatch.advice.pending.report</field>
+        <field name="arch" type="xml">
+            <graph string="Dispatch Advice Pending Report" type="bar">
+                <field name="customer_name"/>
+                <field name="total_weight" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Dispatch Advice Pending Report Search View -->
+    <record id="view_casting_dispatch_advice_pending_report_search" model="ir.ui.view">
+        <field name="name">casting.dispatch.advice.pending.report.search</field>
+        <field name="model">casting.dispatch.advice.pending.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Dispatch Advice Pending Report">
+                <field name="disp_adv_no"/>
+                <field name="customer_name"/>
+                <field name="casting_code"/>
+                <field name="casting_name"/>
+                <filter string="Customer" name="group_by_customer" context="{'group_by': 'customer_name'}"/>
+                <filter string="Casting" name="group_by_casting" context="{'group_by': 'casting_code'}"/>
+            </search>
+        </field>
+    </record>
+</odoo>

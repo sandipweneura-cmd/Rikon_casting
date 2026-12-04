@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Purchase Summary Report List View -->
+    <record id="view_casting_purchase_summary_report_list" model="ir.ui.view">
+        <field name="name">casting.purchase.summary.report.list</field>
+        <field name="model">casting.purchase.summary.report</field>
+        <field name="arch" type="xml">
+            <list string="Purchase Summary Report" create="false" edit="false" delete="false">
+                <field name="sr_no" string="Sr No"/>
+                <field name="partner_id" string="Supplier Name"/>
+                <field name="po_no" string="PO NO"/>
+                <field name="order_date" string="Order Date"/>
+                <field name="item_code" string="Item Code"/>
+                <field name="item_name" string="Item Name"/>
+                <field name="casting_uom_id" string="UOM"/>
+                <field name="order_qty" string="Order Qty" sum="Total Order Qty"/>
+                <field name="received_qty" string="Received Qty" sum="Total Received Qty"/>
+                <field name="pending_qty" string="Pending Qty" sum="Total Pending Qty"/>
+                <field name="short_close_qty" string="Short Close Qty" sum="Total Short Close Qty"/>
+                <field name="rate" string="Rates"/>
+                <field name="total_value" string="TotalValue (INR)" sum="Total Value"/>
+                <field name="delivery_date" string="Delivery Date"/>
+                <field name="state" string="PO Status"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Purchase Summary Report Search View -->
+    <record id="view_casting_purchase_summary_report_search" model="ir.ui.view">
+        <field name="name">casting.purchase.summary.report.search</field>
+        <field name="model">casting.purchase.summary.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Purchase Summary Report">
+                <field name="partner_id" string="Supplier Name"/>
+                <field name="po_no" string="PO NO"/>
+                <field name="item_code" string="Item Code"/>
+                <field name="item_name" string="Item Name"/>
+                <field name="state" string="PO Status"/>
+                <group>
+                    <filter string="Supplier" name="group_by_supplier" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Item Code" name="group_by_item_code" context="{'group_by': 'item_code'}"/>
+                    <filter string="PO" name="group_by_po" context="{'group_by': 'po_no'}"/>
+                    <filter string="PO Status" name="group_by_status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

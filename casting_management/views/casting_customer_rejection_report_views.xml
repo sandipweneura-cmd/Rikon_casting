@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Customer Rejection Report List View -->
+    <record id="view_casting_customer_rejection_report_list" model="ir.ui.view">
+        <field name="name">casting.customer.rejection.report.list</field>
+        <field name="model">casting.customer.rejection.report</field>
+        <field name="arch" type="xml">
+            <list string="Customer Rejection Report" create="false" edit="false" delete="false">
+                <field name="casting_id" string="Casting Name"/>
+                <field name="casting_code" string="Casting Code"/>
+                <field name="bh_qty" string="BH" sum="Total BH"/>
+                <field name="shr_qty" string="SHR" sum="Total SHR"/>
+                <field name="total_rej" string="Total Rej." sum="Total Rejection"/>
+                <field name="total_wt" string="Total Wt." sum="Total Weight"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Customer Rejection Report Search View -->
+    <record id="view_casting_customer_rejection_report_search" model="ir.ui.view">
+        <field name="name">casting.customer.rejection.report.search</field>
+        <field name="model">casting.customer.rejection.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Customer Rejection Report">
+                <field name="casting_id" string="Casting Name"/>
+                <field name="casting_code" string="Casting Code"/>
+            </search>
+        </field>
+    </record>
+</odoo>

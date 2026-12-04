@@ -1,0 +1,284 @@
+.o_opd_container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    background: #f8f9fa;
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+// ── Header ────────────────────────────────────────────────────────────────────
+.o_opd_header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #3b82f6 100%);
+    color: #fff;
+    padding: 16px 24px;
+    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+    flex-shrink: 0;
+    gap: 12px;
+}
+
+.o_opd_icon_wrap {
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.o_opd_icon { font-size: 18px; color: #fff; }
+.o_opd_title { font-size: 18px; font-weight: 700; }
+.o_opd_subtitle { font-size: 11.5px; color: rgba(255,255,255,0.75); margin-top: 1px; }
+
+.o_opd_control_wrap {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 6px;
+    padding: 4px 10px;
+}
+
+.o_opd_select {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-size: 12.5px;
+    cursor: pointer;
+    option { color: #000; }
+}
+
+.o_opd_search_wrap {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 6px;
+    padding: 4px 10px;
+}
+
+.o_opd_search_input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    width: 160px;
+    font-size: 12.5px;
+    &::placeholder { color: rgba(255,255,255,0.55); }
+}
+
+// ── State / Loading ────────────────────────────────────────────────────────────
+.o_opd_state_wrap {
+    height: 300px;
+}
+
+// ── Body ──────────────────────────────────────────────────────────────────────
+.o_opd_body {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+// ── Stats summary panel ───────────────────────────────────────────────────────
+.o_opd_stats_bar {
+    display: flex;
+    background: #fff;
+    border-bottom: 1px solid #e9ecef;
+    flex-shrink: 0;
+}
+
+.o_opd_stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 24px;
+    border-right: 1px solid #f1f3f5;
+    gap: 1px;
+    &:last-child { border-right: none; }
+}
+
+.o_opd_stat_val {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1e3a8a;
+    line-height: 1.1;
+}
+
+.o_opd_stat_lbl {
+    font-size: 10.5px;
+    color: #868e96;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+// ── Table wrap ─────────────────────────────────────────────────────────────────
+.o_opd_table_wrap {
+    flex: 1;
+    overflow: auto;
+
+    &::-webkit-scrollbar { width: 6px; height: 6px; }
+    &::-webkit-scrollbar-track { background: #f1f3f5; }
+    &::-webkit-scrollbar-thumb { background: #ced4da; border-radius: 3px; }
+}
+
+// ── Table ──────────────────────────────────────────────────────────────────────
+.o_opd_table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+
+    // Fixed columns (Sr. No., Casting Name/Code)
+    .o_opd_th_fixed, .o_opd_td_fixed {
+        position: sticky;
+        background: #fff;
+        z-index: 3;
+        border-right: 2px solid #dee2e6;
+    }
+
+    .o_th_srno, .o_td_srno { left: 0; width: 45px; text-align: center; }
+    .o_th_casting, .o_td_casting { left: 45px; min-width: 160px; max-width: 200px; text-align: left; }
+
+    thead tr {
+        position: sticky;
+        top: 0;
+        z-index: 4;
+    }
+
+    th {
+        padding: 8px 10px;
+        font-weight: 600;
+        text-align: right;
+        white-space: nowrap;
+        border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    // Category group headers
+    .o_opd_th_fixed {
+        background: #2c3e50 !important;
+        color: #fff !important;
+        z-index: 5 !important;
+    }
+
+    .o_opd_th_cat {
+        text-align: center;
+        font-size: 11.5px;
+        letter-spacing: 0.3px;
+        color: #fff;
+    }
+
+    .o_th_order { background: #2b5c8f; }
+    .o_th_prod  { background: #1b5e20; }
+    .o_th_rej   { background: #b71c1c; }
+    .o_th_stock { background: #455a64; vertical-align: middle; text-align: center; }
+    .o_th_disp  { background: #311b92; }
+    .o_th_pend  { background: #e65100; }
+    .o_th_pct   { background: #006064; vertical-align: middle; text-align: center; }
+
+    // Sub-headers
+    .o_opd_thead_sub th {
+        position: sticky;
+        top: 33px; // height of the group header
+        z-index: 3;
+        padding: 5px 8px;
+        font-size: 10.5px;
+        text-align: center;
+    }
+
+    .o_sub_order { background: #346ea8; color: #fff; }
+    .o_sub_prod  { background: #2e7d32; color: #fff; }
+    .o_sub_rej   { background: #c62828; color: #fff; }
+    .o_sub_disp  { background: #4527a0; color: #fff; }
+    .o_sub_pend  { background: #f57c00; color: #fff; }
+
+    // Data rows
+    .o_opd_data_row {
+        border-bottom: 1px solid #e9ecef;
+        transition: background 0.12s;
+
+        &:hover { background: #f1f3f5; }
+        &:hover .o_opd_td_fixed { background: #f1f3f5 !important; }
+        &:nth-child(even) { background: #fdfdfd; }
+        &:nth-child(even) .o_opd_td_fixed { background: #fdfdfd !important; }
+    }
+
+    td {
+        padding: 6px 10px;
+        color: #495057;
+        text-align: right;
+        vertical-align: middle;
+    }
+
+    .o_td_srno { text-align: center; color: #adb5bd; }
+    .o_td_casting { text-align: left; }
+    
+    .o_opd_cname {
+        font-weight: 600;
+        color: #2c3e50;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        display: block;
+        max-width: 180px;
+    }
+
+    .o_opd_ccode {
+        display: inline-block;
+        background: #e9ecef;
+        color: #495057;
+        border-radius: 4px;
+        padding: 1px 5px;
+        font-size: 10px;
+        font-weight: 600;
+        width: fit-content;
+    }
+
+    // Colors for data category cells (subtle background shading)
+    .o_td_order { background: rgba(52,110,168,0.03); }
+    .o_td_prod  { background: rgba(46,125,50,0.03); }
+    .o_td_rej   { background: rgba(198,40,40,0.03); }
+    .o_td_stock { background: rgba(69,90,100,0.03); text-align: center; }
+    .o_td_disp  { background: rgba(69,39,160,0.03); }
+    .o_td_pend  { background: rgba(245,124,0,0.03); }
+    .o_td_pct   { background: rgba(0,96,100,0.03); text-align: left; }
+
+    // Progress bar customization
+    .progress {
+        background-color: #e9ecef;
+        border-radius: 4px;
+        overflow: hidden;
+    }
+    
+    .o_opd_pct_txt {
+        font-size: 10.5px;
+        min-width: 44px;
+        text-align: right;
+        display: inline-block;
+    }
+
+    // Grand totals row
+    .o_opd_total_row {
+        position: sticky;
+        bottom: 0;
+        z-index: 4;
+        border-top: 2px solid #adb5bd;
+        background: #e9ecef !important;
+
+        .o_opd_td_fixed {
+            background: #e9ecef !important;
+            z-index: 5 !important;
+        }
+
+        td {
+            font-weight: 700;
+            padding: 8px 10px;
+            color: #2c3e50;
+        }
+
+        .o_td_order { background: rgba(52,110,168,0.08); }
+        .o_td_prod  { background: rgba(46,125,50,0.08); }
+        .o_td_rej   { background: rgba(198,40,40,0.08); }
+        .o_td_stock { background: rgba(69,90,100,0.08); }
+        .o_td_disp  { background: rgba(69,39,160,0.08); }
+        .o_td_pend  { background: rgba(245,124,0,0.08); }
+        .o_td_pct   { background: rgba(0,96,100,0.08); }
+    }
+}

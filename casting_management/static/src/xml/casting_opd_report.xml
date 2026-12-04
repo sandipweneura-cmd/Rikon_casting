@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+
+<t t-name="casting_management.CastingOpdReport">
+    <div class="o_opd_container">
+
+        <!-- Print-only header -->
+        <div class="o_report_print_header d-none d-print-block w-100 mb-4 text-center">
+            <h2 class="m-0 font-weight-bold" style="font-family: Arial, sans-serif; font-size: 20pt; color: #111;"><t t-esc="state.companyName"/></h2>
+            <p class="m-0 text-muted" style="font-family: Arial, sans-serif; font-size: 10pt;">
+                <t t-if="state.companyAddress"><t t-esc="state.companyAddress"/></t>
+                <t t-if="state.companyPhone"> | Ph: <t t-esc="state.companyPhone"/></t>
+                <t t-if="state.companyEmail"> | Email: <t t-esc="state.companyEmail"/></t>
+                <t t-if="state.companyGstin"> | GSTIN: <t t-esc="state.companyGstin"/></t>
+            </p>
+            <hr class="my-2" style="border-top: 2px solid #000;"/>
+            <h3 class="font-weight-bold text-uppercase" style="font-family: Arial, sans-serif; font-size: 14pt; margin-top: 10px;"><t t-esc="reportName"/></h3>
+            <p class="text-muted small" style="font-family: Arial, sans-serif; font-size: 9pt;">Generated on: <t t-esc="currentDate"/></p>
+        </div>
+
+        <!-- Header Banner with Company details & Download Buttons -->
+        <div class="o_report_header_banner d-flex align-items-center justify-content-between p-3 bg-white border-bottom no-print">
+            <div class="d-flex align-items-center gap-3">
+                <div class="o_report_logo_wrap bg-primary text-white d-flex align-items-center justify-content-center rounded" style="width: 40px; height: 40px;">
+                    <i class="fa fa-building fa-lg"/>
+                </div>
+                <div>
+                    <h4 class="m-0 font-weight-bold text-dark" style="font-size: 14px;"><t t-esc="state.companyName"/></h4>
+                    <p class="m-0 text-muted small" style="font-size: 11px;">
+                        <t t-if="state.companyAddress"><t t-esc="state.companyAddress"/></t>
+                        <t t-if="state.companyGstin"> | GSTIN: <t t-esc="state.companyGstin"/></t>
+                    </p>
+                </div>
+            </div>
+            <div class="text-center">
+                <h3 class="m-0 font-weight-bold text-primary text-uppercase" style="font-size: 18px; letter-spacing: 0.5px;"><t t-esc="reportName"/></h3>
+            </div>
+            <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-success d-flex align-items-center gap-1" t-on-click="exportExcel" style="font-weight: 600; border-radius: 6px; padding: 6px 12px;">
+                    <i class="fa fa-file-excel-o"/> Download Excel
+                </button>
+                <button class="btn btn-sm btn-danger d-flex align-items-center gap-1" t-on-click="exportPDF" style="font-weight: 600; border-radius: 6px; padding: 6px 12px;">
+                    <i class="fa fa-file-pdf-o"/> Download PDF
+                </button>
+            </div>
+        </div>
+
+        <!-- Controls Header Bar (secondary filter controls) -->
+        <header class="o_opd_header d-flex align-items-center justify-content-between no-print px-3 py-2" style="background: #e2e8f0; border-radius: 8px; margin: 10px 0;">
+            <div class="text-dark font-weight-bold">
+                Filter By Year and Search Query
+            </div>
+            
+            <div class="d-flex align-items-center gap-3 flex-wrap">
+                <!-- Year filter -->
+                <div class="o_opd_control_wrap d-flex align-items-center gap-2 bg-white rounded px-2" style="height: 34px;">
+                    <i class="fa fa-calendar text-muted"/>
+                    <select class="o_opd_select border-0 bg-transparent text-dark" t-on-change="onYearChange">
+                        <t t-foreach="availableYears" t-as="yr" t-key="yr">
+                            <option t-att-value="yr"
+                                    t-att-selected="yr === state.yearFilter ? 'selected' : undefined">
+                                <t t-esc="yr"/>
+                            </option>
+                        </t>
+                    </select>
+                </div>
+                <!-- Search -->
+                <div class="o_opd_search_wrap d-flex align-items-center gap-2 bg-white rounded px-2" style="height: 34px;">
+                    <i class="fa fa-search text-muted"/>
+                    <input type="text"
+                           class="border-0 bg-transparent text-dark"
+                           placeholder="Search casting..."
+                           t-model="state.searchQuery"/>
+                </div>
+            </div>
+        </header>
+
+        <!-- Loading / Error / Empty States -->
+        <t t-if="state.loading">
+            <div class="o_opd_state_wrap d-flex align-items-center justify-content-center">
+                <i class="fa fa-spinner fa-spin fa-2x text-primary me-3"/>
+                <span class="fs-5 text-muted">Loading OPD data...</span>
+            </div>
+        </t>
+        <t t-elif="state.error">
+            <div class="alert alert-danger m-4" t-esc="state.error"/>
+        </t>
+        <t t-elif="filteredRows.length === 0 and !state.loading">
+            <div class="o_opd_state_wrap d-flex flex-column align-items-center justify-content-center">
+                <i class="fa fa-inbox fa-3x text-muted mb-3"/>
+                <p class="text-muted fs-5">No records found for <t t-esc="state.yearFilter"/></p>
+            </div>
+        </t>
+        <t t-else="">
+            <div class="o_opd_body">
+
+                <!-- Stats summary panel -->
+                <div class="o_opd_stats_bar">
+                    <div class="o_opd_stat">
+                        <span class="o_opd_stat_val"><t t-esc="filteredRows.length"/></span>
+                        <span class="o_opd_stat_lbl">Castings</span>
+                    </div>
+                    <div class="o_opd_stat">
+                        <span class="o_opd_stat_val"><t t-esc="state.yearFilter"/></span>
+                        <span class="o_opd_stat_lbl">Selected Year</span>
+                    </div>
+                    <div class="o_opd_stat">
+                        <span class="o_opd_stat_val"><t t-esc="totalCompletePercent"/>%</span>
+                        <span class="o_opd_stat_lbl">Overall Completion</span>
+                    </div>
+                </div>
+
+                <!-- Main Data Table -->
+                <div class="o_opd_table_wrap">
+                    <table class="o_opd_table">
+                        <thead>
+                            <tr class="o_opd_thead_group">
+                                <th rowspan="2" class="o_opd_th_fixed o_th_srno">Sr. No.</th>
+                                <th rowspan="2" class="o_opd_th_fixed o_th_casting">Casting Name/Code</th>
+                                <th colspan="3" class="o_opd_th_cat o_th_order">Order Details</th>
+                                <th colspan="2" class="o_opd_th_cat o_th_prod">Production Details</th>
+                                <th colspan="2" class="o_opd_th_cat o_th_rej">Rejection Details</th>
+                                <th rowspan="2" class="o_opd_th_cat o_th_stock">Stock</th>
+                                <th colspan="3" class="o_opd_th_cat o_th_disp">Dispatch Details</th>
+                                <th colspan="3" class="o_opd_th_cat o_th_pend">Pending Details</th>
+                                <th rowspan="2" class="o_opd_th_cat o_th_pct">Order Complete (%)</th>
+                            </tr>
+                            <tr class="o_opd_thead_sub">
+                                <th class="o_sub_order">Qty</th>
+                                <th class="o_sub_order">Wt</th>
+                                <th class="o_sub_order">Value</th>
+                                
+                                <th class="o_sub_prod">Qty</th>
+                                <th class="o_sub_prod">Wt</th>
+                                
+                                <th class="o_sub_rej">Qty</th>
+                                <th class="o_sub_rej">Wt</th>
+                                
+                                <th class="o_sub_disp">Qty</th>
+                                <th class="o_sub_disp">Wt</th>
+                                <th class="o_sub_disp">Amt</th>
+                                
+                                <th class="o_sub_pend">Qty</th>
+                                <th class="o_sub_pend">Wt</th>
+                                <th class="o_sub_pend">Amt</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="filteredRows" t-as="row" t-key="row.id">
+                                <tr class="o_opd_data_row">
+                                    <td class="o_opd_td_fixed o_td_srno"><t t-esc="row.sr_no"/></td>
+                                    <td class="o_opd_td_fixed o_td_casting">
+                                        <div class="d-flex flex-column gap-1">
+                                            <span class="o_opd_cname" t-att-title="row.name"><t t-esc="row.name"/></span>
+                                            <t t-if="row.code">
+                                                <code class="o_opd_ccode"><t t-esc="row.code"/></code>
+                                            </t>
+                                        </div>
+                                    </td>
+                                    <!-- Order -->
+                                    <td class="o_td_order"><t t-esc="_fmt(row.order_qty, 2)"/></td>
+                                    <td class="o_td_order"><t t-esc="_fmt(row.order_wt, 3)"/></td>
+                                    <td class="o_td_order"><t t-esc="_fmtAmt(row.order_val)"/></td>
+                                    <!-- Production -->
+                                    <td class="o_td_prod"><t t-esc="_fmt(row.prod_qty, 2)"/></td>
+                                    <td class="o_td_prod"><t t-esc="_fmt(row.prod_wt, 3)"/></td>
+                                    <!-- Rejection -->
+                                    <td class="o_td_rej"><t t-esc="_fmt(row.rej_qty, 2)"/></td>
+                                    <td class="o_td_rej"><t t-esc="_fmt(row.rej_wt, 3)"/></td>
+                                    <!-- Stock -->
+                                    <td class="o_td_stock font-monospace font-weight-bold" t-attf-class="#{row.stock > 0 ? 'text-success' : 'text-muted'}">
+                                        <t t-esc="_fmt(row.stock, 2)"/>
+                                    </td>
+                                    <!-- Dispatch -->
+                                    <td class="o_td_disp"><t t-esc="_fmt(row.disp_qty, 2)"/></td>
+                                    <td class="o_td_disp"><t t-esc="_fmt(row.disp_wt, 3)"/></td>
+                                    <td class="o_td_disp"><t t-esc="_fmtAmt(row.disp_amt)"/></td>
+                                    <!-- Pending -->
+                                    <td class="o_td_pend font-weight-bold" t-attf-class="#{row.pend_qty > 0 ? 'text-danger' : 'text-muted'}">
+                                        <t t-esc="_fmt(row.pend_qty, 2)"/>
+                                    </td>
+                                    <td class="o_td_pend"><t t-esc="_fmt(row.pend_wt, 3)"/></td>
+                                    <td class="o_td_pend"><t t-esc="_fmtAmt(row.pend_amt)"/></td>
+                                    <!-- Progress -->
+                                    <td class="o_td_pct">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <div class="progress flex-grow-1" style="height: 12px; min-width: 80px;">
+                                                <div t-attf-class="progress-bar #{row.order_complete === 100.0 ? 'bg-success' : row.order_complete > 50.0 ? 'bg-info' : row.order_complete > 25.0 ? 'bg-warning' : 'bg-danger'}"
+                                                     role="progressbar"
+                                                     t-attf-style="width: #{row.order_complete}%"
+                                                     t-att-aria-valuenow="row.order_complete"
+                                                     aria-valuemin="0"
+                                                     aria-valuemax="100"/>
+                                            </div>
+                                            <span class="o_opd_pct_txt font-weight-bold"><t t-esc="row.order_complete.toFixed(2)"/>%</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                        <!-- Grand Totals -->
+                        <tfoot>
+                            <tr class="o_opd_total_row">
+                                <td colspan="2" class="o_opd_td_fixed text-end pe-3"><strong>Grand Total</strong></td>
+                                <td class="o_td_order"><strong><t t-esc="_fmt(totals.order_qty, 2)"/></strong></td>
+                                <td class="o_td_order"><strong><t t-esc="_fmt(totals.order_wt, 3)"/></strong></td>
+                                <td class="o_td_order"><strong><t t-esc="_fmtAmt(totals.order_val)"/></strong></td>
+                                
+                                <td class="o_td_prod"><strong><t t-esc="_fmt(totals.prod_qty, 2)"/></strong></td>
+                                <td class="o_td_prod"><strong><t t-esc="_fmt(totals.prod_wt, 3)"/></strong></td>
+                                
+                                <td class="o_td_rej"><strong><t t-esc="_fmt(totals.rej_qty, 2)"/></strong></td>
+                                <td class="o_td_rej"><strong><t t-esc="_fmt(totals.rej_wt, 3)"/></strong></td>
+                                
+                                <td class="o_td_stock"><strong><t t-esc="_fmt(totals.stock, 2)"/></strong></td>
+                                
+                                <td class="o_td_disp"><strong><t t-esc="_fmt(totals.disp_qty, 2)"/></strong></td>
+                                <td class="o_td_disp"><strong><t t-esc="_fmt(totals.disp_wt, 3)"/></strong></td>
+                                <td class="o_td_disp"><strong><t t-esc="_fmtAmt(totals.disp_amt)"/></strong></td>
+                                
+                                <td class="o_td_pend"><strong><t t-esc="_fmt(totals.pend_qty, 2)"/></strong></td>
+                                <td class="o_td_pend"><strong><t t-esc="_fmt(totals.pend_wt, 3)"/></strong></td>
+                                <td class="o_td_pend"><strong><t t-esc="_fmtAmt(totals.pend_amt)"/></strong></td>
+                                
+                                <td class="o_td_pct">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="progress flex-grow-1" style="height: 12px; min-width: 80px;">
+                                            <div class="progress-bar bg-success"
+                                                 role="progressbar"
+                                                 t-attf-style="width: #{totalCompletePercent}%"
+                                                 t-att-aria-valuenow="totalCompletePercent"
+                                                 aria-valuemin="0"
+                                                 aria-valuemax="100"/>
+                                        </div>
+                                        <span class="o_opd_pct_txt font-weight-bold"><t t-esc="totalCompletePercent"/>%</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+            </div>
+        </t>
+
+    </div>
+</t>
+
+</templates>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_casting_verify_boq_wizard_form" model="ir.ui.view">
+        <field name="name">casting.verify.boq.wizard.form</field>
+        <field name="model">casting.verify.boq.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Consumption Detail">
+                <sheet>
+                    <field name="line_ids" nolabel="1">
+                        <list create="false" delete="false" editable="bottom" decoration-danger="avail_stock &lt; consumed_qty">
+                            <field name="item_name" string="Item Name" readonly="1" decoration-danger="avail_stock &lt; consumed_qty"/>
+                            <field name="qty_per_mold" string="Qty per casting" readonly="1" decoration-danger="avail_stock &lt; consumed_qty"/>
+                            <field name="lot_id" options="{'no_create': True, 'no_open': True}" decoration-danger="avail_stock &lt; consumed_qty"/>
+                            <button name="action_split_lot" string="Split" type="object" class="btn btn-secondary btn-sm" icon="fa-list-ol"/>
+                            <field name="avail_stock" string="Avail Stock" readonly="1" decoration-danger="avail_stock &lt; consumed_qty"/>
+                            <field name="consumed_qty" string="Consumed Qty" readonly="1" decoration-danger="avail_stock &lt; consumed_qty"/>
+                        </list>
+                    </field>
+                    <footer>
+                        <button name="action_save" string="Save" type="object" class="btn-primary"/>
+                        <button string="Close" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_casting_verify_boq_lot_split_wizard_form" model="ir.ui.view">
+        <field name="name">casting.verify.boq.lot.split.wizard.form</field>
+        <field name="model">casting.verify.boq.lot.split.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Split Lot Consumption">
+                <sheet>
+                    <group col="2">
+                        <field name="product_id" string="Core Product" readonly="1"/>
+                        <field name="target_qty" string="Total Required Qty" readonly="1"/>
+                    </group>
+                    <field name="line_ids" nolabel="1">
+                        <list editable="bottom">
+                            <field name="lot_id" string="Lot/Batch" domain="[('product_id', '=', parent.product_id)]" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="avail_stock" string="Avail Stock" readonly="1"/>
+                            <field name="qty" string="Consumed Qty"/>
+                        </list>
+                    </field>
+                    <footer>
+                        <button name="action_confirm" string="Confirm" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

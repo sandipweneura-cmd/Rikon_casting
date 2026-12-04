@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+
+<t t-name="casting_management.CustomerWiseMomReport">
+    <div class="o_cwm_container">
+
+        <!-- Print-only header -->
+        <div class="o_report_print_header d-none d-print-block w-100 mb-4 text-center">
+            <h2 class="m-0 font-weight-bold" style="font-family: Arial, sans-serif; font-size: 20pt; color: #111;"><t t-esc="state.companyName"/></h2>
+            <p class="m-0 text-muted" style="font-family: Arial, sans-serif; font-size: 10pt;">
+                <t t-if="state.companyAddress"><t t-esc="state.companyAddress"/></t>
+                <t t-if="state.companyPhone"> | Ph: <t t-esc="state.companyPhone"/></t>
+                <t t-if="state.companyEmail"> | Email: <t t-esc="state.companyEmail"/></t>
+                <t t-if="state.companyGstin"> | GSTIN: <t t-esc="state.companyGstin"/></t>
+            </p>
+            <hr class="my-2" style="border-top: 2px solid #000;"/>
+            <h3 class="font-weight-bold text-uppercase" style="font-family: Arial, sans-serif; font-size: 14pt; margin-top: 10px;"><t t-esc="reportName"/></h3>
+            <p class="text-muted small" style="font-family: Arial, sans-serif; font-size: 9pt;">Generated on: <t t-esc="currentDate"/></p>
+        </div>
+
+        <!-- Header Banner with Company details & Download Buttons -->
+        <div class="o_report_header_banner d-flex align-items-center justify-content-between p-3 bg-white border-bottom no-print">
+            <div class="d-flex align-items-center gap-3">
+                <div class="o_report_logo_wrap bg-primary text-white d-flex align-items-center justify-content-center rounded" style="width: 40px; height: 40px;">
+                    <i class="fa fa-building fa-lg"/>
+                </div>
+                <div>
+                    <h4 class="m-0 font-weight-bold text-dark" style="font-size: 14px;"><t t-esc="state.companyName"/></h4>
+                    <p class="m-0 text-muted small" style="font-size: 11px;">
+                        <t t-if="state.companyAddress"><t t-esc="state.companyAddress"/></t>
+                        <t t-if="state.companyGstin"> | GSTIN: <t t-esc="state.companyGstin"/></t>
+                    </p>
+                </div>
+            </div>
+            <div class="text-center">
+                <h3 class="m-0 font-weight-bold text-primary text-uppercase" style="font-size: 18px; letter-spacing: 0.5px;"><t t-esc="reportName"/></h3>
+            </div>
+            <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-success d-flex align-items-center gap-1" t-on-click="exportExcel" style="font-weight: 600; border-radius: 6px; padding: 6px 12px;">
+                    <i class="fa fa-file-excel-o"/> Download Excel
+                </button>
+                <button class="btn btn-sm btn-danger d-flex align-items-center gap-1" t-on-click="exportPDF" style="font-weight: 600; border-radius: 6px; padding: 6px 12px;">
+                    <i class="fa fa-file-pdf-o"/> Download PDF
+                </button>
+            </div>
+        </div>
+
+        <!-- Controls Header Bar (secondary filter controls) -->
+        <header class="o_cwm_header d-flex align-items-center justify-content-between no-print px-3 py-2" style="background: #e2e8f0; border-radius: 8px; margin: 10px 0;">
+            <div class="text-dark font-weight-bold">
+                Filter By Period and Customer
+            </div>
+            
+            <div class="d-flex align-items-center gap-3 flex-wrap">
+                <!-- Year -->
+                <div class="o_cwm_control_wrap d-flex align-items-center gap-2 bg-white rounded px-2" style="height: 34px;">
+                    <i class="fa fa-calendar text-muted"/>
+                    <select class="o_cwm_select border-0 bg-transparent text-dark" t-on-change="onYearChange">
+                        <t t-foreach="availableYears" t-as="yr" t-key="yr">
+                            <option t-att-value="yr"
+                                    t-att-selected="yr === state.yearFilter ? 'selected' : undefined">
+                                <t t-esc="yr"/>
+                            </option>
+                        </t>
+                    </select>
+                </div>
+                <!-- Month filter -->
+                <div class="o_cwm_control_wrap d-flex align-items-center gap-2 bg-white rounded px-2" style="height: 34px;">
+                    <i class="fa fa-filter text-muted"/>
+                    <select class="o_cwm_select border-0 bg-transparent text-dark" t-on-change="onMonthChange">
+                        <option value="all">All Months</option>
+                        <t t-foreach="state.months" t-as="mon" t-key="mon">
+                            <option t-att-value="mon"><t t-esc="mon"/></option>
+                        </t>
+                    </select>
+                </div>
+                <!-- Search -->
+                <div class="o_cwm_search_wrap d-flex align-items-center gap-2 bg-white rounded px-2" style="height: 34px;">
+                    <i class="fa fa-search text-muted"/>
+                    <input type="text"
+                           class="border-0 bg-transparent text-dark"
+                           placeholder="Search customer..."
+                           t-model="state.searchQuery"/>
+                </div>
+            </div>
+        </header>
+
+        <!-- Loading / Error -->
+        <t t-if="state.loading">
+            <div class="o_cwm_state_wrap d-flex align-items-center justify-content-center">
+                <i class="fa fa-spinner fa-spin fa-2x text-primary me-3"/>
+                <span class="fs-5 text-muted">Loading data...</span>
+            </div>
+        </t>
+        <t t-elif="state.error">
+            <div class="alert alert-danger m-4" t-esc="state.error"/>
+        </t>
+        <t t-elif="filteredRows.length === 0 and !state.loading">
+            <div class="o_cwm_state_wrap d-flex flex-column align-items-center justify-content-center">
+                <i class="fa fa-inbox fa-3x text-muted mb-3"/>
+                <p class="text-muted fs-5">No data for <t t-esc="state.yearFilter"/></p>
+            </div>
+        </t>
+        <t t-else="">
+            <div class="o_cwm_body">
+
+                <!-- Stats bar -->
+                <div class="o_cwm_stats_bar">
+                    <div class="o_cwm_stat">
+                        <span class="o_cwm_stat_val"><t t-esc="filteredRows.length"/></span>
+                        <span class="o_cwm_stat_lbl">Records</span>
+                    </div>
+                    <div class="o_cwm_stat">
+                        <span class="o_cwm_stat_val"><t t-esc="state.months.length"/></span>
+                        <span class="o_cwm_stat_lbl">Months</span>
+                    </div>
+                    <div class="o_cwm_stat">
+                        <span class="o_cwm_stat_val"><t t-esc="totals.pro_qty.toFixed(0)"/></span>
+                        <span class="o_cwm_stat_lbl">Total Pro Qty</span>
+                    </div>
+                    <div class="o_cwm_stat">
+                        <span class="o_cwm_stat_val"><t t-esc="totalRejPercent"/>%</span>
+                        <span class="o_cwm_stat_lbl">Avg Rej %</span>
+                    </div>
+                </div>
+
+                <!-- Table -->
+                <div class="o_cwm_table_wrap">
+                    <table class="o_cwm_table">
+                        <thead>
+                            <tr>
+                                <th class="o_th_srno">Sr.No.</th>
+                                <th class="o_th_month">Month</th>
+                                <th class="o_th_customer">Customer Name</th>
+                                <th class="o_th_prod">Pro Qty</th>
+                                <th class="o_th_prod">Pro Wt</th>
+                                <th class="o_th_rej">Rej Qty</th>
+                                <th class="o_th_rej">Rej Wt</th>
+                                <th class="o_th_crej">Cust. Rej Qty</th>
+                                <th class="o_th_crej">Cust. Rej Wt</th>
+                                <th class="o_th_pct">Rej (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-set="prev_month" t-value="''"/>
+                            <t t-foreach="filteredRows" t-as="row" t-key="row.sr_no + '_' + row.customer_name">
+
+                                <!-- Month group separator row -->
+                                <t t-if="row.month !== prev_month">
+                                    <tr class="o_cwm_month_row">
+                                        <td colspan="10">
+                                            <i class="fa fa-calendar-o me-2"/>
+                                            <t t-esc="row.month"/>
+                                        </td>
+                                    </tr>
+                                    <t t-set="prev_month" t-value="row.month"/>
+                                </t>
+
+                                <tr class="o_cwm_data_row">
+                                    <td class="o_td_srno"><t t-esc="row.sr_no"/></td>
+                                    <td class="o_td_month">
+                                        <span class="o_month_chip"><t t-esc="row.month"/></span>
+                                    </td>
+                                    <td class="o_td_customer">
+                                        <i class="fa fa-building-o me-1 text-muted"/>
+                                        <t t-esc="row.customer_name"/>
+                                    </td>
+                                    <!-- Production -->
+                                    <td class="o_td_prod">
+                                        <t t-esc="row.pro_qty ? row.pro_qty.toFixed(2) : '—'"/>
+                                    </td>
+                                    <td class="o_td_prod">
+                                        <t t-esc="row.pro_wt ? row.pro_wt.toFixed(3) : '—'"/>
+                                    </td>
+                                    <!-- Rejection -->
+                                    <td class="o_td_rej">
+                                        <t t-esc="row.rej_qty ? row.rej_qty.toFixed(2) : '—'"/>
+                                    </td>
+                                    <td class="o_td_rej">
+                                        <t t-esc="row.rej_wt ? row.rej_wt.toFixed(3) : '—'"/>
+                                    </td>
+                                    <!-- Customer Rejection -->
+                                    <td class="o_td_crej">
+                                        <t t-esc="row.cust_rej_qty ? row.cust_rej_qty.toFixed(2) : '—'"/>
+                                    </td>
+                                    <td class="o_td_crej">
+                                        <t t-esc="row.cust_rej_wt ? row.cust_rej_wt.toFixed(3) : '—'"/>
+                                    </td>
+                                    <!-- Rej % -->
+                                    <td class="o_td_pct">
+                                        <t t-if="row.rej_percent > 0">
+                                            <span t-attf-class="o_pct_badge #{row.rej_percent > 5 ? 'o_pct_high' : row.rej_percent > 2 ? 'o_pct_mid' : 'o_pct_low'}">
+                                                <t t-esc="row.rej_percent.toFixed(2)"/>%
+                                            </span>
+                                        </t>
+                                        <t t-else=""><span class="text-muted">0.00%</span></t>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                        <!-- Totals footer -->
+                        <tfoot>
+                            <tr class="o_cwm_total_row">
+                                <td colspan="3" class="text-end pe-3">
+                                    <strong>Grand Total</strong>
+                                </td>
+                                <td class="o_td_prod"><strong><t t-esc="totals.pro_qty.toFixed(2)"/></strong></td>
+                                <td class="o_td_prod"><strong><t t-esc="totals.pro_wt.toFixed(3)"/></strong></td>
+                                <td class="o_td_rej"><strong><t t-esc="totals.rej_qty.toFixed(2)"/></strong></td>
+                                <td class="o_td_rej"><strong><t t-esc="totals.rej_wt.toFixed(3)"/></strong></td>
+                                <td class="o_td_crej"><strong><t t-esc="totals.cust_rej_qty.toFixed(2)"/></strong></td>
+                                <td class="o_td_crej"><strong><t t-esc="totals.cust_rej_wt.toFixed(3)"/></strong></td>
+                                <td class="o_td_pct">
+                                    <span t-attf-class="o_pct_badge o_pct_total">
+                                        <t t-esc="totalRejPercent"/>%
+                                    </span>
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+            </div>
+        </t>
+    </div>
+</t>
+
+</templates>

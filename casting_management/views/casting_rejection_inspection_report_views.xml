@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Rejection Against Inspection Report List View -->
+    <record id="view_casting_rejection_inspection_report_list" model="ir.ui.view">
+        <field name="name">casting.rejection.inspection.report.list</field>
+        <field name="model">casting.rejection.inspection.report</field>
+        <field name="arch" type="xml">
+            <list string="Rejection Against Inspection" create="false" edit="false" delete="false">
+                <field name="casting_id" string="Casting Name"/>
+                <field name="insp" string="Insp"/>
+                <field name="insp_qty" string="Insp Qty" sum="Total Insp Qty"/>
+                <field name="insp_wt" string="Insp Wt" sum="Total Insp Wt"/>
+                <field name="total_qty" string="Total Qty" sum="Total Rej Qty"/>
+                <field name="qty_rej_percent" string="Qty Rej %"/>
+                <field name="total_rej_wt" string="Total Rej Wt" sum="Total Rej Wt"/>
+                <field name="wt_rej_percent" string="Wt Rej %"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Rejection Against Inspection Report Search View -->
+    <record id="view_casting_rejection_inspection_report_search" model="ir.ui.view">
+        <field name="name">casting.rejection.inspection.report.search</field>
+        <field name="model">casting.rejection.inspection.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Report">
+                <field name="casting_id" string="Casting Name"/>
+                <field name="insp" string="Insp"/>
+            </search>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ==================== SAND TYPE MASTER DEDICATED VIEWS ==================== -->
+
+    <!-- Sand Type Master List View -->
+    <record id="view_product_template_sand_list" model="ir.ui.view">
+        <field name="name">product.template.sand.list</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <list string="Sand Type Master">
+                <field name="name" string="Sand Name"/>
+                <field name="sand_category" string="Sand Category"/>
+                <field name="density" string="Density (g/cm³)"/>
+                <field name="gread" string="Grain Fineness Number (GFN)"/>
+                <field name="status_sand" string="Status"/>
+                <field name="active" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Sand Type Master Dedicated Form View -->
+    <record id="view_product_template_sand_form" model="ir.ui.view">
+        <field name="name">product.template.sand.form</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <form string="Sand Type Master">
+                <sheet>
+                    <field name="sand_ok" invisible="1"/>
+                    <field name="purchase_ok" invisible="1"/>
+                    <h2 class="fw-bold">Sand Type Master</h2>
+                    <notebook>
+                        <page string="Sand Details" name="sand_details">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <group>
+                                        <field name="name" string="Sand Name" required="1"/>
+                                        <field name="sand_category" widget="radio" options="{'horizontal': true}"/>
+                                    </group>
+                                </div>
+                                <div class="col-md-6">
+                                    <group>
+                                        <label for="density" string="Density"/>
+                                        <div class="o_row" style="max-width: 180px;">
+                                            <field name="density" class="oe_inline"/>
+                                            <span class="o_form_label oe_inline">g/cm3</span>
+                                        </div>
+                                        <field name="gread" string="Grain Fineness Number (GFN)"/>
+
+                                    </group>
+                                </div>
+                            </div>
+                            <separator string="Sand Materials List"/>
+                            <field name="sand_line_ids" nolabel="1">
+                                <list editable="bottom">
+                                    <field name="item_code" string="Item Code" readonly="1"/>
+                                    <field name="material_id" string="Material"/>
+                                    <field name="usage_per_100_kg" string="Usage per 100 KG"/>
+                                    <field name="group_id" string="Group"/>
+                                    <field name="exclude_consumption" string="Exclude in Consumption"/>
+                                </list>
+                            </field>
+                            <group>
+                                <field name="status_sand" widget="radio" options="{'horizontal': true}" string="Status"/>
+                            </group>
+
+                            <separator string="Sand Type Master List"/>
+                            <group>
+                                <field name="sand_filter" widget="radio" options="{'horizontal': true}" string="Sand Status"/>
+                            </group>
+                            <field name="all_sand_ids" readonly="1" nolabel="1">
+                                <list create="false" edit="false" delete="false">
+                                    <field name="status_sand" string="Status"/>
+                                    <field name="name" string="Sand Name"/>
+                                    <field name="sand_category" string="Sand Category"/>
+                                    <field name="density" string="Density (g/cm³)"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Ref. Doc" name="sand_ref_doc">
+                            <group string="Attach Documents">
+                                <field name="attachment_ids" widget="many2many_binary" string="Upload Files"/>
+                            </group>
+                            <field name="attachment_ids" readonly="1">
+                                <list>
+                                    <field name="name" string="File Name"/>
+                                    <field name="create_uid" string="Uploaded By"/>
+                                    <field name="create_date" string="Date"/>
+                                    <button name="action_preview_attachment" string="Open" type="object" icon="fa-eye" class="btn-primary"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <!-- Sand Type Master Search View -->
+    <record id="view_product_template_sand_search" model="ir.ui.view">
+        <field name="name">product.template.sand.search</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <search string="Search Sand Types">
+                <field name="name" string="Sand Name"/>
+                <field name="sand_category" string="Sand Category"/>
+                <filter string="Molding Sand" name="molding_sand" domain="[('sand_category', '=', 'molding')]"/>
+                <filter string="Core Sand" name="core_sand" domain="[('sand_category', '=', 'core')]"/>
+                <filter string="Unblocked" name="sand_unblock" domain="[('status_sand', '=', 'unblock')]"/>
+                <group>
+                    <filter string="Sand Category" name="group_by_sand_category" context="{'group_by': 'sand_category'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Sand Type Master Action -->
+    <record id="action_casting_sand_type_form_view" model="ir.actions.act_window">
+        <field name="name">Sand Type Master</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('sand_ok', '=', True)]</field>
+        <field name="context">{'default_sand_ok': True, 'default_type': 'consu'}</field>
+        <field name="search_view_id" ref="view_product_template_sand_search"/>
+    </record>
+
+    <record id="action_casting_sand_type_form_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_product_template_sand_list"/>
+        <field name="act_window_id" ref="action_casting_sand_type_form_view"/>
+    </record>
+
+    <record id="action_casting_sand_type_form_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_product_template_sand_form"/>
+        <field name="act_window_id" ref="action_casting_sand_type_form_view"/>
+    </record>
+
+    <!-- ==================== STANDARD PRODUCT FORM INHERITANCE ==================== -->
+    <!-- Adds sand_ok checkbox + "Sand Details" notebook tab in standard Inventory product form -->
+
+    <record id="product_template_only_form_view_inherit_casting_sand" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.casting.sand</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <!-- Add sand_ok checkbox to options row -->
+            <xpath expr="//div[@name='options']" position="inside">
+                <span class="d-inline-flex" invisible="type == 'combo'">
+                    <field name="sand_ok"/>
+                    <label for="sand_ok"/>
+                </span>
+            </xpath>
+
+            <!-- Add Sand Details tab to notebook, visible only when sand_ok is checked -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Sand Details" name="sand_details" invisible="not sand_ok">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <group>
+                                <field name="sand_category" widget="radio" options="{'horizontal': true}"/>
+
+                            </group>
+                        </div>
+                        <div class="col-md-6">
+                            <group>
+                                <label for="density" string="Density"/>
+                                <div class="o_row" style="max-width: 180px;">
+                                    <field name="density" class="oe_inline"/>
+                                    <span class="o_form_label oe_inline">g/cm3</span>
+                                </div>
+                            </group>
+                        </div>
+                    </div>
+                    <separator string="Sand Materials List"/>
+                    <field name="sand_line_ids" nolabel="1">
+                        <list editable="bottom">
+                            <field name="item_code" string="Item Code" readonly="1"/>
+                            <field name="material_id" string="Material"/>
+                            <field name="usage_per_100_kg" string="Usage per 100 KG"/>
+                            <field name="group_id" string="Group"/>
+                            <field name="exclude_consumption" string="Exclude in Consumption"/>
+                        </list>
+                    </field>
+                    <group>
+                        <field name="status_sand" widget="radio" options="{'horizontal': true}" string="Status"/>
+                    </group>
+
+                    <group string="Attach Documents">
+                                <field name="attachment_ids" widget="many2many_binary" string="Upload Files"/>
+                            </group>
+                            <field name="attachment_ids" readonly="1">
+                                <list>
+                                    <field name="name" string="File Name"/>
+                                    <field name="create_uid" string="Uploaded By"/>
+                                    <field name="create_date" string="Date"/>
+                                    <button name="action_preview_attachment" string="Open" type="object" icon="fa-eye" class="btn-primary"/>
+                                </list>
+                            </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_casting_melting_consumption_lot_wizard_form" model="ir.ui.view">
+        <field name="name">casting.melting.consumption.lot.wizard.form</field>
+        <field name="model">casting.melting.consumption.lot.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Batch Wise Stock">
+                <sheet>
+                    <div class="oe_title">
+                        <h2>Select Lot/Batch Number</h2>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="line_id" invisible="1"/>
+                            <field name="product_variant_id" invisible="1"/>
+                            <field name="raw_material_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="total_stock" string="Total Stock" readonly="1"/>
+                            <field name="total_qty" string="Total Qty" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Batches">
+                            <field name="wizard_line_ids" nolabel="1">
+                                <list editable="bottom" create="false" delete="false">
+                                    <field name="lot_id" string="Batch/GRN No" readonly="1"/>
+                                    <field name="batch_stock" string="Batch Stock" readonly="1"/>
+                                    <field name="consumption_qty" string="ConsumptionQty"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <footer>
+                    <button name="action_apply" string="Save" type="object" class="btn-primary"/>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

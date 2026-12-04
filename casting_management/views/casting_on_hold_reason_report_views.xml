@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- On Hold Reason Wise Rejection Report List View -->
+    <record id="view_casting_on_hold_reason_report_list" model="ir.ui.view">
+        <field name="name">casting.on.hold.reason.report.list</field>
+        <field name="model">casting.on.hold.reason.report</field>
+        <field name="arch" type="xml">
+            <list string="On Hold Reason Wise Rejection" create="false" edit="false" delete="false">
+                <field name="reason" string="Reason"/>
+                <field name="rej_qty" string="Rejection Quantity" sum="Total Rejection Quantity"/>
+                <field name="rej_weight" string="Rejection Weight (Kg)" sum="Total Rejection Weight"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- On Hold Reason Wise Rejection Report Search View -->
+    <record id="view_casting_on_hold_reason_report_search" model="ir.ui.view">
+        <field name="name">casting.on.hold.reason.report.search</field>
+        <field name="model">casting.on.hold.reason.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Report">
+                <field name="reason" string="Reason"/>
+            </search>
+        </field>
+    </record>
+</odoo>

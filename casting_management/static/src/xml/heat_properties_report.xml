@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+
+<t t-name="casting_management.HeatPropertiesReport">
+    <div class="o_heat_properties_report" style="height:100%; overflow:auto; background:#f5f5f5;">
+
+        <!-- Print-only header -->
+        <div class="o_report_print_header d-none d-print-block w-100 mb-4 text-center">
+            <h2 class="m-0 font-weight-bold" style="font-family: Arial, sans-serif; font-size: 20pt; color: #111;"><t t-esc="state.companyName"/></h2>
+            <p class="m-0 text-muted" style="font-family: Arial, sans-serif; font-size: 10pt;">
+                <t t-if="state.companyAddress"><t t-esc="state.companyAddress"/></t>
+                <t t-if="state.companyPhone"> | Ph: <t t-esc="state.companyPhone"/></t>
+                <t t-if="state.companyEmail"> | Email: <t t-esc="state.companyEmail"/></t>
+                <t t-if="state.companyGstin"> | GSTIN: <t t-esc="state.companyGstin"/></t>
+            </p>
+            <hr class="my-2" style="border-top: 2px solid #000;"/>
+            <h3 class="font-weight-bold text-uppercase" style="font-family: Arial, sans-serif; font-size: 14pt; margin-top: 10px;"><t t-esc="reportName"/></h3>
+            <p class="text-muted small" style="font-family: Arial, sans-serif; font-size: 9pt;">Generated on: <t t-esc="currentDate"/></p>
+        </div>
+
+        <!-- Header Banner with Company details & Download Buttons -->
+        <div class="o_report_header_banner d-flex align-items-center justify-content-between p-3 bg-white border-bottom no-print">
+            <div class="d-flex align-items-center gap-3">
+                <div class="o_report_logo_wrap bg-primary text-white d-flex align-items-center justify-content-center rounded" style="width: 40px; height: 40px;">
+                    <i class="fa fa-building fa-lg"/>
+                </div>
+                <div>
+                    <h4 class="m-0 font-weight-bold text-dark" style="font-size: 14px;"><t t-esc="state.companyName"/></h4>
+                    <p class="m-0 text-muted small" style="font-size: 11px;">
+                        <t t-if="state.companyAddress"><t t-esc="state.companyAddress"/></t>
+                        <t t-if="state.companyGstin"> | GSTIN: <t t-esc="state.companyGstin"/></t>
+                    </p>
+                </div>
+            </div>
+            <div class="text-center">
+                <h3 class="m-0 font-weight-bold text-primary text-uppercase" style="font-size: 18px; letter-spacing: 0.5px;"><t t-esc="reportName"/></h3>
+            </div>
+            <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-success d-flex align-items-center gap-1" t-on-click="exportExcel" style="font-weight: 600; border-radius: 6px; padding: 6px 12px;">
+                    <i class="fa fa-file-excel-o"/> Download Excel
+                </button>
+                <button class="btn btn-sm btn-danger d-flex align-items-center gap-1" t-on-click="exportPDF" style="font-weight: 600; border-radius: 6px; padding: 6px 12px;">
+                    <i class="fa fa-file-pdf-o"/> Download PDF
+                </button>
+            </div>
+        </div>
+        <!-- Sub Header Info Bar -->
+        <div class="o_pr_filter_bar d-flex align-items-center justify-content-between px-3 py-2 flex-wrap gap-2" style="background: #1e40af; box-shadow: 0 4px 6px rgba(0,0,0,0.08); flex-shrink: 0; border-top: 1px solid rgba(255,255,255,0.15);">
+            <div class="text-white font-weight-bold d-flex align-items-center gap-3">
+                <span>Casting Heat Analysis Log</span>
+                <span class="d-flex align-items-center gap-2" style="margin-left: 20px;">
+                    <span style="font-size: 13px; font-weight: normal; color: #cbd5e1;">Reading:</span>
+                    <select class="form-select form-select-sm" style="width: auto; height: 28px; font-size: 12px; font-weight: bold; background: white; border: none; border-radius: 4px; padding: 2px 8px; cursor: pointer; color: #1e3a8a;" t-on-change="onChangeReading">
+                        <option value="1" t-att-selected="state.reading == '1'">1st Reading</option>
+                        <option value="2" t-att-selected="state.reading == '2'">2nd Reading</option>
+                        <option value="3" t-att-selected="state.reading == '3'">3rd Reading</option>
+                    </select>
+                </span>
+            </div>
+            <span class="text-white font-weight-bold">
+                <t t-if="state.loading">Loading…</t>
+                <t t-else="">
+                    <t t-esc="state.records.length"/> record(s)
+                </t>
+            </span>
+        </div>
+
+        <!-- Loading -->
+        <t t-if="state.loading">
+            <div style="display:flex; align-items:center; justify-content:center;
+                        height:200px; color:#6c757d; font-size:1rem;">
+                <span>Loading data…</span>
+            </div>
+        </t>
+
+        <!-- Table -->
+        <t t-else="">
+            <div style="padding:16px; overflow-x:auto;">
+                <table style="border-collapse:collapse; width:100%; min-width:1400px;
+                               background:#fff; border-radius:8px;
+                               box-shadow:0 1px 4px rgba(0,0,0,.1); font-size:.82rem;">
+
+                    <!-- ── Two-row grouped header ── -->
+                    <thead>
+                        <!-- Row 1 : group labels -->
+                        <tr>
+                            <th rowspan="2"
+                                style="border:1px solid #ced4da; padding:8px 10px;
+                                       background:#2c3e50; color:#fff; text-align:center;
+                                       vertical-align:middle; white-space:nowrap;">
+                                Sr No
+                            </th>
+                            <th rowspan="2"
+                                style="border:1px solid #ced4da; padding:8px 10px;
+                                       background:#2c3e50; color:#fff; text-align:center;
+                                       vertical-align:middle; white-space:nowrap;">
+                                Heat No
+                            </th>
+                            <th rowspan="2"
+                                style="border:1px solid #ced4da; padding:8px 10px;
+                                       background:#2c3e50; color:#fff; text-align:center;
+                                       vertical-align:middle; white-space:nowrap;">
+                                Metal Name
+                            </th>
+
+                            <!-- Chemical Properties header -->
+                            <th colspan="10"
+                                style="border:1px solid #ced4da; padding:8px 10px;
+                                       background:#1a6fa8; color:#fff; text-align:center;
+                                       font-weight:700; letter-spacing:.5px;">
+                                Chemical Properties
+                            </th>
+
+                            <!-- Mechanical Properties header -->
+                            <th colspan="3"
+                                style="border:1px solid #ced4da; padding:8px 10px;
+                                       background:#1a8a5a; color:#fff; text-align:center;
+                                       font-weight:700; letter-spacing:.5px;">
+                                Mechanical Properties
+                            </th>
+
+                            <!-- Micro Structure Properties header -->
+                            <th colspan="5"
+                                style="border:1px solid #ced4da; padding:8px 10px;
+                                       background:#7b3fa0; color:#fff; text-align:center;
+                                       font-weight:700; letter-spacing:.5px;">
+                                Micro Structure Properties
+                            </th>
+                        </tr>
+
+                        <!-- Row 2 : individual column names -->
+                        <tr>
+                            <!-- Chemical -->
+                            <th style="border:1px solid #ced4da; padding:6px 8px; background:#d0e8f7; text-align:center; white-space:nowrap;">C</th>
+                            <th style="border:1px solid #ced4da; padding:6px 8px; background:#d0e8f7; text-align:center; white-space:nowrap;">Si</th>
+                            <th style="border:1px solid #ced4da; padding:6px 8px; background:#d0e8f7; text-align:center; white-space:nowrap;">Mn</th>
+                            <th style="border:1px solid #ced4da; padding:6px 8px; background:#d0e8f7; text-align:center; white-space:nowrap;">P</th>
+                            <th style="border:1px solid #ced4da; padding:6px 8px; background:#d0e8f7; text-align:center; white-space:nowrap;">S</th>
+                            <th style="border:1px solid #ced4da; padding:6px 8px; background:#d0e8f7; text-align:center; white-space:nowrap;">Cr</th>
+                            <th style="border:1px solid #ced4da; padding:6px 8px; background:#d0e8f7; text-align:center; white-space:nowrap;">Cu</th>
+                            <th style="border:1px solid #ced4da; padding:6px 8px; background:#d0e8f7; text-align:center; white-space:nowrap;">Sn</th>
+                            <th style="border:1px solid #ced4da; padding:6px 8px; background:#d0e8f7; text-align:center; white-space:nowrap;">Mg</th>
+                            <th style="border:1px solid #ced4da; padding:6px 8px; background:#d0e8f7; text-align:center; white-space:nowrap;">Fe</th>
+                            <!-- Mechanical -->
+                            <th style="border:1px solid #ced4da; padding:6px 8px; background:#c8ead8; text-align:center; white-space:nowrap;">Hardness (BHN)</th>
+                            <th style="border:1px solid #ced4da; padding:6px 8px; background:#c8ead8; text-align:center; white-space:nowrap;">UTS (N/MM2)</th>
+                            <th style="border:1px solid #ced4da; padding:6px 8px; background:#c8ead8; text-align:center; white-space:nowrap;">Elongation %</th>
+                            <!-- Micro Structure -->
+                            <th style="border:1px solid #ced4da; padding:6px 8px; background:#e8d5f5; text-align:center; white-space:nowrap;">Pearlite %</th>
+                            <th style="border:1px solid #ced4da; padding:6px 8px; background:#e8d5f5; text-align:center; white-space:nowrap;">Ferrite %</th>
+                            <th style="border:1px solid #ced4da; padding:6px 8px; background:#e8d5f5; text-align:center; white-space:nowrap;">Nodule Count</th>
+                            <th style="border:1px solid #ced4da; padding:6px 8px; background:#e8d5f5; text-align:center; white-space:nowrap;">Graphite Type</th>
+                            <th style="border:1px solid #ced4da; padding:6px 8px; background:#e8d5f5; text-align:center; white-space:nowrap;">Nodularity</th>
+                        </tr>
+                    </thead>
+
+                    <!-- ── Data rows ── -->
+                    <tbody>
+                        <t t-if="state.records.length === 0">
+                            <tr>
+                                <td colspan="21"
+                                    style="text-align:center; padding:30px; color:#6c757d; font-style:italic;">
+                                    No records found.
+                                </td>
+                            </tr>
+                        </t>
+                        <t t-foreach="state.records" t-as="rec" t-key="rec.id">
+                            <tr t-att-style="rec_index % 2 === 0
+                                ? 'background:#fff;'
+                                : 'background:#f9f9f9;'">
+                                <td style="border:1px solid #dee2e6; padding:6px 10px; text-align:center;">
+                                    <t t-esc="rec.sequence"/>
+                                </td>
+                                <td style="border:1px solid #dee2e6; padding:6px 10px; white-space:nowrap;">
+                                    <t t-esc="getName(rec.heat_no_id)"/>
+                                </td>
+                                <td style="border:1px solid #dee2e6; padding:6px 10px; white-space:nowrap;">
+                                    <t t-esc="getName(rec.metal_grade_id)"/>
+                                </td>
+                                <!-- Chemical -->
+                                <td style="border:1px solid #dee2e6; padding:6px 8px; text-align:right;"><t t-esc="fmt(rec.c_val)"/></td>
+                                <td style="border:1px solid #dee2e6; padding:6px 8px; text-align:right;"><t t-esc="fmt(rec.si_val)"/></td>
+                                <td style="border:1px solid #dee2e6; padding:6px 8px; text-align:right;"><t t-esc="fmt(rec.mn_val)"/></td>
+                                <td style="border:1px solid #dee2e6; padding:6px 8px; text-align:right;"><t t-esc="fmt(rec.p_val)"/></td>
+                                <td style="border:1px solid #dee2e6; padding:6px 8px; text-align:right;"><t t-esc="fmt(rec.s_val)"/></td>
+                                <td style="border:1px solid #dee2e6; padding:6px 8px; text-align:right;"><t t-esc="fmt(rec.cr_val)"/></td>
+                                <td style="border:1px solid #dee2e6; padding:6px 8px; text-align:right;"><t t-esc="fmt(rec.cu_val)"/></td>
+                                <td style="border:1px solid #dee2e6; padding:6px 8px; text-align:right;"><t t-esc="fmt(rec.sn_val)"/></td>
+                                <td style="border:1px solid #dee2e6; padding:6px 8px; text-align:right;"><t t-esc="fmt(rec.mg_val)"/></td>
+                                <td style="border:1px solid #dee2e6; padding:6px 8px; text-align:right;"><t t-esc="fmt(rec.fe_val)"/></td>
+                                <!-- Mechanical -->
+                                <td style="border:1px solid #dee2e6; padding:6px 8px; text-align:right;"><t t-esc="fmt(rec.hardness_val, 2)"/></td>
+                                <td style="border:1px solid #dee2e6; padding:6px 8px; text-align:right;"><t t-esc="fmt(rec.uts_val, 2)"/></td>
+                                <td style="border:1px solid #dee2e6; padding:6px 8px; text-align:right;"><t t-esc="fmt(rec.elongation_val, 2)"/></td>
+                                <!-- Micro Structure -->
+                                <td style="border:1px solid #dee2e6; padding:6px 8px; text-align:right;"><t t-esc="fmt(rec.pearlite_val, 2)"/></td>
+                                <td style="border:1px solid #dee2e6; padding:6px 8px; text-align:right;"><t t-esc="fmt(rec.ferrite_val, 2)"/></td>
+                                <td style="border:1px solid #dee2e6; padding:6px 8px; text-align:right;"><t t-esc="fmt(rec.nodule_count_val, 2)"/></td>
+                                <td style="border:1px solid #dee2e6; padding:6px 8px; text-align:center;"><t t-esc="rec.graphite_type_val || ''"/></td>
+                                <td style="border:1px solid #dee2e6; padding:6px 8px; text-align:right;"><t t-esc="fmt(rec.nodularity_val, 2)"/></td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+
+    </div>
+</t>
+
+</templates>

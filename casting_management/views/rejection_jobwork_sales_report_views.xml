@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- REJECTION ACTIONS -->
+    <!-- Casting Wise Rejection List View -->
+    <record id="view_rejection_casting_wise_list" model="ir.ui.view">
+        <field name="name">casting.production.entry.rejection.casting_wise.list</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <list string="Casting Wise Rejection" create="false" edit="false" delete="false">
+                <field name="sequence_display" string="Sr No" optional="show"/>
+                <field name="casting_id" string="Casting Name"/>
+                <field name="casting_code_id" string="Casting Code"/>
+                <field name="metal_grade_id" string="Grade"/>
+                <field name="qty" string="Prod. Qty" sum="Total Prod Qty"/>
+                <field name="date" string="Rej. Date"/>
+                <field name="rej_qty" string="Rej. Qty" sum="Total Rej Qty"/>
+                <field name="rej_weight" string="Rej. Wt" sum="Total Rej Weight"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Casting Wise Rejection -->
+    <record id="action_rejection_casting_wise" model="ir.actions.act_window">
+        <field name="name">Casting Wise Rejection</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_rejection_casting_wise_list"/>
+    </record>
+
+    <!-- Core Rejection Report List View -->
+    <record id="view_rejection_core_list" model="ir.ui.view">
+        <field name="name">casting.production.entry.rejection.core.list</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <list string="Core Rejection Report" create="false" edit="false" delete="false">
+                <field name="date" string="Date"/>
+                <field name="corebox_id" string="Core Name"/>
+                <field name="machine_id" string="Machine Name"/>
+                <field name="rej_qty" string="Rej Qty" sum="Total Rej Qty"/>
+                <field name="rej_weight" string="Total Rej Wt" sum="Total Rej Wt"/>
+                <field name="core_reason" string="Reason"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Core Rejection Report -->
+    <record id="action_rejection_core" model="ir.actions.act_window">
+        <field name="name">Core Rejection Report</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('stage', '=', 'core_rejection_entry')]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_rejection_core_list"/>
+    </record>
+
+    <!-- Customer Rejection Report -->
+    <record id="action_rejection_customer" model="ir.actions.act_window">
+        <field name="name">Customer Rejection Report</field>
+        <field name="res_model">casting.customer.rejection.report</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_customer_rejection_report_list"/>
+    </record>
+
+    <!-- Job Work Rejection -->
+    <record id="action_rejection_job_work" model="ir.actions.act_window">
+        <field name="name">Job Work Rejection</field>
+        <field name="res_model">casting.jobwork.rejection.report</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_jobwork_rejection_report_list"/>
+    </record>
+
+    <!-- On Hold Reason Wise Rejection -->
+    <record id="action_rejection_on_hold" model="ir.actions.act_window">
+        <field name="name">On Hold Reason Wise Rejection</field>
+        <field name="res_model">casting.on.hold.reason.report</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_on_hold_reason_report_list"/>
+    </record>
+
+    <!-- Operator Wise Casting Rejection Report -->
+    <record id="action_rejection_operator_wise" model="ir.actions.act_window">
+        <field name="name">Operator Wise Casting Rejection Report</field>
+        <field name="res_model">casting.operator.rejection.report</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_operator_rejection_report_list"/>
+    </record>
+ 
+    <!-- Process Wise Rejection Report -->
+    <record id="action_rejection_process_wise" model="ir.actions.act_window">
+        <field name="name">Process Wise Rejection Report</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+ 
+    <!-- Reason Wise Rejection -->
+    <record id="action_rejection_reason_wise" model="ir.actions.act_window">
+        <field name="name">Reason Wise Rejection</field>
+        <field name="res_model">casting.reason.rejection.report</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'search_default_group_by_reason': 1}</field>
+        <field name="view_id" ref="view_casting_reason_rejection_report_list"/>
+    </record>
+ 
+    <!-- Rejection Against Inspection Report -->
+    <record id="action_rejection_against_inspection" model="ir.actions.act_window">
+        <field name="name">Rejection Against Inspection Report</field>
+        <field name="res_model">casting.rejection.inspection.report</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_rejection_inspection_report_list"/>
+    </record>
+
+    <!-- Rejection Pareto Chart -->
+    <record id="action_rejection_pareto" model="ir.actions.act_window">
+        <field name="name">Rejection Pareto Chart</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+
+    <!-- Rejection Report -->
+    <record id="action_rejection_report" model="ir.actions.act_window">
+        <field name="name">Rejection Report</field>
+        <field name="res_model">casting.rejection.report</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_rejection_report_list"/>
+    </record>
+
+    <!-- Rejection Summary -->
+    <record id="action_rejection_summary" model="ir.actions.act_window">
+        <field name="name">Rejection Summary</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+
+    <!-- New Rejection Summary Client Action -->
+    <record id="action_rejection_summary_client" model="ir.actions.client">
+        <field name="name">Rejection Summary</field>
+        <field name="tag">casting_management.rejection_summary_report</field>
+    </record>
+
+    <!-- Sand Type Wise Rejection -->
+    <record id="action_rejection_sand_type" model="ir.actions.act_window">
+        <field name="name">Sand Type Wise Rejection</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+
+    <!-- Sand Type Wise Rejection Client Action -->
+    <record id="action_rejection_sand_type_client" model="ir.actions.client">
+        <field name="name">Sand Type Wise Rejection Report</field>
+        <field name="tag">casting_management.sand_type_rejection_report</field>
+    </record>
+
+    <!-- Shell Rejection Report -->
+    <record id="action_rejection_shell" model="ir.actions.act_window">
+        <field name="name">Shell Rejection Report</field>
+        <field name="res_model">casting.production.entry</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+
+
+    <!-- JOB WORK ACTIONS -->
+    <!-- Casting Transaction For Jobwork -->
+    <record id="action_jobwork_casting_transaction" model="ir.actions.act_window">
+        <field name="name">Casting Transaction For Jobwork</field>
+        <field name="res_model">casting.jobwork.transaction.report</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_jobwork_transaction_report_list"/>
+    </record>
+
+    <!-- ITC Report -->
+    <record id="action_jobwork_itc_report" model="ir.actions.act_window">
+        <field name="name">ITC Report</field>
+        <field name="res_model">casting.jobwork.itc.report</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_jobwork_itc_report_list"/>
+    </record>
+
+    <!-- Job Out Performance -->
+    <record id="action_jobwork_out_performance" model="ir.actions.act_window">
+        <field name="name">Job Out Performance</field>
+        <field name="res_model">casting.supplier.evaluation.report</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_supplier_evaluation_report_list"/>
+    </record>
+
+    <!-- Jobwork Payment Report -->
+    <record id="action_jobwork_payment" model="ir.actions.act_window">
+        <field name="name">Jobwork Payment Report</field>
+        <field name="res_model">casting.jobwork.payment.report</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_jobwork_payment_report_list"/>
+    </record>
+
+    <!-- Material Consumption At Jobwork -->
+    <record id="action_jobwork_material_consumption" model="ir.actions.act_window">
+        <field name="name">Material Consumption At Jobwork</field>
+        <field name="res_model">casting.jobwork.material.consumption.report</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_jobwork_material_consumption_list"/>
+    </record>
+
+    <!-- Pending Job Work Status -->
+    <record id="action_jobwork_pending_status" model="ir.actions.act_window">
+        <field name="name">Pending Job Work Status</field>
+        <field name="res_model">casting.jobwork.pending.status.report</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_jobwork_pending_status_list"/>
+    </record>
+
+
+    <!-- SALES ACTIONS -->
+    <!-- Casting Dispatch Report -->
+    <record id="action_sales_casting_dispatch" model="ir.actions.act_window">
+        <field name="name">Casting Dispatch Report</field>
+        <field name="res_model">casting.dispatch.report</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_dispatch_report_list"/>
+    </record>
+
+    <!-- Customer Tonnage Report -->
+    <record id="action_sales_customer_tonnage" model="ir.actions.act_window">
+        <field name="name">Customer Tonnage Report</field>
+        <field name="res_model">casting.customer.tonnage.report</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+
+    <!-- Customerwise Sales Comparison -->
+    <record id="action_sales_customerwise_comparison" model="ir.actions.act_window">
+        <field name="name">Customerwise Sales Comparison</field>
+        <field name="res_model">casting.customerwise.sales.comparison</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+
+    <!-- Dispatch Advice Pending Report -->
+    <record id="action_sales_dispatch_advice_pending" model="ir.actions.act_window">
+        <field name="name">Dispatch Advice Pending Report</field>
+        <field name="res_model">casting.dispatch.advice.pending.report</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+ 
+    <!-- Dispatch Details Report -->
+    <record id="action_sales_dispatch_details" model="ir.actions.act_window">
+        <field name="name">Dispatch Details Report</field>
+        <field name="res_model">casting.dispatch.details.report</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+
+    <!-- Dispatch Vs Return Report -->
+    <record id="action_sales_dispatch_vs_return" model="ir.actions.act_window">
+        <field name="name">Dispatch Vs Return Report</field>
+        <field name="res_model">stock.picking</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+
+    <!-- Export Summary -->
+    <record id="action_sales_export_summary" model="ir.actions.act_window">
+        <field name="name">Export Summary</field>
+        <field name="res_model">casting.export.summary</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+
+    <!-- Gstr-1 Hsn/sac Summary -->
+    <record id="action_sales_gstr1_hsn" model="ir.actions.act_window">
+        <field name="name">Gstr-1 Hsn/sac Summary</field>
+        <field name="res_model">casting.gstr1.hsn.summary</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+
+    <!-- Invoice Report -->
+    <record id="action_sales_invoice_report" model="ir.actions.act_window">
+        <field name="name">Invoice Report</field>
+        <field name="res_model">casting.invoice.report</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="view_id" ref="view_casting_invoice_report_list"/>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+
+    <!-- Item Wise Sales Detail -->
+    <record id="action_sales_itemwise_detail" model="ir.actions.act_window">
+        <field name="name">Item Wise Sales Detail</field>
+        <field name="res_model">casting.itemwise.sales.detail</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="view_id" ref="view_casting_itemwise_sales_detail_list"/>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+
+    <!-- Metal Group Wise Sales Chart -->
+    <record id="action_sales_metal_group_wise" model="ir.actions.act_window">
+        <field name="name">Metal Group Wise Sales Chart</field>
+        <field name="res_model">sale.report</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+
+    <!-- Order Vs Sales Chart -->
+    <record id="action_sales_order_vs_sales" model="ir.actions.act_window">
+        <field name="name">Order Vs Sales Chart</field>
+        <field name="res_model">sale.report</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+
+    <!-- Sales Report -->
+    <record id="action_sales_sales_report" model="ir.actions.act_window">
+        <field name="name">Sales Report</field>
+        <field name="res_model">casting.sales.report</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="view_id" ref="view_casting_sales_report_list"/>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+
+    <!-- Sales Vs Return -->
+    <record id="action_sales_sales_vs_return" model="ir.actions.act_window">
+        <field name="name">Sales Vs Return</field>
+        <field name="res_model">casting.sales.vs.return</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="view_id" ref="view_casting_sales_vs_return_list"/>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+
+    <!-- Stock Transfer Report -->
+    <record id="action_sales_stock_transfer" model="ir.actions.act_window">
+        <field name="name">Stock Transfer Report</field>
+        <field name="res_model">casting.stock.transfer.report</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="view_id" ref="view_casting_stock_transfer_report_list"/>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+
+    <!-- Top 10 Sales Items Chart -->
+    <record id="action_sales_top_sales_items" model="ir.actions.act_window">
+        <field name="name">Top 10 Sales Items Chart</field>
+        <field name="res_model">sale.report</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+</odoo>

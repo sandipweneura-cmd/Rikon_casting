@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit Stock Picking Form View to add Transport & Delivery Info tab -->
+    <record id="view_picking_form_inherit_casting_transport" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit.casting.transport</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Transport &amp; Delivery Info">
+                    <group>
+                        <group string="Transport Details">
+                            <field name="mode_of_transport" placeholder="e.g. Road, Rail, Air, Sea"/>
+                            <field name="motor_registration_no" placeholder="e.g. MH-12-XX-XXXX"/>
+                            <field name="lr_no_rr_no" placeholder="Enter L.R. or R.R. Number..."/>
+                            <field name="goods_dispatch_from" placeholder="Enter source location..."/>
+                            <field name="goods_dispatch_to" placeholder="Enter destination..."/>
+                        </group>
+                        <group string="Billing &amp; Delivery Terms">
+                            <field name="freight" placeholder="e.g. To Pay, Paid, Free..."/>
+                            <field name="freight_amount"/>
+                            <field name="document_through" placeholder="e.g. Bank, Hand Delivery..."/>
+                            <field name="sales_against_form" placeholder="e.g. Form C, Form H..."/>
+                            <field name="packaging_details" placeholder="e.g. Wooden Boxes, Pallets..."/>
+                            <field name="internal_commit_date"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

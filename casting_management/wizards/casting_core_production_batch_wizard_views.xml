@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_casting_core_production_batch_wizard_form" model="ir.ui.view">
+        <field name="name">casting.core.production.batch.wizard.form</field>
+        <field name="model">casting.core.production.batch.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Select Batch &amp; Add Stock">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="production_id"/>
+                            <field name="corebox_id"/>
+                        </group>
+                        <group>
+                            <field name="product_id" invisible="1"/>
+                            <field name="lot_id" options="{'no_create_edit': False}"/>
+                            <field name="qty"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_apply" string="Apply" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

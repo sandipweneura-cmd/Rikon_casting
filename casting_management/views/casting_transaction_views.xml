@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Casting Transaction List View -->
+    <record id="view_casting_transaction_list" model="ir.ui.view">
+        <field name="name">casting.transaction.list</field>
+        <field name="model">casting.transaction</field>
+        <field name="arch" type="xml">
+            <list string="Casting Transaction" create="false" edit="false" delete="false">
+                <field name="sr_no" string="Sr. No."/>
+                <field name="product_tmpl_id" string="Casting Name"/>
+                <field name="product_id" string="Product Variant" optional="hide"/>
+                <field name="date" string="Date"/>
+                <field name="action" string="Action"/>
+                <field name="ref_no" string="Ref. No."/>
+                <field name="partner_id" string="Party Name"/>
+                <field name="stock_qty" string="Stock Qty"/>
+                <field name="inward_qty" string="Inward Qty" sum="Total Inward"/>
+                <field name="outward_qty" string="Outward Qty" sum="Total Outward"/>
+                <field name="balance_qty" string="Balance Qty"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Casting Transaction Search View -->
+    <record id="view_casting_transaction_search" model="ir.ui.view">
+        <field name="name">casting.transaction.search</field>
+        <field name="model">casting.transaction</field>
+        <field name="arch" type="xml">
+            <search string="Search Casting Transaction">
+                <field name="product_tmpl_id" string="Casting Name"/>
+                <field name="product_id" string="Product Variant"/>
+                <field name="ref_no" string="Ref. No."/>
+                <field name="partner_id" string="Party Name"/>
+                <group>
+                    <filter string="Casting Name" name="group_by_tmpl" context="{'group_by': 'product_tmpl_id'}"/>
+                    <filter string="Product Variant" name="group_by_product" context="{'group_by': 'product_id'}"/>
+                    <filter string="Party Name" name="group_by_party" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

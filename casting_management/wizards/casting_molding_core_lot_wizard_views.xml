@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_casting_molding_core_lot_wizard_form" model="ir.ui.view">
+        <field name="name">casting.molding.core.lot.wizard.form</field>
+        <field name="model">casting.molding.core.lot.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Select Lot/Batch Number">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="line_id" invisible="1"/>
+                            <field name="product_variant_id" invisible="1"/>
+                            <field name="product_id"/>
+                        </group>
+                        <group>
+                            <field name="lot_id" required="1" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="qty_available" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_apply" string="Apply" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

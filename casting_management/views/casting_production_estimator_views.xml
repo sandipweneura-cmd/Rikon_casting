@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Estimator Wizard Form View -->
+    <record id="view_casting_production_estimator_form" model="ir.ui.view">
+        <field name="name">casting.production.estimator.form</field>
+        <field name="model">casting.production.estimator</field>
+        <field name="arch" type="xml">
+            <form string="Production &amp; Cost Estimator">
+                <sheet>
+                    <h2 class="fw-bold mb-3" style="color: #4f46e5;">Casting Production &amp; Cost Estimator</h2>
+                    <p class="text-muted">Enter target quantity and parameters to estimate Raw Material costs and delivery schedules.</p>
+                    <group string="Input Parameters">
+                        <group>
+                            <field name="product_id" string="Casting Product" options="{'no_create': True, 'no_edit': True}"/>
+                            <field name="quantity" string="Order Quantity (pcs)"/>
+                            <field name="start_date" string="Start Date"/>
+                        </group>
+                        <group>
+                            <field name="expected_scrap_rate" string="Expected Rejection Rate (%)"/>
+                            <field name="melting_yield" string="Melting Yield (%)"/>
+                        </group>
+                    </group>
+                    
+                    <div class="mt-3 mb-3 text-center">
+                        <button name="action_calculate_estimates" type="object" string="Calculate Estimate" class="btn btn-primary btn-lg font-weight-bold px-5 py-2" style="background: linear-gradient(135deg, #4f46e5, #6366f1); border: none; border-radius: 8px;"/>
+                    </div>
+
+                    <field name="calculated" invisible="1"/>
+
+                    <div invisible="not calculated" class="mt-4">
+                        <separator string="Estimation Results" class="fw-bold"/>
+                        <div class="o_estimator_results mt-3">
+                            <group string="Material Requirements">
+                                <group>
+                                    <field name="gross_weight_per_pc" string="Gross Weight per Pc (kg)"/>
+                                    <field name="total_gross_weight_tons" string="Total Poured Weight (Tons)"/>
+                                </group>
+                                <group>
+                                    <field name="total_liquid_metal_tons" string="Required Liquid Metal (Tons)"/>
+                                </group>
+                            </group>
+                            <group string="Cost Breakdown (INR)">
+                                <group>
+                                    <field name="estimated_rm_metal_cost" string="Metal Charge Cost"/>
+                                    <field name="estimated_rm_molding_sand_cost" string="Molding Sand Cost"/>
+                                    <field name="estimated_rm_core_sand_cost" string="Core Sand Cost"/>
+                                </group>
+                                <group>
+                                    <field name="estimated_rm_cost" string="Total RM Cost (INR)" class="text-success font-weight-bold" style="font-size: 16px;"/>
+                                    <field name="cost_per_piece" string="Cost per Piece (INR)" class="text-success font-weight-bold"/>
+                                </group>
+                            </group>
+                            <group string="Production Timeline Estimates">
+                                <group>
+                                    <field name="estimated_days_to_complete" string="Estimated Working Days"/>
+                                    <field name="bottleneck_process_id" string="Slowest (Bottleneck) Process"/>
+                                </group>
+                                <group>
+                                    <field name="estimated_delivery_date" string="Forecasted Delivery Date"/>
+                                </group>
+                            </group>
+                            <group string="Raw Material Requirements &amp; Stock Availability" class="mt-4">
+                                <field name="line_ids" nolabel="1">
+                                    <list create="0" edit="0" delete="0" decoration-danger="is_shortage">
+                                        <field name="material_id" string="Material Name" decoration-danger="is_shortage"/>
+                                        <field name="material_type" string="Material Type" decoration-danger="is_shortage"/>
+                                        <field name="required_qty" string="Required Qty (kg)" decoration-danger="is_shortage"/>
+                                        <field name="available_qty" string="Available Stock (kg)" decoration-danger="is_shortage"/>
+                                        <field name="to_order_qty" string="Qty to Order (kg)" decoration-danger="is_shortage"/>
+                                        <field name="is_shortage" string="Shortage" decoration-danger="is_shortage"/>
+                                    </list>
+                                </field>
+                            </group>
+                        </div>
+                    </div>
+                </sheet>
+                <footer>
+                    <button string="Close" class="btn btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Wizard Action -->
+    <record id="action_casting_production_estimator" model="ir.actions.act_window">
+        <field name="name">Production Estimator</field>
+        <field name="res_model">casting.production.estimator</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

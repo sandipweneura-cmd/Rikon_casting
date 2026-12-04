@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Casting Master Report List View -->
+    <record id="view_casting_master_report_list" model="ir.ui.view">
+        <field name="name">casting.master.report.list</field>
+        <field name="model">casting.master.report</field>
+        <field name="arch" type="xml">
+            <list string="Casting Master" class="o_casting_master_report_list" create="false" edit="false" delete="false">
+                <field name="sr_no" string="Sr. No." width="75px"/>
+                <field name="customer_names" string="Customer" width="160px"/>
+                <field name="pattern_code" string="Pattern Code" width="145px"/>
+                <field name="item_name" string="Item Name" width="170px"/>
+                <field name="casting_code" string="Casting Code" width="135px"/>
+                <field name="material_grade" string="Material Grade" width="140px"/>
+                <field name="cond_of_supply" string="Supply Condition" width="130px"/>
+                <field name="bunch_weight" string="Bunch Weight" width="115px"/>
+                <field name="before_fettling_weight" string="Before Fettling Weight" width="135px"/>
+                <field name="after_fettling_weight" string="After Fettling Weight" width="135px"/>
+                <field name="yield_pct" string="Yield %" width="95px"/>
+                <field name="paint_color" string="Paint Colour" width="125px"/>
+                <field name="paint_supplier_id" string="Paint Supplier" width="130px"/>
+                <field name="dft_requirement" string="DFT Requirement" width="130px"/>
+                <field name="rough_machining_drawing" string="Rough Machining Drawing No." width="160px"/>
+                <field name="full_machining_drawing" string="Fully Machining Drawing No." width="160px"/>
+                <field name="rough_machining_weight" string="Rough Machining Weight" width="145px"/>
+                <field name="fully_machining_weight" string="Fully Machining Weight" width="145px"/>
+                <field name="casting_hsn_code" string="Casting HSN Code" width="130px"/>
+                <field name="mc_hsn_code" string="M/C HSN Code" width="120px"/>
+                <field name="remarks" string="Remarks" width="160px"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Casting Master Report Search View -->
+    <record id="view_casting_master_report_search" model="ir.ui.view">
+        <field name="name">casting.master.report.search</field>
+        <field name="model">casting.master.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Casting Master Report">
+                <field name="customer_names" string="Customer"/>
+                <field name="pattern_code" string="Pattern Code"/>
+                <field name="item_name" string="Item Name"/>
+                <field name="casting_code" string="Casting Code"/>
+                <field name="material_grade" string="Material Grade"/>
+                <field name="paint_supplier_id" string="Paint Supplier"/>
+                <field name="casting_hsn_code" string="Casting HSN Code"/>
+                <field name="mc_hsn_code" string="M/C HSN Code"/>
+                <separator/>
+                <filter string="As cast" name="supply_rough" domain="[('cond_of_supply', '=', 'rough')]"/>
+                <filter string="Proof Machined" name="supply_proof" domain="[('cond_of_supply', '=', 'proof')]"/>
+                <filter string="Fully Machined" name="supply_machined" domain="[('cond_of_supply', '=', 'machined')]"/>
+                <group>
+                    <filter string="Supply Condition" name="group_by_supply" context="{'group_by': 'cond_of_supply'}"/>
+                    <filter string="Pattern Code" name="group_by_pattern" context="{'group_by': 'pattern_id'}"/>
+                    <filter string="Paint Supplier" name="group_by_paint_supplier" context="{'group_by': 'paint_supplier_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Casting Master Report Action -->
+    <record id="action_casting_master_report" model="ir.actions.act_window">
+        <field name="name">Casting Master</field>
+        <field name="res_model">casting.master.report</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_master_report_list"/>
+        <field name="search_view_id" ref="view_casting_master_report_search"/>
+    </record>
+</odoo>
+

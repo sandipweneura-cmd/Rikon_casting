@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Charge Master Search View -->
+    <record id="view_casting_charge_master_search" model="ir.ui.view">
+        <field name="name">casting.charge.master.search</field>
+        <field name="model">casting.charge.master</field>
+        <field name="arch" type="xml">
+            <search string="Charge Master Search">
+                <field name="name" string="Charge Name"/>
+                <field name="metal_grade_id" string="Metal Grade"/>
+                <filter name="default_charge" string="Default Charges" domain="[('is_default', '=', True)]"/>
+                <group>
+                    <filter string="Metal Grade" name="group_by_metal_grade" context="{'group_by': 'metal_grade_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Charge Master List View -->
+    <record id="view_casting_charge_master_list" model="ir.ui.view">
+        <field name="name">casting.charge.master.list</field>
+        <field name="model">casting.charge.master</field>
+        <field name="arch" type="xml">
+            <list string="Charge Masters">
+                <field name="name" string="Charge Name"/>
+                <field name="metal_grade_id" string="Metal Grade"/>
+                <field name="is_default" string="Is Default"/>
+                <field name="total_qty" string="Total Weight (KG)"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Charge Master Form View -->
+    <record id="view_casting_charge_master_form" model="ir.ui.view">
+        <field name="name">casting.charge.master.form</field>
+        <field name="model">casting.charge.master</field>
+        <field name="arch" type="xml">
+            <form string="Charge Master">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Charge Master</h1>
+                    </div>
+
+                    <!-- Header inputs and KPI dashboard side by side -->
+                    <div class="row">
+                        <div class="col-md-6">
+                            <group>
+                                <field name="name" placeholder="e.g. SGI 500/7 Charge" required="1"/>
+                                <field name="metal_grade_id" options="{'no_create': True}" required="1"/>
+                                <field name="derive_from_id" options="{'no_create': True}"/>
+                                <field name="is_default" widget="boolean_toggle"/>
+                            </group>
+                        </div>
+                        <div class="col-md-6 d-flex flex-column justify-content-center p-3">
+                            <div class="row text-center border rounded bg-white p-3 shadow-sm">
+                                <div class="col-6 border-end border-bottom pb-2">
+                                    <div class="text-muted small fw-bold text-uppercase">Total Charging</div>
+                                    <div class="h4 mb-0 text-primary mt-1">
+                                        <field name="total_charging_qty" readonly="1"/> KG
+                                    </div>
+                                </div>
+                                <div class="col-6 border-bottom pb-2">
+                                    <div class="text-muted small fw-bold text-uppercase">Total Reclaim</div>
+                                    <div class="h4 mb-0 text-success mt-1">
+                                        <field name="total_reclaim_qty" readonly="1"/> %
+                                    </div>
+                                </div>
+                                <div class="col-6 border-end pt-2">
+                                    <div class="text-muted small fw-bold text-uppercase">Total Weight</div>
+                                    <div class="h4 mb-0 text-dark mt-1">
+                                        <field name="total_qty" readonly="1"/> KG
+                                    </div>
+                                </div>
+                                <div class="col-6 pt-2">
+                                    <div class="text-muted small fw-bold text-uppercase">Difference</div>
+                                    <div class="h4 mb-0 text-danger mt-1">
+                                        <field name="diff_qty" readonly="1"/> KG
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tabs for Charging Materials and Reclaims -->
+                    <notebook class="mt-4">
+                        <page string="Charging Materials">
+                            <field name="charging_line_ids" nolabel="1">
+                                <list editable="bottom">
+                                    <field name="product_id" domain="[('charging_material', '=', True)]" options="{'no_create': True}" required="1"/>
+                                    <field name="usage_qty" sum="Total Charging"/>
+                                    <field name="exclude_consumption"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Reclaim Materials (Foundry Returns)">
+                            <field name="reclaim_line_ids" nolabel="1">
+                                <list editable="bottom">
+                                    <field name="foundry_return_id" options="{'no_create': True}" required="1"/>
+                                    <field name="reclaim_percentage" sum="Total Reclaim"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <!-- Charge Master Action -->
+    <record id="action_casting_charge_master" model="ir.actions.act_window">
+        <field name="name">Charge Master</field>
+        <field name="res_model">casting.charge.master</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_casting_charge_master_search"/>
+    </record>
+</odoo>

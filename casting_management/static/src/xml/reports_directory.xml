@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+
+<t t-name="casting_management.ReportsDirectory">
+    <div class="o_reports_dir_container">
+        
+        <!-- Header Panel -->
+        <header class="o_reports_dir_header d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-3">
+                <div class="o_reports_logo_wrapper">
+                    <i class="fa fa-folder-open o_reports_logo_icon"/>
+                </div>
+                <div>
+                    <h1 class="o_reports_dir_title m-0">Reports Directory</h1>
+                    <p class="o_reports_dir_subtitle m-0">
+                        <t t-esc="getReportsCount()"/> casting &amp; management registers
+                    </p>
+                </div>
+            </div>
+
+            <!-- Search Panel -->
+            <div class="o_reports_search_wrapper">
+                <i class="fa fa-search o_reports_search_icon"/>
+                <input type="text" 
+                       class="o_reports_search_input" 
+                       placeholder="Search reports by name or keyword..." 
+                       t-model="state.searchQuery"/>
+            </div>
+        </header>
+
+        <!-- Main Body -->
+        <div class="o_reports_dir_body">
+            
+            <!-- Sidebar Category Navigation -->
+            <aside class="o_reports_sidebar">
+                <h3 class="o_reports_sidebar_title">Categories</h3>
+                <nav class="d-flex flex-column">
+                    <!-- All Categories Item -->
+                    <div t-attf-class="o_sidebar_nav_item #{state.activeCategory === 'all' ? 'active' : ''}"
+                         t-on-click="() => this.setCategory('all')">
+                        <span class="d-flex align-items-center gap-2">
+                            <i class="fa fa-th-large"/>
+                            <span>All Reports</span>
+                        </span>
+                        <span class="o_category_badge"><t t-esc="getReportsCount()"/></span>
+                    </div>
+
+                    <!-- Category Items -->
+                    <t t-foreach="categories" t-as="cat" t-key="cat.id">
+                        <div t-attf-class="o_sidebar_nav_item #{state.activeCategory === cat.id ? 'active' : ''}"
+                             t-on-click="() => this.setCategory(cat.id)">
+                            <span class="d-flex align-items-center gap-2">
+                                <i t-attf-class="fa #{cat.icon}"/>
+                                <t t-esc="cat.name"/>
+                            </span>
+                            <span class="o_category_badge"><t t-esc="cat.reports.length"/></span>
+                        </div>
+                    </t>
+                </nav>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="o_reports_content">
+                
+                <t t-set="filteredCats" t-value="getFilteredCategories()"/>
+
+                <!-- Empty State -->
+                <t t-if="filteredCats.length === 0">
+                    <div class="o_reports_empty_state">
+                        <i class="fa fa-search-plus o_reports_empty_icon"/>
+                        <h4 class="o_reports_empty_title">No Reports Found</h4>
+                        <p class="o_reports_empty_desc">
+                            We couldn't find any reports matching "<t t-esc="state.searchQuery"/>". Try adjusting your keywords.
+                        </p>
+                    </div>
+                </t>
+
+                <!-- Categorized Grid List -->
+                <t t-else="">
+                    <t t-foreach="filteredCats" t-as="cat" t-key="cat.id">
+                        <section t-attf-class="o_report_section #{cat.class}">
+                            
+                            <!-- Category Header -->
+                            <div class="o_report_section_header">
+                                <h2 class="o_report_section_title">
+                                    <i t-attf-class="fa #{cat.icon}"/>
+                                    <t t-esc="cat.name"/>
+                                    <span style="font-size: 0.8rem; font-weight: 600; color: #94a3b8; margin-left: 0.5rem;">
+                                        (<t t-esc="cat.reports.length"/>)
+                                    </span>
+                                </h2>
+                            </div>
+
+                            <!-- Cards Grid -->
+                            <div class="o_reports_grid">
+                                <t t-foreach="cat.reports" t-as="report" t-key="report.action">
+                                    <div class="o_report_card" t-on-click="() => this.openReport(report)">
+                                        <div class="o_report_card_icon_wrap">
+                                            <i t-attf-class="fa #{report.icon || 'fa-file-text-o'}"/>
+                                        </div>
+                                        <div class="o_report_card_body">
+                                            <span class="o_report_card_name"><t t-esc="report.name"/></span>
+                                            <span class="o_report_card_desc"><t t-esc="report.desc || ''"/></span>
+                                        </div>
+                                        <i class="fa fa-chevron-right o_report_card_arrow"/>
+                                    </div>
+                                </t>
+                            </div>
+
+                        </section>
+                    </t>
+                </t>
+
+            </main>
+
+        </div>
+
+    </div>
+</t>
+
+</templates>

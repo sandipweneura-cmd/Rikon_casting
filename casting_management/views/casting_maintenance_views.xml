@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ==================== 1. CALIBRATION ENTRY ==================== -->
+    <record id="view_casting_calibration_entry_tree" model="ir.ui.view">
+        <field name="name">casting.calibration.entry.tree</field>
+        <field name="model">casting.calibration.entry</field>
+        <field name="arch" type="xml">
+            <list string="Calibration Entries">
+                <field name="name" string="Entry No"/>
+                <field name="equipment_code_id"/>
+                <field name="equipment_name_id"/>
+                <field name="calibration_date"/>
+                <field name="next_calibration_date"/>
+                <field name="calibration_by"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'registered'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_casting_calibration_entry_form" model="ir.ui.view">
+        <field name="name">casting.calibration.entry.form</field>
+        <field name="model">casting.calibration.entry</field>
+        <field name="arch" type="xml">
+            <form string="Calibration Entry">
+                <header>
+                    <button name="action_register" string="Register" type="object" class="oe_highlight" invisible="state == 'registered'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,registered"/>
+                </header>
+                <sheet>
+                    <notebook>
+                        <page string="Calibration Detail">
+                            <group string="Calibration Detail" col="2">
+                                <group>
+                                    <field name="equipment_code_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="last_calibration_date"/>
+                                    <field name="calibration_date"/>
+                                    <field name="certificate_received" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="certificate_no"/>
+                                </group>
+                                <group>
+                                    <field name="name" string="Entry No" readonly="1"/>
+                                    <field name="equipment_name_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="next_calibration_date"/>
+                                    <field name="calibration_by"/>
+                                    <field name="remarks" placeholder="Enter remarks..."/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Ref Doc">
+                            <group string="Reference Documents">
+                                <field name="ref_doc_desc" placeholder="Enter reference document details..."/>
+                                <field name="attachment_ids" widget="many2many_binary" string="Reference Documents"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_casting_calibration_entry_search" model="ir.ui.view">
+        <field name="name">casting.calibration.entry.search</field>
+        <field name="model">casting.calibration.entry</field>
+        <field name="arch" type="xml">
+            <search string="Search Calibration Entries">
+                <field name="name" string="Entry No"/>
+                <field name="equipment_code_id"/>
+                <field name="equipment_name_id"/>
+                <field name="calibration_by"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_casting_calibration_entry" model="ir.actions.act_window">
+        <field name="name">Calibration Entry</field>
+        <field name="res_model">casting.calibration.entry</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_casting_calibration_entry_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new Calibration Entry.
+            </p>
+        </field>
+    </record>
+
+
+    <!-- ==================== 2. BREAKDOWN ENTRY ==================== -->
+    <record id="view_casting_breakdown_entry_tree" model="ir.ui.view">
+        <field name="name">casting.breakdown.entry.tree</field>
+        <field name="model">casting.breakdown.entry</field>
+        <field name="arch" type="xml">
+            <list string="Breakdown Entries">
+                <field name="breakdown_no"/>
+                <field name="name" string="Entry No"/>
+                <field name="equipment_code_id"/>
+                <field name="equipment_name_id"/>
+                <field name="occurred_date"/>
+                <field name="occurred_time"/>
+                <field name="operator"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'registered'" decoration-muted="state == 'resolved'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_casting_breakdown_entry_form" model="ir.ui.view">
+        <field name="name">casting.breakdown.entry.form</field>
+        <field name="model">casting.breakdown.entry</field>
+        <field name="arch" type="xml">
+            <form string="Breakdown Entry">
+                <header>
+                    <button name="action_register" string="Register" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,registered,resolved"/>
+                </header>
+                <sheet>
+                    <notebook>
+                        <page string="BreakDown Details">
+                            <group string="Details" col="2">
+                                <group>
+                                    <field name="breakdown_no" string="BreakDown No" readonly="1"/>
+                                    <field name="equipment_code_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="occurred_date" string="Break Down Occured Date"/>
+                                    <field name="operator" placeholder="Enter Operator Name"/>
+                                    <field name="breakdown_detail" placeholder="Enter Breakdown details..."/>
+                                    <field name="area" placeholder="Enter Area"/>
+                                </group>
+                                <group>
+                                    <field name="name" string="Entry No" readonly="1"/>
+                                    <field name="equipment_name_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="occurred_time"/>
+                                    <field name="reason" placeholder="Enter Reason"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Ref. Doc">
+                            <group string="Reference Documents">
+                                <field name="ref_doc_desc" placeholder="Enter reference document details..."/>
+                                <field name="attachment_ids" widget="many2many_binary" string="Reference Documents"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_casting_breakdown_entry_search" model="ir.ui.view">
+        <field name="name">casting.breakdown.entry.search</field>
+        <field name="model">casting.breakdown.entry</field>
+        <field name="arch" type="xml">
+            <search string="Search Breakdown Entries">
+                <field name="name" string="Entry No"/>
+                <field name="breakdown_no"/>
+                <field name="equipment_code_id"/>
+                <field name="equipment_name_id"/>
+                <field name="operator"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_casting_breakdown_entry" model="ir.actions.act_window">
+        <field name="name">BreakDown Entry</field>
+        <field name="res_model">casting.breakdown.entry</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_casting_breakdown_entry_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Log a new breakdown event.
+            </p>
+        </field>
+    </record>
+
+
+    <!-- ==================== 3. BREAKDOWN RESOLVE ENTRY ==================== -->
+    <record id="view_casting_breakdown_resolve_tree" model="ir.ui.view">
+        <field name="name">casting.breakdown.resolve.tree</field>
+        <field name="model">casting.breakdown.resolve</field>
+        <field name="arch" type="xml">
+            <list string="Breakdown Resolve Entries">
+                <field name="name" string="Entry No"/>
+                <field name="breakdown_id" string="BreakDown No"/>
+                <field name="equipment_id"/>
+                <field name="resolved_date"/>
+                <field name="resolved_time"/>
+                <field name="breakdown_hours"/>
+                <field name="total_cost"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'registered'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_casting_breakdown_resolve_form" model="ir.ui.view">
+        <field name="name">casting.breakdown.resolve.form</field>
+        <field name="model">casting.breakdown.resolve</field>
+        <field name="arch" type="xml">
+            <form string="BreakDown Resolve Entry">
+                <header>
+                    <button name="action_register" string="Register" type="object" class="oe_highlight" invisible="state == 'registered'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,registered"/>
+                </header>
+                <sheet>
+                    <group col="2">
+                        <group>
+                            <field name="name" string="Entry No" readonly="1"/>
+                            <field name="breakdown_id" string="BreakDown No" options="{'no_create': True}"/>
+                            <field name="resolved_date"/>
+                            <field name="breakdown_hours" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="equipment_id" string="Equipment Detail" readonly="1"/>
+                            <field name="resolved_time"/>
+                            <field name="breakdown_time_display" string="Breakdown Time" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Repairing Details">
+                            <group string="Repairing Details" col="2">
+                                <group>
+                                    <field name="supervisor_id" options="{'no_create': True}"/>
+                                    <field name="repairing_details" placeholder="Enter Repairing details..."/>
+                                </group>
+                                <group>
+                                    <field name="repaired_by" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="party_name" placeholder="Enter outside party name" invisible="repaired_by == 'inhouse'"/>
+                                </group>
+                            </group>
+                            <group string="Cost Incurred">
+                                <field name="line_ids" nolabel="1">
+                                    <list editable="bottom">
+                                        <field name="product_id" options="{'no_create': True}"/>
+                                        <field name="qty"/>
+                                        <field name="rate"/>
+                                        <field name="uom_id"/>
+                                        <field name="total_rate" readonly="1"/>
+                                    </list>
+                                </field>
+                                <group class="oe_subtotal_footer oe_right">
+                                    <field name="total_cost" readonly="1" string="Total"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Ref. Doc">
+                            <group string="Reference Documents">
+                                <field name="ref_doc_desc" placeholder="Enter reference document details..."/>
+                                <field name="attachment_ids" widget="many2many_binary" string="Reference Documents"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_casting_breakdown_resolve_search" model="ir.ui.view">
+        <field name="name">casting.breakdown.resolve.search</field>
+        <field name="model">casting.breakdown.resolve</field>
+        <field name="arch" type="xml">
+            <search string="Search Breakdown Resolves">
+                <field name="name" string="Entry No"/>
+                <field name="breakdown_id"/>
+                <field name="equipment_id"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_casting_breakdown_resolve" model="ir.actions.act_window">
+        <field name="name">BreakDown Resolve Entry</field>
+        <field name="res_model">casting.breakdown.resolve</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_casting_breakdown_resolve_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Register a resolution for a breakdown.
+            </p>
+        </field>
+    </record>
+
+
+    <!-- ==================== 4. EQUIPMENT MAINTENANCE DUE ==================== -->
+    <record id="view_casting_maintenance_checklist_tree" model="ir.ui.view">
+        <field name="name">casting.maintenance.checklist.tree</field>
+        <field name="model">casting.maintenance.checklist</field>
+        <field name="arch" type="xml">
+            <list string="Maintenance Checklists" editable="bottom">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_casting_maintenance_checklist" model="ir.actions.act_window">
+        <field name="name">Maintenance Checklists</field>
+        <field name="res_model">casting.maintenance.checklist</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_casting_maintenance_due_tree" model="ir.ui.view">
+        <field name="name">casting.maintenance.due.tree</field>
+        <field name="model">casting.maintenance.due</field>
+        <field name="arch" type="xml">
+            <list string="Preventive Maintenance Due" create="0" edit="0" delete="0" decoration-muted="state == 'skipped'" decoration-success="state == 'done'" decoration-warning="state == 'pending'">
+                <field name="equipment_code"/>
+                <field name="equipment_id"/>
+                <field name="checklist_id"/>
+                <field name="frequency"/>
+                <field name="supervisor_id"/>
+                <field name="planned_date"/>
+                <field name="next_calibration_date"/>
+                <field name="state" widget="badge" decoration-info="state == 'pending'" decoration-success="state == 'done'" decoration-muted="state == 'skipped'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_casting_maintenance_due_form" model="ir.ui.view">
+        <field name="name">casting.maintenance.due.form</field>
+        <field name="model">casting.maintenance.due</field>
+        <field name="arch" type="xml">
+            <form string="Preventive Maintenance Due">
+                <header>
+                    <button name="action_done" string="Done" type="object" class="oe_highlight" invisible="state != 'pending'"/>
+                    <button name="action_skip" string="Skip" type="object" invisible="state != 'pending'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,done,skipped"/>
+                </header>
+                <sheet>
+                    <group col="2">
+                        <group>
+                            <field name="equipment_id" options="{'no_create': True}"/>
+                            <field name="equipment_code" readonly="1"/>
+                            <field name="next_calibration_date" readonly="1"/>
+                            <field name="checklist_id" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="frequency"/>
+                            <field name="supervisor_id" options="{'no_create': True}"/>
+                            <field name="planned_date"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_casting_maintenance_due_search" model="ir.ui.view">
+        <field name="name">casting.maintenance.due.search</field>
+        <field name="model">casting.maintenance.due</field>
+        <field name="arch" type="xml">
+            <search string="Search Maintenance Due">
+                <field name="equipment_id"/>
+                <field name="equipment_code"/>
+                <field name="checklist_id"/>
+                <field name="supervisor_id"/>
+                <filter string="All" name="all_records" domain="[]"/>
+                <filter string="Pending" name="pending" domain="[('state', '=', 'pending')]"/>
+                <filter string="Done" name="done" domain="[('state', '=', 'done')]"/>
+                <filter string="Skip" name="skip" domain="[('state', '=', 'skipped')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_casting_maintenance_due" model="ir.actions.act_window">
+        <field name="name">Equipment Maintenance Due</field>
+        <field name="res_model">casting.maintenance.due</field>
+        <field name="view_mode">list</field>
+        <field name="search_view_id" ref="view_casting_maintenance_due_search"/>
+        <field name="domain">[('next_calibration_date', '&lt;=', context_today().strftime('%Y-%m-%d'))]</field>
+        <field name="context">{'search_default_pending': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Manage due preventive maintenance jobs.
+            </p>
+        </field>
+    </record>
+
+    <!-- Bulk Action (Server Actions) on Tree View -->
+    <record id="action_mark_maintenance_done" model="ir.actions.server">
+        <field name="name">Mark as Done</field>
+        <field name="model_id" ref="model_casting_maintenance_due"/>
+        <field name="binding_model_id" ref="model_casting_maintenance_due"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+            records.action_done()
+        </field>
+    </record>
+
+    <record id="action_mark_maintenance_skip" model="ir.actions.server">
+        <field name="name">Mark as Skip</field>
+        <field name="model_id" ref="model_casting_maintenance_due"/>
+        <field name="binding_model_id" ref="model_casting_maintenance_due"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+            records.action_skip()
+        </field>
+    </record>
+
+    <!-- Manual Trigger to Scan & Generate Overdue Records -->
+    <record id="action_scan_overdue_equipments" model="ir.actions.server">
+        <field name="name">Scan Overdue Equipments</field>
+        <field name="model_id" ref="model_casting_maintenance_due"/>
+        <field name="binding_model_id" ref="model_casting_maintenance_due"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+            model.cron_generate_calibration_maintenance_due()
+        </field>
+    </record>
+
+    <!-- Odoo Cron Job to run the Scan Daily -->
+    <record id="cron_generate_calibration_maintenance" model="ir.cron">
+        <field name="name">Scan Overdue Calibration &amp; Generate Maintenance Due</field>
+        <field name="model_id" ref="model_casting_maintenance_due"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_generate_calibration_maintenance_due()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+
+</odoo>

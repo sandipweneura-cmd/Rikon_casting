@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- PURCHASE ACTIONS -->
+    <!-- Avg Purchase Rate -->
+    <record id="action_purchase_avg_purchase_rate" model="ir.actions.act_window">
+        <field name="name">Avg Purchase Rate</field>
+        <field name="res_model">casting.avg.purchase.rate</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+
+    <!-- Form No 27C -->
+    <record id="action_purchase_form_27c" model="ir.actions.act_window">
+        <field name="name">Form No 27c</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('move_type', '=', 'in_invoice')]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+
+    <!-- Monthly Bill Letter -->
+    <record id="action_purchase_monthly_bill_letter" model="ir.actions.act_window">
+        <field name="name">Monthly Bill Letter</field>
+        <field name="res_model">casting.monthly.bill.letter</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_monthly_bill_letter_list"/>
+    </record>
+
+    <!-- Pending Bill Pass Report List View -->
+    <record id="view_move_pending_bill_pass_list" model="ir.ui.view">
+        <field name="name">account.move.pending.bill.pass.list</field>
+        <field name="model">account.move</field>
+        <field name="arch" type="xml">
+            <list string="Pending Bill Pass Report" create="false" edit="false" delete="false">
+                <button name="action_open_bill" string="BillPass" type="object" class="btn-link"/>
+                <field name="partner_id" string="Supplier Name"/>
+                <field name="ref" string="Supplier Invoice Number"/>
+                <field name="invoice_date" string="Supplier Invoice Date"/>
+                <field name="name" string="Voucher Number"/>
+                <field name="date" string="Voucher Date"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Pending Bill Pass Report -->
+    <record id="action_purchase_pending_bill_pass" model="ir.actions.act_window">
+        <field name="name">Pending Bill Pass Report</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('move_type', '=', 'in_invoice'), ('state', '=', 'draft')]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_move_pending_bill_pass_list"/>
+    </record>
+
+
+    <!-- Pending Invoice -->
+    <record id="action_purchase_pending_invoice" model="ir.actions.act_window">
+        <field name="name">Pending Invoice</field>
+        <field name="res_model">casting.pending.invoice.report</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('payment_state', '!=', 'paid')]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_pending_invoice_report_list"/>
+    </record>
+
+    <!-- Pending Inward -->
+    <record id="action_purchase_pending_inward" model="ir.actions.act_window">
+        <field name="name">Pending Inward</field>
+        <field name="res_model">casting.pending.inward.report</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_pending_inward_report_list"/>
+    </record>
+
+    <!-- PO Follow Up List View -->
+    <record id="view_casting_po_follow_up_list" model="ir.ui.view">
+        <field name="name">casting.po.follow.up.list</field>
+        <field name="model">casting.pending.inward.report</field>
+        <field name="arch" type="xml">
+            <list string="PO Follow Up List" create="false" edit="false" delete="false">
+                <field name="sr_no" string="SrNo"/>
+                <field name="partner_id" string="Supplier Name"/>
+                <field name="po_no" string="PO No"/>
+                <field name="order_date" string="PO Date"/>
+                <field name="delivery_date" string="Delivery Date"/>
+                <field name="item_code" string="Item Code"/>
+                <field name="item_name" string="Item Name"/>
+                <field name="pending_qty" string="Pending Qty" sum="Total Pending Qty"/>
+                <field name="order_qty" string="PO Qty" sum="Total PO Qty"/>
+                <field name="received_qty" string="Received Qty" sum="Total Received Qty"/>
+                <field name="casting_uom_id" string="UOM"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- PO Follow Up List -->
+    <record id="action_purchase_po_follow_up" model="ir.actions.act_window">
+        <field name="name">PO Follow Up List</field>
+        <field name="res_model">casting.pending.inward.report</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field> <!-- Explicitly clear the domain from database -->
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_po_follow_up_list"/>
+        <field name="search_view_id" ref="view_casting_pending_inward_report_search"/>
+    </record>
+
+    <!-- Purchase Report -->
+    <record id="action_purchase_purchase_report" model="ir.actions.act_window">
+        <field name="name">Purchase Report</field>
+        <field name="res_model">purchase.report</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+
+    <!-- Purchase Summary -->
+    <record id="action_purchase_purchase_summary" model="ir.actions.act_window">
+        <field name="name">Purchase Summary</field>
+        <field name="res_model">casting.purchase.summary.report</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field> <!-- Explicitly clear the domain from database -->
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_purchase_summary_report_list"/>
+    </record>
+
+    <!-- Raw Material Rate History -->
+    <record id="action_purchase_raw_material_rate" model="ir.actions.act_window">
+        <field name="name">Raw Material Rate History</field>
+        <field name="res_model">casting.raw.material.rate.history</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field> <!-- Explicitly clear the domain from database -->
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_raw_material_rate_history_list"/>
+    </record>
+
+    <!-- Supplier Evaluation Report -->
+    <record id="action_purchase_supplier_evaluation" model="ir.actions.act_window">
+        <field name="name">Supplier Evaluation Report</field>
+        <field name="res_model">casting.supplier.evaluation.report</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field> <!-- Explicitly clear the domain from database -->
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_supplier_evaluation_report_list"/>
+    </record>
+
+    <!-- Top Suppliers By Amount -->
+    <record id="action_purchase_top_suppliers" model="ir.actions.act_window">
+        <field name="name">Top Suppliers By Amount</field>
+        <field name="res_model">purchase.report</field>
+        <field name="view_mode">pivot,graph</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+
+
+    <!-- STORES ACTIONS -->
+    <!-- Casting Transaction -->
+    <record id="action_stores_casting_transaction" model="ir.actions.act_window">
+        <field name="name">Casting Transaction</field>
+        <field name="res_model">casting.transaction</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field> <!-- Explicitly clear the domain from database -->
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_transaction_list"/>
+    </record>
+
+    <!-- Casting Value Report -->
+    <record id="action_stores_casting_value_report" model="ir.actions.act_window">
+        <field name="name">Casting Value Report</field>
+        <field name="res_model">casting.value.report</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_value_report_list"/>
+    </record>
+
+    <!-- Casting Wise Stock Breakup -->
+    <record id="action_stores_casting_wise_stock" model="ir.actions.act_window">
+        <field name="name">Casting Wise Stock Breakup</field>
+        <field name="res_model">casting.value.report</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_wise_stock_breakup_list"/>
+    </record>
+
+    <!-- Consumption Report Value Wise -->
+    <record id="action_stores_consumption_value" model="ir.actions.act_window">
+        <field name="name">Consumption Report Value Wise</field>
+        <field name="res_model">casting.consumption.value.report</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_consumption_value_report_list"/>
+    </record>
+
+    <!-- Core Stock Report -->
+    <record id="action_stores_core_stock" model="ir.actions.act_window">
+        <field name="name">Core Stock Report</field>
+        <field name="res_model">casting.core.stock.report</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_core_stock_report_list"/>
+    </record>
+
+    <!-- Customer Wise Stock Breakup -->
+    <record id="action_stores_customer_wise_stock" model="ir.actions.act_window">
+        <field name="name">Customer Wise Stock Breakup</field>
+        <field name="res_model">casting.customer.wise.stock</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_customer_wise_stock_list"/>
+    </record>
+
+    <!-- Dead Inventory Report -->
+    <record id="action_stores_dead_inventory" model="ir.actions.act_window">
+        <field name="name">Dead Inventory Report</field>
+        <field name="res_model">stock.quant</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+
+    <!-- Excess Stock Report -->
+    <record id="action_stores_excess_stock" model="ir.actions.act_window">
+        <field name="name">Excess Stock Report</field>
+        <field name="res_model">casting.excess.stock.report</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_excess_stock_report_list"/>
+    </record>
+
+    <!-- Heat Wise Inventory Report -->
+    <record id="action_stores_heat_wise_inventory" model="ir.actions.act_window">
+        <field name="name">Heat Wise Inventory Report</field>
+        <field name="res_model">casting.heat.wise.inventory.report</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_heat_wise_inventory_report_list"/>
+    </record>
+
+    <!-- Inhouse Vs Purchased Casting Stock -->
+    <record id="action_stores_inhouse_vs_purchased" model="ir.actions.act_window">
+        <field name="name">Inhouse Vs Purchased Casting Stock</field>
+        <field name="res_model">casting.inhouse.vs.purchased.stock</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'group_by': ['stock_type']}</field>
+        <field name="view_id" ref="view_casting_inhouse_vs_purchased_stock_list"/>
+    </record>
+
+    <!-- Inventory Report By Value -->
+    <record id="action_stores_inventory_by_value" model="ir.actions.act_window">
+        <field name="name">Inventory Report By Value</field>
+        <field name="res_model">casting.inventory.value.report</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'group_by': ['item_type']}</field>
+        <field name="view_id" ref="view_casting_inventory_value_report_list"/>
+    </record>
+
+    <!-- Issue Report Value Wise -->
+    <record id="action_stores_issue_value_wise" model="ir.actions.act_window">
+        <field name="name">Issue Report Value Wise</field>
+        <field name="res_model">casting.issue.value.report</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_issue_value_report_list"/>
+    </record>
+
+    <!-- Material With Exp Date -->
+    <record id="action_stores_material_exp_date" model="ir.actions.act_window">
+        <field name="name">Material With Exp Date</field>
+        <field name="res_model">casting.material.exp.date.report</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_material_exp_date_report_list"/>
+    </record>
+
+    <!-- Mold Required For Production -->
+    <record id="action_stores_mold_required" model="ir.actions.act_window">
+        <field name="name">Mold Required For Production</field>
+        <field name="res_model">casting.mold.required.report</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_mold_required_report_list"/>
+    </record>
+
+    <!-- Mold Stock Breakup -->
+    <record id="action_stores_mold_stock" model="ir.actions.act_window">
+        <field name="name">Mold Stock Breakup</field>
+        <field name="res_model">casting.mold.stock.report</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_mold_stock_report_list"/>
+    </record>
+
+    <!-- Pattern Log -->
+    <record id="action_stores_pattern_log" model="ir.actions.act_window">
+        <field name="name">Pattern Log</field>
+        <field name="res_model">casting.pattern.log</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': True, 'edit': True, 'delete': True}</field>
+    </record>
+
+    <!-- Pending Returnable Gatepass Report -->
+    <record id="action_stores_pending_returnable_gatepass" model="ir.actions.act_window">
+        <field name="name">Pending Returnable Gatepass Report</field>
+        <field name="res_model">casting.pending.returnable.gatepass.report</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_pending_returnable_gatepass_report_list"/>
+    </record>
+
+    <!-- Stock Out Items -->
+    <record id="action_stores_stock_out_items" model="ir.actions.act_window">
+        <field name="name">Stock Out Items</field>
+        <field name="res_model">casting.stock.out.item</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_stock_out_item_list"/>
+    </record>
+
+    <!-- Stock Summary -->
+    <record id="action_stores_stock_summary" model="ir.actions.act_window">
+        <field name="name">Stock Summary</field>
+        <field name="res_model">stock.quant</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+
+    <!-- Stock Transaction -->
+    <record id="action_stores_stock_transaction" model="ir.actions.act_window">
+        <field name="name">Stock Transaction</field>
+        <field name="res_model">casting.stock.transaction.report</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False, 'search_default_group_by_item': 1}</field>
+        <field name="view_id" ref="view_casting_stock_transaction_report_list"/>
+    </record>
+
+    <!-- Stock Value Report -->
+    <record id="action_stores_stock_value" model="ir.actions.act_window">
+        <field name="name">Stock Value Report</field>
+        <field name="res_model">casting.stock.value.report</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_stock_value_report_list"/>
+    </record>
+
+    <!-- Stock Value Report (Floor) -->
+    <record id="action_stores_stock_value_floor" model="ir.actions.act_window">
+        <field name="name">Stock Value Report (Floor)</field>
+        <field name="res_model">casting.stock.value.floor.report</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_stock_value_floor_report_list"/>
+    </record>
+
+    <!-- Top 5 Sales Inventory Item -->
+    <record id="action_stores_top_sales_inventory" model="ir.actions.act_window">
+        <field name="name">Top 5 Sales Inventory Item</field>
+        <field name="res_model">product.product</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+
+    <!-- Wip Report Value Wise -->
+    <record id="action_stores_wip_report_value_wise" model="ir.actions.act_window">
+        <field name="name">Wip Report Value Wise</field>
+        <field name="res_model">casting.wip.value.report</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="view_id" ref="view_casting_wip_value_report_list"/>
+    </record>
+</odoo>

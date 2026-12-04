@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Heat Properties Report List View -->
+    <record id="view_casting_heat_properties_report_list" model="ir.ui.view">
+        <field name="name">casting.heat.properties.report.list</field>
+        <field name="model">casting.heat.properties.report</field>
+        <field name="arch" type="xml">
+            <list string="Heat Properties Report" create="false" edit="false" delete="false">
+                <field name="sequence" string="Sr No"/>
+                <field name="heat_no_id" string="Heat No"/>
+                <field name="metal_grade_id" string="Metal Name"/>
+                <!-- Chemical Properties -->
+                <field name="c_val" string="C"/>
+                <field name="si_val" string="Si"/>
+                <field name="mn_val" string="Mn"/>
+                <field name="p_val" string="P"/>
+                <field name="s_val" string="S"/>
+                <field name="cr_val" string="Cr"/>
+                <field name="cu_val" string="Cu"/>
+                <field name="sn_val" string="Sn"/>
+                <field name="mg_val" string="Mg"/>
+                <field name="fe_val" string="Fe"/>
+                <!-- Mechanical Properties -->
+                <field name="hardness_val" string="Hardness (BHN)"/>
+                <field name="uts_val" string="UTS (N/MM2)"/>
+                <field name="elongation_val" string="Elongation %"/>
+                <!-- Micro Structure Properties -->
+                <field name="pearlite_val" string="Pearlite %"/>
+                <field name="ferrite_val" string="Ferrite %"/>
+                <field name="nodule_count_val" string="Nodule Count"/>
+                <field name="graphite_type_val" string="Graphite Type"/>
+                <field name="nodularity_val" string="Nodularity"/>
+            </list>
+        </field>
+    </record>
+
+
+
+    <!-- Heat Properties Report Search View -->
+    <record id="view_casting_heat_properties_report_search" model="ir.ui.view">
+        <field name="name">casting.heat.properties.report.search</field>
+        <field name="model">casting.heat.properties.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Heat Properties Report">
+                <field name="heat_no_id" string="Heat No"/>
+                <field name="metal_grade_id" string="Metal Name"/>
+                <group>
+                    <filter string="Metal Name" name="group_by_metal" context="{'group_by': 'metal_grade_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

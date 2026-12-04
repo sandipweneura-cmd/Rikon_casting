@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- MoldBox Set (Flask Master) List View -->
+    <record id="view_casting_moldbox_set_list" model="ir.ui.view">
+        <field name="name">casting.moldbox.set.list</field>
+        <field name="model">casting.moldbox.set</field>
+        <field name="arch" type="xml">
+            <list string="MoldBox Sets">
+                <field name="name"/>
+                <field name="volume"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- MoldBox Set (Flask Master) Form View -->
+    <record id="view_casting_moldbox_set_form" model="ir.ui.view">
+        <field name="name">casting.moldbox.set.form</field>
+        <field name="model">casting.moldbox.set</field>
+        <field name="arch" type="xml">
+            <form string="MoldBox Set(Flask Master)">
+                <sheet>
+<!--                    <div class="oe_button_box" name="button_box">-->
+<!--                        <button name="action_view_registers" type="object" class="oe_stat_button" icon="fa-list-alt" string="Register"/>-->
+<!--                    </div>-->
+                    <div class="oe_title">
+                        <h1>MoldBox Set(Flask Master)</h1>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <group>
+                                <field name="name" string="MoldBox Set"/>
+                            </group>
+                        </div>
+                        <div class="col-md-6">
+                            <group>
+                                <label for="volume"/>
+                                <div class="o_row" style="max-width: 180px;">
+                                    <field name="volume" class="oe_inline"/>
+                                    <span class="o_form_label oe_inline">mm3</span>
+                                </div>
+                            </group>
+                        </div>
+                    </div>
+                    
+                    <separator string="Top Cheek Bottom Details"/>
+                    <field name="line_ids" nolabel="1">
+                        <list editable="bottom">
+                            <field name="box_type" string="Top/Cheek/Bottom"/>
+                            <field name="moldbox_id"/>
+                            <field name="length"/>
+                            <field name="width"/>
+                            <field name="height"/>
+                            <field name="qty"/>
+                            <field name="volume"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+</odoo>

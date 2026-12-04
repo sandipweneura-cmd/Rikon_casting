@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Supplier Config Form View -->
+    <record id="view_casting_supplier_config_form" model="ir.ui.view">
+        <field name="name">casting.supplier.config.form</field>
+        <field name="model">casting.supplier.config</field>
+        <field name="arch" type="xml">
+            <form string="Type Group and Subgroup Master" edit="1" create="0" delete="0">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Type Group and Subgroup Master</h1>
+                    </div>
+                    <notebook>
+                        <!-- Tab 1: Type -->
+                        <page string="Type">
+                            <div class="p-3">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <group>
+                                            <field name="tmp_type_code" string="Type Code"/>
+                                            <field name="tmp_type_name" string="Type Name"/>
+                                            <field name="tmp_type_short_code" string="Short Code"/>
+                                            <field name="selected_type_id" invisible="1"/>
+                                        </group>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <group>
+                                            <field name="tmp_type_status" string="Status" widget="radio" options="{'horizontal': true}"/>
+                                        </group>
+                                    </div>
+                                </div>
+                                <div class="text-center my-2">
+                                    <button name="action_add_type" type="object" string="Save" class="btn btn-primary mx-1"/>
+                                    <button name="action_cancel_type" type="object" string="Cancel" class="btn btn-secondary mx-1"/>
+                                </div>
+
+                                <div class="my-3">
+                                    <group>
+                                        <field name="type_filter" string="Filter Records" widget="radio" options="{'horizontal': true}"/>
+                                    </group>
+                                </div>
+
+                                <separator string="Type Records"/>
+                                <field name="type_ids" readonly="1" nolabel="1">
+                                    <list create="false" edit="false" delete="false">
+                                        <field name="status" string="Status"/>
+                                        <field name="code" string="Type Code"/>
+                                        <field name="name" string="Type Name"/>
+                                        <field name="short_code" string="Short Code"/>
+                                        <button name="action_select_for_edit" type="object" string="EDIT" class="btn btn-link"/>
+                                        <button name="action_delete_record" type="object" string="DELETE" class="btn btn-link text-danger" confirm="Are you sure you want to delete this type?"/>
+                                    </list>
+                                </field>
+                            </div>
+                        </page>
+
+                        <!-- Tab 2: Group -->
+                        <page string="Group">
+                            <div class="p-3">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <group>
+                                            <field name="tmp_group_code" string="Group Code"/>
+                                            <field name="tmp_group_name" string="Group Name"/>
+                                            <field name="tmp_group_short_code" string="Short Code"/>
+                                            <field name="selected_group_id" invisible="1"/>
+                                        </group>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <group>
+                                            <field name="tmp_group_status" string="Status" widget="radio" options="{'horizontal': true}"/>
+                                        </group>
+                                    </div>
+                                </div>
+                                <div class="text-center my-2">
+                                    <button name="action_add_group" type="object" string="Save" class="btn btn-primary mx-1"/>
+                                    <button name="action_cancel_group" type="object" string="Cancel" class="btn btn-secondary mx-1"/>
+                                </div>
+
+                                <div class="my-3">
+                                    <group>
+                                        <field name="group_filter" string="Filter Records" widget="radio" options="{'horizontal': true}"/>
+                                    </group>
+                                </div>
+
+                                <separator string="Group Records"/>
+                                <field name="group_ids" readonly="1" nolabel="1">
+                                    <list create="false" edit="false" delete="false">
+                                        <field name="status" string="Status"/>
+                                        <field name="code" string="Group Code"/>
+                                        <field name="name" string="Group Name"/>
+                                        <field name="short_code" string="Short Code"/>
+                                        <button name="action_select_for_edit" type="object" string="EDIT" class="btn btn-link"/>
+                                        <button name="action_delete_record" type="object" string="DELETE" class="btn btn-link text-danger" confirm="Are you sure you want to delete this group?"/>
+                                    </list>
+                                </field>
+                            </div>
+                        </page>
+
+                        <!-- Tab 3: Sub Group -->
+                        <page string="Sub Group">
+                            <div class="p-3">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <group>
+                                            <field name="tmp_subgroup_code" string="SubGroup Code"/>
+                                            <field name="tmp_subgroup_name" string="SubGroup Name"/>
+                                            <field name="tmp_subgroup_group_id" string="Group Name" options="{'no_create': True}"/>
+                                            <field name="tmp_subgroup_short_code" string="Short Code"/>
+                                            <field name="selected_subgroup_id" invisible="1"/>
+                                        </group>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <group>
+                                            <field name="tmp_subgroup_status" string="Status" widget="radio" options="{'horizontal': true}"/>
+                                        </group>
+                                    </div>
+                                </div>
+                                <div class="text-center my-2">
+                                    <button name="action_add_subgroup" type="object" string="Save" class="btn btn-primary mx-1"/>
+                                    <button name="action_cancel_subgroup" type="object" string="Cancel" class="btn btn-secondary mx-1"/>
+                                </div>
+
+                                <div class="my-3">
+                                    <group>
+                                        <field name="subgroup_filter" string="Filter Records" widget="radio" options="{'horizontal': true}"/>
+                                    </group>
+                                </div>
+
+                                <separator string="SubGroup Records"/>
+                                <field name="subgroup_ids" readonly="1" nolabel="1">
+                                    <list create="false" edit="false" delete="false">
+                                        <field name="status" string="Status"/>
+                                        <field name="code" string="SubGroup Code"/>
+                                        <field name="name" string="SubGroup Name"/>
+                                        <field name="group_id" string="Group Name"/>
+                                        <field name="short_code" string="Short Code"/>
+                                        <button name="action_select_for_edit" type="object" string="EDIT" class="btn btn-link"/>
+                                        <button name="action_delete_record" type="object" string="DELETE" class="btn btn-link text-danger" confirm="Are you sure you want to delete this subgroup?"/>
+                                    </list>
+                                </field>
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <!-- Default Config Record Initialization -->
+    <data noupdate="1">
+        <record id="default_casting_supplier_config" model="casting.supplier.config">
+            <field name="type_filter">active</field>
+            <field name="group_filter">active</field>
+            <field name="subgroup_filter">active</field>
+        </record>
+    </data>
+
+    <!-- Window Action -->
+    <record id="action_casting_supplier_config" model="ir.actions.act_window">
+        <field name="name">Type Group and Subgroup Master</field>
+        <field name="res_model">casting.supplier.config</field>
+        <field name="view_mode">form</field>
+        <field name="res_id" ref="casting_management.default_casting_supplier_config"/>
+        <field name="target">current</field>
+    </record>
+    <!-- Supplier Type Views -->
+    <record id="view_casting_supplier_type_tree" model="ir.ui.view">
+        <field name="name">casting.supplier.type.list</field>
+        <field name="model">casting.supplier.type</field>
+        <field name="arch" type="xml">
+            <list string="Supplier Types">
+                <field name="code" string="Type Code"/>
+                <field name="name" string="Type Name"/>
+                <field name="short_code" string="Short Code"/>
+                <field name="status" string="Status"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_casting_supplier_type_form" model="ir.ui.view">
+        <field name="name">casting.supplier.type.form</field>
+        <field name="model">casting.supplier.type</field>
+        <field name="arch" type="xml">
+            <form string="Supplier Type">
+                <sheet>
+                    <group>
+                        <field name="code" string="Type Code" required="1"/>
+                        <field name="name" string="Type Name" required="1"/>
+                        <field name="short_code" string="Short Code"/>
+                        <field name="status" string="Status" widget="radio" options="{'horizontal': true}"/>
+                    </group>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <!-- Supplier Group Views -->
+    <record id="view_casting_supplier_group_tree" model="ir.ui.view">
+        <field name="name">casting.supplier.group.list</field>
+        <field name="model">casting.supplier.group</field>
+        <field name="arch" type="xml">
+            <list string="Supplier Groups">
+                <field name="code" string="Group Code"/>
+                <field name="name" string="Group Name"/>
+                <field name="short_code" string="Short Code"/>
+                <field name="status" string="Status"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_casting_supplier_group_form" model="ir.ui.view">
+        <field name="name">casting.supplier.group.form</field>
+        <field name="model">casting.supplier.group</field>
+        <field name="arch" type="xml">
+            <form string="Supplier Group">
+                <sheet>
+                    <group>
+                        <field name="code" string="Group Code" required="1"/>
+                        <field name="name" string="Group Name" required="1"/>
+                        <field name="short_code" string="Short Code"/>
+                        <field name="status" string="Status" widget="radio" options="{'horizontal': true}"/>
+                    </group>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <!-- Supplier Subgroup Views -->
+    <record id="view_casting_supplier_subgroup_tree" model="ir.ui.view">
+        <field name="name">casting.supplier.subgroup.list</field>
+        <field name="model">casting.supplier.subgroup</field>
+        <field name="arch" type="xml">
+            <list string="Supplier Subgroups">
+                <field name="code" string="SubGroup Code"/>
+                <field name="name" string="SubGroup Name"/>
+                <field name="group_id" string="Group Name"/>
+                <field name="short_code" string="Short Code"/>
+                <field name="status" string="Status"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_casting_supplier_subgroup_form" model="ir.ui.view">
+        <field name="name">casting.supplier.subgroup.form</field>
+        <field name="model">casting.supplier.subgroup</field>
+        <field name="arch" type="xml">
+            <form string="Supplier Subgroup">
+                <sheet>
+                    <group>
+                        <field name="code" string="SubGroup Code" required="1"/>
+                        <field name="name" string="SubGroup Name" required="1"/>
+                        <field name="group_id" string="Group Name" required="1" options="{'no_create': True}"/>
+                        <field name="short_code" string="Short Code"/>
+                        <field name="status" string="Status" widget="radio" options="{'horizontal': true}"/>
+                    </group>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+</odoo>

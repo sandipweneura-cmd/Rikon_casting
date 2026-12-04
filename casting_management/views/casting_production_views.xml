@@ -1,0 +1,2239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Casting Production Entry Views -->
+    <record id="view_casting_production_entry_list" model="ir.ui.view">
+        <field name="name">casting.production.entry.list</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <list string="Production Entries">
+                <field name="name" string="Entry No"/>
+                <field name="date" string="Start Date"/>
+                <field name="casting_id" string="Casting Name"/>
+                <field name="metal_grade_id" string="Metal Grade"/>
+                <field name="qty" string="Qty"/>
+                <field name="prev_process" string="Prev Process"/>
+                <field name="next_process" string="Next Process"/>
+                <field name="state" string="Status"
+                    decoration-success="state == 'registered'"
+                    decoration-muted="state == 'draft'"
+                    widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+
+    <!-- Molding Rejection Entry List View -->
+    <record id="view_molding_rejection_entry_list" model="ir.ui.view">
+        <field name="name">molding.rejection.entry.list</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <list string="Molding Rejection Entries">
+                <field name="name" string="Entry No"/>
+                <field name="date" string="Rejection Date"/>
+                <field name="casting_id" string="Casting Name"/>
+                <field name="casting_code_id" string="Casting Code"/>
+                <field name="pattern_id" string="Pattern"/>
+                <field name="qty" string="Total Rej Qty"/>
+                <field name="rejection_reason" string="Reason"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- CED Coating Report List View -->
+    <record id="view_casting_production_ced_coating_report_list" model="ir.ui.view">
+        <field name="name">casting.production.entry.ced.coating.report.list</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <list string="CED Coating Report" create="false" edit="false" delete="false">
+                <field name="sequence_display" string="Sr No"/>
+                <field name="casting_id" string="Casting Name"/>
+                <field name="metal_grade_id" string="Metal Name"/>
+                <field name="date" string="Process Start Date"/>
+                <field name="employee_id" string="Contractor/Emp Name"/>
+                <field name="heat_no_display" string="Heat No"/>
+                <field name="qty" string="Qty" sum="Total Qty"/>
+                <field name="pre_ced_weight" string="Pre CED Wt" sum="Total Pre CED Wt"/>
+                <field name="ced_weight" string="CED Wt" sum="Total CED Wt"/>
+                <field name="next_process" string="Next Process"/>
+                <field name="process_loss" string="Process Loss" sum="Total Process Loss"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Fettling Report List View -->
+    <record id="view_casting_production_fettling_report_list" model="ir.ui.view">
+        <field name="name">casting.production.entry.fettling.report.list</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <list string="Fettling Report" create="false" edit="false" delete="false">
+                <field name="sequence_display" string="Sr No"/>
+                <field name="casting_id" string="Casting Name"/>
+                <field name="metal_grade_id" string="Metal Name"/>
+                <field name="date" string="Process Start Date"/>
+                <field name="employee_id" string="Contractor/Emp Name"/>
+                <field name="heat_no_display" string="Heat No"/>
+                <field name="qty" string="Qty" sum="Total Qty"/>
+                <field name="pre_fet_weight" string="Pre FET Wt" sum="Total Pre FET Wt"/>
+                <field name="fet_weight" string="FET Wt" sum="Total FET Wt"/>
+                <field name="next_process" string="Next Process"/>
+                <field name="fet_process_loss" string="Process Loss" sum="Total Process Loss"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Finish Goods Report List View -->
+    <record id="view_casting_production_finish_goods_report_list" model="ir.ui.view">
+        <field name="name">casting.production.entry.finish.goods.report.list</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <list string="Finish Goods Report" create="false" edit="false" delete="false">
+                <field name="sequence_display" string="Sr No"/>
+                <field name="casting_id" string="Casting Name"/>
+                <field name="metal_grade_id" string="Metal Name"/>
+                <field name="date" string="Process Start Date"/>
+                <field name="employee_id" string="Contractor/Emp Name"/>
+                <field name="heat_no_display" string="Heat No"/>
+                <field name="qty" string="Qty" sum="Total Qty"/>
+                <field name="pre_fg_weight" string="Pre FG Wt" sum="Total Pre FG Wt"/>
+                <field name="fg_weight" string="FG Wt" sum="Total FG Wt"/>
+                <field name="next_process" string="Next Process"/>
+                <field name="fg_process_loss" string="Process Loss" sum="Total Process Loss"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- First Stage Inspection Report List View -->
+    <record id="view_casting_production_fsi_report_list" model="ir.ui.view">
+        <field name="name">casting.production.entry.fsi.report.list</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <list string="First Stage Inspection Report" create="false" edit="false" delete="false">
+                <field name="sequence_display" string="Sr No"/>
+                <field name="casting_id" string="Casting Name"/>
+                <field name="metal_grade_id" string="Metal Name"/>
+                <field name="date" string="Process Start Date"/>
+                <field name="employee_id" string="Contractor/Emp Name"/>
+                <field name="heat_no_display" string="Heat No"/>
+                <field name="qty" string="Qty" sum="Total Qty"/>
+                <field name="pre_fsi_weight" string="Pre FSI Wt" sum="Total Pre FSI Wt"/>
+                <field name="fsi_weight" string="FSI Wt" sum="Total FSI Wt"/>
+                <field name="next_process" string="Next Process"/>
+                <field name="fsi_process_loss" string="Process Loss" sum="Total Process Loss"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Galvanize Report List View -->
+    <record id="view_casting_production_galvanize_report_list" model="ir.ui.view">
+        <field name="name">casting.production.entry.galvanize.report.list</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <list string="Galvanize Report" create="false" edit="false" delete="false">
+                <field name="sequence_display" string="Sr No"/>
+                <field name="casting_id" string="Casting Name"/>
+                <field name="metal_grade_id" string="Metal Name"/>
+                <field name="date" string="Process Start Date"/>
+                <field name="employee_id" string="Contractor/Emp Name"/>
+                <field name="heat_no_display" string="Heat No"/>
+                <field name="qty" string="Qty" sum="Total Qty"/>
+                <field name="pre_galv_weight" string="Pre GALV. Wt" sum="Total Pre GALV. Wt"/>
+                <field name="galv_weight" string="GALV. Wt" sum="Total GALV. Wt"/>
+                <field name="next_process" string="Next Process"/>
+                <field name="galv_process_loss" string="Process Loss" sum="Total Process Loss"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Grinder Report List View -->
+    <record id="view_casting_production_grinder_report_list" model="ir.ui.view">
+        <field name="name">casting.production.entry.grinder.report.list</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <list string="Grinder Report" create="false" edit="false" delete="false">
+                <field name="sequence_display" string="Sr No"/>
+                <field name="casting_id" string="Casting Name"/>
+                <field name="metal_grade_id" string="Metal Name"/>
+                <field name="date" string="Process Start Date"/>
+                <field name="employee_id" string="Contractor/Emp Name"/>
+                <field name="heat_no_display" string="Heat No"/>
+                <field name="qty" string="Qty" sum="Total Qty"/>
+                <field name="pre_gr_weight" string="Pre GR Wt" sum="Total Pre GR Wt"/>
+                <field name="gr_weight" string="GR Wt" sum="Total GR Wt"/>
+                <field name="next_process" string="Next Process"/>
+                <field name="gr_process_loss" string="Process Loss" sum="Total Process Loss"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Heat Treatment Report List View -->
+    <record id="view_casting_production_heat_treatment_report_list" model="ir.ui.view">
+        <field name="name">casting.production.entry.heat.treatment.report.list</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <list string="Heat Treatment Report" create="false" edit="false" delete="false">
+                <field name="sequence_display" string="Sr No"/>
+                <field name="casting_id" string="Casting Name"/>
+                <field name="metal_grade_id" string="Metal Name"/>
+                <field name="date" string="Process Start Date"/>
+                <field name="employee_id" string="Contractor/Emp Name"/>
+                <field name="heat_no_display" string="Heat No"/>
+                <field name="qty" string="Qty" sum="Total Qty"/>
+                <field name="pre_ht2_weight" string="Pre HT2 Wt" sum="Total Pre HT2 Wt"/>
+                <field name="ht2_weight" string="HT2 Wt" sum="Total HT2 Wt"/>
+                <field name="next_process" string="Next Process"/>
+                <field name="ht2_process_loss" string="Process Loss" sum="Total Process Loss"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Itemwise Production Report List View -->
+    <record id="view_casting_production_itemwise_report_list" model="ir.ui.view">
+        <field name="name">casting.production.entry.itemwise.report.list</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <list string="Itemwise Production Report" create="false" edit="false" delete="false">
+                <field name="sequence_display" string="Sr No"/>
+                <field name="casting_id" string="Casting Name"/>
+                <field name="casting_code_id" string="Casting Code"/>
+                <field name="metal_grade_id" string="Metal Name"/>
+                <field name="production_qty" string="Production Qty" sum="Total Production Qty"/>
+                <field name="per_pc_weight" string="Per Pc Weight"/>
+                <field name="production_weight" string="Production Weight" sum="Total Production Weight"/>
+                <field name="rej_qty" string="Rej Qty" sum="Total Rej Qty"/>
+                <field name="weight" string="Weight"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Knockout Report List View -->
+    <record id="view_casting_production_knockout_report_list" model="ir.ui.view">
+        <field name="name">casting.production.entry.knockout.report.list</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <list string="Knockout Report" create="false" edit="false" delete="false">
+                <field name="sequence_display" string="Sr No"/>
+                <field name="casting_id" string="Casting Name"/>
+                <field name="metal_grade_id" string="Metal Name"/>
+                <field name="date" string="Process Start Date"/>
+                <field name="employee_id" string="Contractor/Emp Name"/>
+                <field name="heat_no_display" string="Heat No"/>
+                <field name="qty" string="Qty" sum="Total Qty"/>
+                <field name="pre_ko_weight" string="Pre KO Wt" sum="Total Pre KO Wt"/>
+                <field name="ko_weight" string="KO Wt" sum="Total KO Wt"/>
+                <field name="next_process" string="Next Process"/>
+                <field name="ko_process_loss" string="Process Loss" sum="Total Process Loss"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Machining Report List View -->
+    <record id="view_casting_production_machining_report_list" model="ir.ui.view">
+        <field name="name">casting.production.entry.machining.report.list</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <list string="Machining Report" create="false" edit="false" delete="false">
+                <field name="sequence_display" string="Sr No"/>
+                <field name="casting_id" string="Casting Name"/>
+                <field name="metal_grade_id" string="Metal Name"/>
+                <field name="date" string="Process Start Date"/>
+                <field name="employee_id" string="Contractor/Emp Name"/>
+                <field name="heat_no_display" string="Heat No"/>
+                <field name="qty" string="Qty" sum="Total Qty"/>
+                <field name="pre_mc_weight" string="Pre M/C Wt" sum="Total Pre M/C Wt"/>
+                <field name="mc_weight" string="M/C Wt" sum="Total M/C Wt"/>
+                <field name="next_process" string="Next Process"/>
+                <field name="mc_process_loss" string="Process Loss" sum="Total Process Loss"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Mechanical Analysis Report List View -->
+    <record id="view_casting_production_mechanical_analysis_report_list" model="ir.ui.view">
+        <field name="name">casting.production.entry.mechanical.analysis.report.list</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <list string="Mechanical Analysis Report" create="false" edit="false" delete="false">
+                <field name="sequence_display" string="Sr No"/>
+                <field name="heat_no_display" string="Heat No"/>
+                <field name="metal_grade_id" string="Metal Name"/>
+                <field name="hardness" string="Hardness (BHN)"/>
+                <field name="uts" string="UTS (N/MM2)"/>
+                <field name="elongation" string="Elongation %"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Micro Structure Analysis Report List View -->
+    <record id="view_casting_production_micro_structure_report_list" model="ir.ui.view">
+        <field name="name">casting.production.entry.micro.structure.report.list</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <list string="Micro Structure Analysis Report" create="false" edit="false" delete="false">
+                <field name="sequence_display" string="Sr No"/>
+                <field name="heat_no_display" string="Heat No"/>
+                <field name="metal_grade_id" string="Metal Name"/>
+                <field name="pearlite" string="Pearlite %"/>
+                <field name="ferrite" string="Ferrite %"/>
+                <field name="nodule_count" string="Nodule Count"/>
+                <field name="graphite_type_a" string="Graphite Type A"/>
+                <field name="nodularity" string="Nodularity %"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- OEE Report List View -->
+    <record id="view_casting_production_oee_report_list" model="ir.ui.view">
+        <field name="name">casting.production.entry.oee.report.list</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <list string="OEE Report" create="false" edit="false" delete="false">
+                <field name="sequence_display" string="Sr. No."/>
+                <field name="date" string="Date"/>
+                <field name="shift_id" string="Shift"/>
+                <field name="machine_id" string="M/C No."/>
+                <field name="operator_name" string="Operator Name"/>
+                <field name="casting_id" string="Casting Name"/>
+                <field name="stage" string="Process Name"/>
+                <field name="cycle_time_sec" string="Cycle Time (In Sec)"/>
+                <field name="load_unload_time_sec" string="Load-Unload Time (In Sec)"/>
+                <field name="total_cycle_time_min" string="Total Cycle Time (In Min)" sum="Total Cycle Time (In Min)"/>
+                <field name="total_load_unload_time_min" string="Total Load-Unload Time (In Min)" sum="Total Load-Unload Time (In Min)"/>
+                <field name="setup_time_min" string="Setup Time (In Min)" sum="Total Setup Time (In Min)"/>
+                <field name="qty" string="Total Production (In No's)" sum="Total Production"/>
+                <field name="rej_qty" string="Rej Qty" sum="Total Rej Qty"/>
+                <field name="breakdown_min" string="Break Down (In Min)" sum="Total Break Down (In Min)"/>
+                <field name="misc_time_min" string="Misc. Time (In Min)" sum="Total Misc. Time (In Min)"/>
+                <field name="reason" string="Reason"/>
+                <field name="planned_production_time_min" string="Planned Production Time (In Min)" sum="Total Planned Production Time"/>
+                <field name="run_time_min" string="Run Time (In Min)" sum="Total Run Time"/>
+                <field name="ok_qty" string="Ok Qty" sum="Total OK Qty"/>
+                <field name="availability" string="Availability"/>
+                <field name="performance" string="Performance"/>
+                <field name="quality_rate" string="Quality Rate"/>
+                <field name="oee" string="OEE"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Oil Deeping Report List View -->
+    <record id="view_casting_production_oil_deeping_report_list" model="ir.ui.view">
+        <field name="name">casting.production.entry.oil.deeping.report.list</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <list string="Oil Deeping Report" create="false" edit="false" delete="false">
+                <field name="sequence_display" string="Sr No"/>
+                <field name="casting_id" string="Casting Name"/>
+                <field name="metal_grade_id" string="Metal Name"/>
+                <field name="date" string="Process Start Date"/>
+                <field name="employee_id" string="Contractor/Emp Name"/>
+                <field name="heat_no_display" string="Heat No"/>
+                <field name="qty" string="Qty" sum="Total Qty"/>
+                <field name="pre_od_weight" string="Pre OD Wt" sum="Total Pre OD Wt"/>
+                <field name="od_weight" string="OD Wt" sum="Total OD Wt"/>
+                <field name="next_process" string="Next Process"/>
+                <field name="od_process_loss" string="Process Loss" sum="Total Process Loss"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Painting Report List View -->
+    <record id="view_casting_production_painting_report_list" model="ir.ui.view">
+        <field name="name">casting.production.entry.painting.report.list</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <list string="Painting Report" create="false" edit="false" delete="false">
+                <field name="sequence_display" string="Sr No"/>
+                <field name="casting_id" string="Casting Name"/>
+                <field name="metal_grade_id" string="Metal Name"/>
+                <field name="date" string="Process Start Date"/>
+                <field name="employee_id" string="Contractor/Emp Name"/>
+                <field name="heat_no_display" string="Heat No"/>
+                <field name="qty" string="Qty" sum="Total Qty"/>
+                <field name="pre_paint_weight" string="Pre PAINT Wt" sum="Total Pre PAINT Wt"/>
+                <field name="paint_weight" string="PAINT Wt" sum="Total PAINT Wt"/>
+                <field name="next_process" string="Next Process"/>
+                <field name="paint_process_loss" string="Process Loss" sum="Total Process Loss"/>
+            </list>
+        </field>
+    </record>
+
+
+
+
+
+    <record id="view_core_rejection_entry_list" model="ir.ui.view">
+        <field name="name">core.rejection.entry.list</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <list string="Core Rejection Entries">
+                <field name="name" string="Entry No"/>
+                <field name="date" string="Rejection Date"/>
+                <field name="casting_id" string="Casting Name"/>
+                <field name="casting_code_id" string="Casting Code"/>
+                <field name="pattern_id" string="Pattern"/>
+                <field name="corebox_id" string="CoreBox Name"/>
+                <field name="qty" string="Total Rej Qty"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_casting_production_entry_form" model="ir.ui.view">
+        <field name="name">casting.production.entry.form</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <form string="Production Entry">
+                <header>
+                    <button name="action_register_entry" string="SAVE" type="object" class="oe_highlight" invisible="state == 'registered'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,registered"/>
+                </header>
+                <sheet>
+                    <field name="stage" invisible="1"/>
+                    <div class="oe_title">
+                        <span class="o_form_label">Entry No</span>
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+
+
+                    <!-- Notebook for Tabs -->
+                    <notebook>
+                        <!-- Tab 1: Process Perform -->
+                        <page string="Process Perform" name="process_perform">
+                            <group>
+                                <group>
+                                    <field name="casting_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="metal_grade_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="weight"/>
+                                </group>
+                                <group>
+                                    <field name="casting_code_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="prev_process"/>
+                                    <field name="qty"/>
+                                    <field name="available_stock_display"/>
+                                    <button name="action_open_heatwise_wizard" string="Heatwise Entry" type="object" class="btn-secondary"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <!-- Tab 2: Item Details -->
+                        <page string="Item Details" name="item_details">
+                            <field name="item_line_ids" nolabel="1">
+                                <list editable="bottom">
+                                    <field name="item_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="item_code_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="available_stock" string="Available Stock"/>
+                                    <field name="qty" string="Qty"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <!-- Tab 3: Time Details -->
+                        <page string="Time Details" name="time_details">
+                            <group>
+                                <group>
+                                    <field name="shift_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="date"/>
+                                    <field name="end_date"/>
+                                </group>
+                                <group>
+                                    <field name="start_time"/>
+                                    <field name="end_time"/>
+                                    <field name="time_duration"/>
+                                </group>
+                            </group>
+                            
+                            <group string="Load/Unload (Per Casting)">
+                                <group>
+                                    <field name="ideal_time"/>
+                                    <field name="act_time"/>
+                                    <field name="time_diff" style="color: red; font-weight: bold;"/>
+                                </group>
+                                <group>
+                                    <field name="casting_should_be_produced"/>
+                                    <field name="actual_production"/>
+                                    <field name="difference"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+
+                    <!-- Bottom Panel (Other Detail) -->
+                    <group string="Other Detail">
+                        <group>
+                            <field name="machine_id" options="{'no_create': True, 'no_open': True}"/>
+                        </group>
+                        <group>
+                            <field name="department_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="employee_id" options="{'no_create': True, 'no_open': True}"
+                                   domain="[('department_id', '=', department_id)]"/>
+                            <field name="remark" placeholder="Enter remarks..."/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_casting_production_entry_search" model="ir.ui.view">
+        <field name="name">casting.production.entry.search</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <search string="Search Production Entries">
+                <field name="name" string="Entry No"/>
+                <field name="casting_id"/>
+                <field name="shift_id"/>
+                <field name="department_id" string="Department"/>
+                <field name="employee_id"/>
+                <group>
+                    <filter string="Casting Name" name="group_by_casting" context="{'group_by': 'casting_id'}"/>
+                    <filter string="Shift" name="group_by_shift" context="{'group_by': 'shift_id'}"/>
+                    <filter string="Department" name="group_by_department" context="{'group_by': 'department_id'}"/>
+                    <filter string="Contractor/Emp" name="group_by_employee" context="{'group_by': 'employee_id'}"/>
+                    <filter string="Date" name="group_by_date" context="{'group_by': 'date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Wizard View -->
+    <record id="view_casting_production_process_heatwise_wizard_form" model="ir.ui.view">
+        <field name="name">casting.production.process.heatwise.wizard.form</field>
+        <field name="model">casting.production.process.heatwise.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Heatwise Entry">
+                <sheet>
+                    <field name="line_ids" nolabel="1">
+                        <list editable="bottom" create="false" delete="false">
+                            <field name="heat_no_id" string="Heat No" readonly="1"/>
+                            <field name="process_name" string="Stock In Process" readonly="1"/>
+                            <field name="metal_name" string="Metal Name" readonly="1"/>
+                            <field name="batch_stock" string="Batch Stock" readonly="1"/>
+                            <field name="transfer_qty" string="Transfer Qty"/>
+                        </list>
+                    </field>
+                </sheet>
+                <footer>
+                    <button name="action_apply" string="Apply" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- ==================== CASTING CORE PRODUCTION VIEWS ==================== -->
+
+    <record id="view_casting_core_production_list" model="ir.ui.view">
+        <field name="name">casting.core.production.list</field>
+        <field name="model">casting.core.production</field>
+        <field name="arch" type="xml">
+            <list string="Core Production Entries">
+                <field name="name" string="Entry No"/>
+                <field name="date" string="Date"/>
+                <field name="shift_id" string="Shift"/>
+                <field name="casting_id" string="Casting Name"/>
+                <field name="temperature" string="Temp (°C)"/>
+                <field name="corebox_id" string="CoreBox Name"/>
+                <field name="no_of_shots" string="No of Shots"/>
+                <field name="approx_sand_consumed" string="Approx Consumed Sand (kg.)" sum="Total Sand Consumed"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_casting_core_production_line_list" model="ir.ui.view">
+        <field name="name">casting.core.production.line.list</field>
+        <field name="model">casting.core.production.line</field>
+        <field name="arch" type="xml">
+            <list string="Core Production" js_class="casting_core_production_list" create="true" edit="false" delete="false">
+                <field name="production_id" invisible="1"/>
+                <field name="date" string="Date"/>
+                <field name="start_time" string="Start Time"/>
+                <field name="end_time" string="End Time"/>
+                <field name="name" string="Core Name"/>
+                <field name="core_maker_id" string="Core Maker"/>
+                <field name="sand_type_id" string="SandType"/>
+                <field name="ok_qty" string="OK Qty" sum="Total OK Qty"/>
+                <field name="rej_qty" string="Rej Qty" sum="Total Rej Qty"/>
+                <field name="qty" string="Core Qty" sum="Total Core Qty"/>
+                <field name="weight" string="Core Weight"/>
+                <field name="ok_weight" string="Ok Weight" sum="Total Ok Weight"/>
+                <field name="rej_weight" string="Rej Weight" sum="Total Rej Weight"/>
+                <field name="core_production_type" string="Core Production Type"/>
+                <field name="machine_id" string="MachineName"/>
+                <field name="shift_id" string="Shift Name"/>
+                <field name="apx_weight" string="Consumed Sand" sum="Total Consumed Sand"/>
+                <field name="new_sand" string="New Sand Used" sum="Total New Sand Used"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_casting_core_production_form" model="ir.ui.view">
+        <field name="name">casting.core.production.form</field>
+        <field name="model">casting.core.production</field>
+        <field name="arch" type="xml">
+            <form string="Core Production">
+                <header>
+                    <button name="action_save_and_verify" string="SAVE" type="object" class="oe_highlight" invisible="state == 'registered'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,registered"/>
+                </header>
+                <sheet>
+                    <div class="oe_title d-flex align-items-center gap-3 mb-4">
+                        <span class="o_form_label h2 mb-0 text-muted" style="font-weight: 500; font-size: 1.5rem;">Entry No</span>
+                        <h1 class="mb-0 fw-bold">
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+
+
+                    <group col="2">
+
+                        <!-- Left Side : Core Details -->
+                        <group string="Core Details">
+                            <field name="casting_id"
+                                   string="Casting Name"
+                                   options="{'no_create': True, 'no_open': True}"/>
+
+                            <field name="casting_code_id"
+                                   string="Casting Code"
+                                   options="{'no_create': True, 'no_open': True}"/>
+
+                            <field name="pattern_id"
+                                   string="Pattern Code"
+                                   readonly="1"
+                                   force_save="1"
+                                   options="{'no_create': True, 'no_open': True}"/>
+
+                            <field name="date" string="Date"/>
+
+                            <field name="shift_id"
+                                   string="Shift"
+                                   options="{'no_create': True, 'no_open': True}"/>
+
+                            <field name="start_time"
+                                   string="Start Time"
+                                   placeholder="e.g. 11:00 AM"/>
+
+                            <field name="end_time"
+                                   string="End Time"
+                                   placeholder="e.g. 11:00 PM"/>
+
+                            <field name="temperature"
+                                   string="Temperature (°C)"/>
+                        </group>
+
+                        <!-- Right Side : Production Details -->
+                        <group string="Production Details">
+                            <field name="corebox_id"
+                                   string="CoreBox Name"
+                                   domain="[('core_ok', '=', True), ('pattern_id', '=', pattern_id)]"
+                                   options="{'no_create': True, 'no_open': True}"/>
+
+                            <field name="sand_type_id"
+                                   string="Sand Type"
+                                   options="{'no_create': True, 'no_open': True}"/>
+
+                            <field name="no_of_shots"
+                                   string="No of Shots"/>
+
+                            <field name="core_maker_id"
+                                   string="Core Maker"
+                                   domain="[('department_id.name', '=', 'Core Making')]"
+                                   options="{'no_create_edit': True}"/>
+
+                            <field name="core_production_type"
+                                   string="Core Production"
+                                   widget="radio"
+                                   options="{'horizontal': true}"/>
+
+                            <field name="machine_id"
+                                   string="Machine Name"
+                                   invisible="core_production_type != 'auto'"
+                                   options="{'no_create': True, 'no_open': True}"/>
+
+                            <!-- New Sand + Action Buttons (visible when no_of_shots > 0) -->
+                            <field name="total_new_sand"
+                                   string="New Sand (kg.)"
+                                   readonly="1"
+                                   force_save="1"
+                                   invisible="no_of_shots == 0"/>
+                            <field name="is_stock_sufficient" invisible="1"/>
+
+                            <div class="d-flex gap-2" invisible="no_of_shots == 0">
+                                <button name="action_sand_wastage"
+                                        string="Sand Wastage"
+                                        type="object"
+                                        class="btn btn-warning"
+                                        icon="fa-tint"/>
+                                <button name="action_verify_stock"
+                                        string="Verify Stock"
+                                        type="object"
+                                        class="btn btn-success"
+                                        icon="fa-cubes"
+                                        invisible="not is_stock_sufficient"/>
+                                <button name="action_verify_stock"
+                                        string="Verify Stock"
+                                        type="object"
+                                        class="btn btn-danger"
+                                        icon="fa-cubes"
+                                        invisible="is_stock_sufficient"/>
+                            </div>
+
+                        </group>
+
+                    </group>
+                    
+                    <group class="mt-4">
+                        <group>
+                            <field name="approx_sand_consumed" string="Approx Consumed Sand (kg.)" readonly="1" force_save="1"/>
+                        </group>
+                        <group>
+                            <field name="remarks" string="Remarks" placeholder="Enter remarks..."/>
+                        </group>
+                    </group>
+
+  <separator string="Details Lines"/>
+                    <div class="row mt-4">
+                        <div class="col-md-12">
+                                 <field name="line_ids" nolabel="1">
+                                <list editable="bottom" create="false" delete="false">
+                                    <field name="name" string="Core Name" readonly="1" force_save="1"/>
+                                    <field name="cavity" string="Cavity" readonly="1" force_save="1"/>
+                                    <field name="per_casting" string="Core/Casting" readonly="1" force_save="1"/>
+                                    <field name="qty" string="Core Qty" readonly="1" force_save="1"/>
+                                    <field name="weight" string="Weight" readonly="1" force_save="1"/>
+                                    <field name="ok_qty" string="OK Qty"/>
+                                    <field name="ok_weight" string="Ok Wt." readonly="1" force_save="1"/>
+                                    <field name="rej_qty" string="Rej. Qty"/>
+                                    <field name="rej_weight" string="Rej. Wt." readonly="1" force_save="1"/>
+                                    <field name="apx_weight" string="ApxWt" readonly="1" force_save="1"/>
+                                    <field name="new_sand" string="New Sand" readonly="1" force_save="1"/>
+                                </list>
+                            </field>
+
+  </div>
+                    </div>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+
+
+
+
+            </form>
+        </field>
+    </record>
+
+    <record id="view_casting_core_production_search" model="ir.ui.view">
+        <field name="name">casting.core.production.search</field>
+        <field name="model">casting.core.production</field>
+        <field name="arch" type="xml">
+            <search string="Search Core Production Entries">
+                <field name="name" string="Entry No"/>
+                <field name="casting_id" string="Casting"/>
+                <field name="corebox_id" string="CoreBox"/>
+                <group>
+                    <filter string="Casting" name="group_by_casting" context="{'group_by': 'casting_id'}"/>
+                    <filter string="CoreBox" name="group_by_corebox" context="{'group_by': 'corebox_id'}"/>
+                    <filter string="Shift" name="group_by_shift" context="{'group_by': 'shift_id'}"/>
+                    <filter string="Date" name="group_by_date" context="{'group_by': 'date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_casting_core_production_line_search" model="ir.ui.view">
+        <field name="name">casting.core.production.line.search</field>
+        <field name="model">casting.core.production.line</field>
+        <field name="arch" type="xml">
+            <search string="Search Core Production">
+                <field name="name" string="Core Name"/>
+                <field name="production_id" string="Entry No"/>
+                <field name="core_maker_id" string="Core Maker"/>
+                <field name="machine_id" string="Machine"/>
+                <field name="shift_id" string="Shift"/>
+                <field name="sand_type_id" string="Sand Type"/>
+                <group>
+                    <filter string="Date" name="group_by_date" context="{'group_by': 'date'}"/>
+                    <filter string="Core Name" name="group_by_name" context="{'group_by': 'name'}"/>
+                    <filter string="Core Maker" name="group_by_core_maker" context="{'group_by': 'core_maker_id'}"/>
+                    <filter string="Machine" name="group_by_machine" context="{'group_by': 'machine_id'}"/>
+                    <filter string="Shift" name="group_by_shift" context="{'group_by': 'shift_id'}"/>
+                    <filter string="Sand Type" name="group_by_sand_type" context="{'group_by': 'sand_type_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ==================== CASTING MOLDING PRODUCTION VIEWS ==================== -->
+
+    <record id="view_casting_molding_production_list" model="ir.ui.view">
+        <field name="name">casting.molding.production.list</field>
+        <field name="model">casting.molding.production</field>
+        <field name="arch" type="xml">
+            <list string="Molding Entries">
+                <field name="name" string="Entry No"/>
+                <field name="date" string="Date"/>
+                <field name="molder_id" string="Molder"/>
+                <field name="mold_qty" string="MoldQty" sum="Total Mold Qty"/>
+                <field name="ok_qty" string="OKQty" sum="Total OK Qty"/>
+                <field name="rej_qty" string="RejectQty" sum="Total Rej Qty"/>
+                <field name="sand_type_id" string="SandType"/>
+                <field name="moldbox_set_id" string="MoldBox Set"/>
+                <field name="approx_sand_consumed" string="Sand Consumed" sum="Total Approx Consumed Sand"/>
+                <field name="total_new_sand" string="New sand used" sum="Total New Sand Used"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Moldline Wise Production Analysis List View -->
+    <record id="view_casting_molding_production_moldline_wise_list" model="ir.ui.view">
+        <field name="name">casting.molding.production.moldline.wise.list</field>
+        <field name="model">casting.molding.production</field>
+        <field name="arch" type="xml">
+            <list string="Moldline Wise Production Analysis" create="false" edit="false" delete="false">
+                <field name="sequence_display" string="Sr No"/>
+                <field name="mold_line_id" string="MoldLine"/>
+                <field name="ok_qty" string="OK Qty" sum="Total OK Qty"/>
+                <field name="total_ok_weight" string="Total OK Weight" sum="Total OK Weight"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_casting_molding_production_form" model="ir.ui.view">
+        <field name="name">casting.molding.production.form</field>
+        <field name="model">casting.molding.production</field>
+        <field name="arch" type="xml">
+            <form string="Molding Entry">
+                <header>
+                    <button name="action_save_and_verify" string="SAVE" type="object" class="oe_highlight" invisible="state == 'registered'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,registered"/>
+                </header>
+                <sheet>
+                    <div class="oe_title d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <span class="o_form_label h4 mb-0 text-muted" style="font-weight: 500;">Entry No</span>
+                            <h1 class="mb-0 fw-bold"><field name="name" readonly="1"/></h1>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <group>
+                                <field name="date" string="Date"/>
+                                <field name="shift_id" string="Shift" options="{'no_create': True, 'no_open': True}"/>
+                                <field name="mold_qty" string="Mold Qty"/>
+                            </group>
+                        </div>
+                        <div class="col-md-4">
+                            <group>
+                                <field name="molder_id" string="Molder/Contractor"
+                                       domain="[('department_id.name', '=', 'Molding')]"
+                                       options="{'no_create': True, 'no_open': True}"/>
+                                <field name="start_time" string="Start Time"/>
+                                <field name="ok_qty" string="OK Qty"/>
+                            </group>
+                        </div>
+                        <div class="col-md-4">
+                            <group>
+                                <field name="helper_id" string="Helper"
+                                       domain="[('department_id.name', '=', 'Molding')]"
+                                       options="{'no_create': True, 'no_open': True}"/>
+                                <field name="end_time" string="End Time"/>
+                                <label for="rej_qty" string="Rej Qty"/>
+                                <div class="o_row">
+                                    <field name="rej_qty" class="oe_inline"/>
+                                    <button name="action_view_rejection_reasons" string="Reason" type="object" class="oe_link"/>
+                                </div>
+                            </group>
+                        </div>
+                    </div>
+
+                    <notebook class="mt-4">
+                        <page string="Patterns" name="patterns_page">
+                            <notebook>
+                                <page string="Molding" name="molding_subpage">
+                                    <!-- Quick-Add Form -->
+                                    <div class="card p-3 bg-light mb-3">
+                                        <div class="row">
+                                            <div class="col-md-3">
+                                                <group>
+                                                    <field name="temp_casting_id" string="Casting Name" options="{'no_create': True, 'no_open': True}"/>
+                                                </group>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <group>
+                                                    <field name="temp_casting_code_id" string="Casting Code" options="{'no_create': True, 'no_open': True}"/>
+                                                </group>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <group>
+                                                    <field name="temp_pattern_id" string="Pattern Code" options="{'no_create': True, 'no_open': True}"/>
+                                                </group>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <group>
+                                                    <field name="temp_cavity" string="Cavity"/>
+                                                </group>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex justify-content-center gap-2 mt-2">
+                                            <button name="action_add_pattern" string="Add" type="object" class="btn btn-secondary btn-sm"/>
+                                            <button name="action_cancel_pattern" string="Cancel" type="object" class="btn btn-secondary btn-sm"/>
+                                        </div>
+                                    </div>
+
+                                    <!-- Table + Sidebar -->
+                                    <div class="row">
+                                        <div class="col-md-8">
+                                            <field name="line_ids" nolabel="1">
+                                                <list create="false" delete="false" edit="false">
+                                                    <button name="action_edit_line" string="EDIT" type="object" class="btn btn-link p-0 fw-bold text-primary"/>
+                                                    <button name="action_delete_line" string="DELETE" type="object" class="btn btn-link p-0 fw-bold text-danger"/>
+                                                    <field name="pattern_id" string="Pattern"/>
+                                                    <field name="casting_id" string="Castings"/>
+                                                    <field name="cavity" string="Cavity"/>
+                                                    <field name="gross_wt" string="GrossWt"/>
+                                                    <button name="action_show_info" string="" icon="fa-info-circle" type="object" class="btn btn-link p-0"/>
+                                                </list>
+                                            </field>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <group>
+                                                <field name="mold_line_id" string="Mold Line" options="{'no_create': True, 'no_open': True}"/>
+                                                <field name="sand_type_id" string="Sand Type" options="{'no_create': True, 'no_open': True}"/>
+                                                <field name="moldbox_set_id" string="MoldBox Set" options="{'no_create': True, 'no_open': True}"/>
+                                            </group>
+                                        </div>
+                                    </div>
+                                </page>
+                                <page string="Assembled Core" name="assembled_core_subpage">
+                                    <field name="assembled_core_ids" readonly="1" nolabel="1">
+                                        <list>
+                                            <field name="name" string="Core Name"/>
+                                            <field name="pattern_id" string="Pattern"/>
+                                            <field name="weight" string="Weight"/>
+                                        </list>
+                                    </field>
+                                </page>
+                            </notebook>
+                        </page>
+                    </notebook>
+
+                    <!-- Sand consumption & actions row -->
+                    <div class="row mt-4 align-items-center">
+                        <div class="col-md-5">
+                            <div class="d-flex align-items-center gap-2">
+                                <label for="approx_sand_consumed" string="Approx Consumed Sand (kg.)" class="col-form-label" style="white-space: nowrap;"/>
+                                <field name="approx_sand_consumed" class="oe_inline"/>
+                                <button name="action_recalculate_sand" string="" icon="fa-calculator" type="object" class="btn btn-secondary btn-sm"/>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="d-flex align-items-center gap-2">
+                                <label for="total_new_sand" string="New Sand(Kg.)" class="col-form-label" style="white-space: nowrap;"/>
+                                <field name="total_new_sand" class="oe_inline" readonly="1" force_save="1"/>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <field name="is_stock_sufficient" invisible="1"/>
+                            <field name="is_core_stock_sufficient" invisible="1"/>
+                            <field name="is_boq_stock_sufficient" invisible="1"/>
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <button name="action_verify_stock" string="Verify Stock" type="object" class="btn btn-success btn-sm" invisible="not is_stock_sufficient"/>
+                                <button name="action_verify_stock" string="Verify Stock" type="object" class="btn btn-danger btn-sm" invisible="is_stock_sufficient"/>
+                                <span class="text-success fa fa-exclamation-circle fa-2x" title="Stock Verified" invisible="not is_stock_sufficient"/>
+                                <span class="text-danger fa fa-exclamation-circle fa-2x" title="Stock Insufficient" invisible="is_stock_sufficient"/>
+                            </div>
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <button name="action_view_core_details" string="Total Core Consumption" type="object" class="btn btn-success btn-sm" invisible="not is_core_stock_sufficient"/>
+                                <button name="action_view_core_details" string="Total Core Consumption" type="object" class="btn btn-danger btn-sm" invisible="is_core_stock_sufficient"/>
+                                <span class="text-success fa fa-exclamation-circle fa-2x" title="Core Verified" invisible="not is_core_stock_sufficient"/>
+                                <span class="text-danger fa fa-exclamation-circle fa-2x" title="Core Insufficient" invisible="is_core_stock_sufficient"/>
+                            </div>
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <button name="action_verify_boq_stock" string="Verify BOQ Stock" type="object" class="btn btn-success btn-sm" invisible="not is_boq_stock_sufficient"/>
+                                <button name="action_verify_boq_stock" string="Verify BOQ Stock" type="object" class="btn btn-danger btn-sm" invisible="is_boq_stock_sufficient"/>
+                                <span class="text-success fa fa-exclamation-circle fa-2x" title="BOQ Verified" invisible="not is_boq_stock_sufficient"/>
+                                <span class="text-danger fa fa-exclamation-circle fa-2x" title="BOQ Insufficient" invisible="is_boq_stock_sufficient"/>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <!-- Bottom Tables: Other Molded & Pattern Summary -->
+                    <div class="row mt-4">
+                        <div class="col-md-8">
+                            <group string="Other Molded">
+                                <field name="other_molded_ids" nolabel="1" readonly="1">
+                                    <list>
+                                        <field name="name" string="Entry No"/>
+                                        <field name="date" string="Date"/>
+                                        <field name="molder_id" string="Molder"/>
+                                        <field name="sand_type_id" string="Sand Type"/>
+                                        <field name="moldbox_set_id" string="Mold Box"/>
+                                        <field name="ok_qty" string="OK Qty"/>
+                                        <field name="rej_qty" string="Rej Qty"/>
+                                        <field name="mold_qty" string="Total Qty"/>
+                                    </list>
+                                </field>
+                            </group>
+                        </div>
+                        <div class="col-md-4">
+                            <group string="Pattern Summary">
+                                <field name="line_ids" nolabel="1" readonly="1">
+                                    <list>
+                                        <field name="pattern_id" string="Pattern Code"/>
+                                        <field name="cavity" string="Cavity"/>
+                                        <field name="total_cavity" string="Total Cavity"/>
+                                    </list>
+                                </field>
+                            </group>
+                        </div>
+                    </div>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_casting_molding_production_reason_form" model="ir.ui.view">
+        <field name="name">casting.molding.production.reason.form</field>
+        <field name="model">casting.molding.production</field>
+        <field name="arch" type="xml">
+            <form string="Rejection Reason">
+                <sheet>
+                    <group>
+                        <field name="rejection_reason" string="Rejection Reason" placeholder="Enter rejection reason..."/>
+                    </group>
+                    <footer>
+                        <button string="Save" class="btn-primary" special="save"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_casting_molding_production_search" model="ir.ui.view">
+        <field name="name">casting.molding.production.search</field>
+        <field name="model">casting.molding.production</field>
+        <field name="arch" type="xml">
+            <search string="Search Molding Entries">
+                <field name="name" string="Entry No"/>
+                <field name="molder_id" string="Molder"/>
+                <field name="shift_id" string="Shift"/>
+                <field name="sand_type_id" string="Sand Type"/>
+                <field name="moldbox_set_id" string="MoldBox Set"/>
+                <group>
+                    <filter string="Molder" name="group_by_molder" context="{'group_by': 'molder_id'}"/>
+                    <filter string="Shift" name="group_by_shift" context="{'group_by': 'shift_id'}"/>
+                    <filter string="Date" name="group_by_date" context="{'group_by': 'date'}"/>
+                    <filter string="Sand Type" name="group_by_sand_type" context="{'group_by': 'sand_type_id'}"/>
+                    <filter string="MoldBox Set" name="group_by_moldbox_set" context="{'group_by': 'moldbox_set_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Molding Rejection Entry Form View -->
+    <record id="view_molding_rejection_entry_form" model="ir.ui.view">
+        <field name="name">molding.rejection.entry.form</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <form string="Molding Rejection">
+                <header>
+                    <button name="action_register_entry" string="SAVE" type="object" class="oe_highlight" invisible="state == 'registered'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,registered"/>
+                </header>
+                <sheet>
+                    <h3 class="mb-3">Molding Rejection</h3>
+                    
+                    <group string="Filters">
+                        <group col="3">
+                            <field name="casting_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="casting_code_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="pattern_id" options="{'no_create': True, 'no_open': True}"/>
+                        </group>
+                        <div class="d-flex gap-2 mt-2">
+                            <button name="action_register" string="Search" type="object" class="btn btn-primary"/>
+                            <button name="action_clear_filters" string="Clear Filters" type="object" class="btn btn-secondary"/>
+                        </div>
+                    </group>
+
+                    <group string="Rejection">
+                        <group col="3">
+                            <field name="date" string="Rejection Date"/>
+                            <field name="qty" string="Rej Qty"/>
+                            <field name="available_rej_qty" string="Available Rej Qty" readonly="1" force_save="1"/>
+                        </group>
+                        <group>
+                            <div colspan="2" class="text-center mt-3">
+                                <button name="action_view_rejection_reasons" string="Enter Reason" type="object" class="btn btn-link fw-bold text-decoration-underline"/>
+                            </div>
+                        </group>
+                    </group>
+
+                    <h4 class="mt-4 mb-3 text-secondary">Molding Rejection Details</h4>
+                    <field name="molding_production_ids" nolabel="1">
+                        <list editable="bottom" create="true" delete="true" edit="true">
+                            <field name="sequence" string="Sr No" readonly="1"/>
+                            <field name="display_pattern_code" string="Pattern Code" readonly="1"/>
+                            <field name="sand_type_id" string="Sand Type" readonly="1"/>
+                            <field name="date" string="Rejection Date" readonly="1"/>
+                            <field name="rej_qty" string="Rej Qty"/>
+                            <field name="rejection_reason" string="Reason"/>
+                        </list>
+                    </field>
+
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <!-- Core Rejection Entry Form View -->
+    <record id="view_core_rejection_entry_form" model="ir.ui.view">
+        <field name="name">core.rejection.entry.form</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <form string="Core Rejection">
+                <header>
+                    <button name="action_register_entry" string="SAVE" type="object" class="oe_highlight" invisible="state == 'registered'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,registered"/>
+                </header>
+                <sheet>
+                    <h3 class="mb-3">Core Rejection</h3>
+                    
+                    <group string="Filters">
+                        <group col="3">
+                            <field name="casting_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="pattern_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="date" string="Rejection Date"/>
+                            <field name="casting_code_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="corebox_id" options="{'no_create': True, 'no_open': True}"/>
+                        </group>
+                        <div class="d-flex gap-2 mt-2">
+                            <button name="action_register_core_rejection" string="Filter" type="object" class="btn btn-primary"/>
+                            <button name="action_clear_core_filters" string="Clear Filters" type="object" class="btn btn-secondary"/>
+                        </div>
+                    </group>
+
+                    <field name="core_rejection_line_ids" nolabel="1">
+                        <list editable="bottom" create="false" delete="false">
+                            <field name="pattern_id" string="Pattern Code" readonly="1" force_save="1"/>
+                            <field name="corebox_id" string="CoreBoxName" readonly="1" force_save="1"/>
+                            <field name="stock_qty" string="Stock" readonly="1" force_save="1"/>
+                            <field name="rej_qty" string="RejQty"/>
+                            <field name="reason" string="Reason"/>
+                        </list>
+                    </field>
+
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <!-- Molding Rejection Reason Form View -->
+    <record id="view_casting_production_entry_reason_form" model="ir.ui.view">
+        <field name="name">casting.production.entry.reason.form</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <form string="Rejection Reason">
+                <sheet>
+                    <group>
+                        <field name="rejection_reason" string="Rejection Reason" placeholder="Enter rejection reason..."/>
+                    </group>
+                    <footer>
+                        <button string="Save" class="btn-primary" special="save"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+    <!-- Chemical Analysis List View -->
+    <record id="view_chemical_analysis_list" model="ir.ui.view">
+        <field name="name">chemical.analysis.list</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <list string="Chemical Analysis Entries">
+                <field name="name" string="Entry No"/>
+                <field name="date" string="Production Date"/>
+                <field name="heat_no_id" string="Heat No"/>
+                <field name="metal_grade_id" string="Grade"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Chemical Analysis Form View -->
+    <record id="view_chemical_analysis_form" model="ir.ui.view">
+        <field name="name">chemical.analysis.form</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <form string="Chemical Analysis">
+                <header>
+                    <button name="action_register_entry" string="SAVE" type="object" class="oe_highlight" invisible="state == 'registered'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,registered"/>
+                </header>
+                <sheet>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3 class="m-0">Chemical Analysis</h3>
+                    </div>
+                    
+                    <group>
+                        <group>
+                            <field name="from_date" string="From Date"/>
+                            <field name="to_date" string="To Date"/>
+                            <field name="heat_no_id" string="Heat No" options="{'no_create': True, 'no_open': True}"/>
+                        </group>
+                        <group>
+                            <field name="date" string="Production Date" readonly="1" force_save="1"/>
+                            <field name="metal_grade_id" string="Grade" readonly="1" force_save="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Reading" name="reading">
+                            <div class="text-end mb-2">
+                                <button name="action_load_chemical_properties" string="LoadProperties" type="object" class="btn btn-link fw-bold text-decoration-underline"/>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <h5 class="text-center fw-bold">1st Reading Chemical</h5>
+                                    <field name="chemical_reading_1_ids" nolabel="1">
+                                        <list editable="bottom" create="false" delete="false">
+                                            <field name="element_name" string="Chemical" readonly="1" force_save="1"/>
+                                            <field name="min_val" string="Min" readonly="1" force_save="1"/>
+                                            <field name="max_val" string="Max" readonly="1" force_save="1"/>
+                                            <field name="achieved_val" string="Achieved" decoration-danger="is_below_min" decoration-success="is_above_max" decoration-bf="is_below_min or is_above_max"/>
+                                            <field name="status_arrow" string="" readonly="1" force_save="1" decoration-bf="1"/>
+                                            <field name="is_below_min" column_invisible="True"/>
+                                            <field name="is_above_max" column_invisible="True"/>
+                                        </list>
+                                    </field>
+                                </div>
+                                <div class="col-md-4">
+                                    <h5 class="text-center fw-bold">2nd Reading Chemical</h5>
+                                    <field name="chemical_reading_2_ids" nolabel="1">
+                                        <list editable="bottom" create="false" delete="false">
+                                            <field name="element_name" string="Chemical" readonly="1" force_save="1"/>
+                                            <field name="min_val" string="Min" readonly="1" force_save="1"/>
+                                            <field name="max_val" string="Max" readonly="1" force_save="1"/>
+                                            <field name="achieved_val" string="Achieved" decoration-danger="is_below_min" decoration-success="is_above_max" decoration-bf="is_below_min or is_above_max"/>
+                                            <field name="status_arrow" string="" readonly="1" force_save="1" decoration-bf="1"/>
+                                            <field name="is_below_min" column_invisible="True"/>
+                                            <field name="is_above_max" column_invisible="True"/>
+                                        </list>
+                                    </field>
+                                </div>
+                                <div class="col-md-4">
+                                    <h5 class="text-center fw-bold">3rd Reading Chemical</h5>
+                                    <field name="chemical_reading_3_ids" nolabel="1">
+                                        <list editable="bottom" create="false" delete="false">
+                                            <field name="element_name" string="Chemical" readonly="1" force_save="1"/>
+                                            <field name="min_val" string="Min" readonly="1" force_save="1"/>
+                                            <field name="max_val" string="Max" readonly="1" force_save="1"/>
+                                            <field name="achieved_val" string="Achieved" decoration-danger="is_below_min" decoration-success="is_above_max" decoration-bf="is_below_min or is_above_max"/>
+                                            <field name="status_arrow" string="" readonly="1" force_save="1" decoration-bf="1"/>
+                                            <field name="is_below_min" column_invisible="True"/>
+                                            <field name="is_above_max" column_invisible="True"/>
+                                        </list>
+                                    </field>
+                                </div>
+                            </div>
+                        </page>
+                        <page string="🛡️ AI Risk Guard" name="ai_risk_guard">
+                            <div class="mb-3 d-flex justify-content-between align-items-center">
+                                <button name="action_predict_ai_rejection_risk" string="🛡️ Run AI Defect Risk Analysis" type="object" class="btn btn-primary"/>
+                                <div class="d-flex align-items-center">
+                                    <span class="fw-bold me-2">Risk Level:</span>
+                                    <field name="ai_rejection_risk_level" widget="badge" decoration-success="ai_rejection_risk_level == 'low'" decoration-warning="ai_rejection_risk_level == 'medium'" decoration-danger="ai_rejection_risk_level == 'high'"/>
+                                </div>
+                            </div>
+                            <field name="ai_defect_predictions_html" widget="html" nolabel="1"/>
+                        </page>
+
+                        <page string="Ref. Doc" name="ref_doc">
+                            <!-- Empty page for reference document -->
+                        </page>
+                    </notebook>
+
+                    <group class="mt-3">
+                        <field name="remark" string="Remarks" placeholder="Enter remarks..."/>
+                    </group>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+    <!-- Mechanical Analysis List View -->
+    <record id="view_mechanical_analysis_list" model="ir.ui.view">
+        <field name="name">mechanical.analysis.list</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <list string="Mechanical Analysis Entries">
+                <field name="name" string="Entry No"/>
+                <field name="date" string="Production Date"/>
+                <field name="heat_no_id" string="Heat No"/>
+                <field name="metal_grade_id" string="Grade"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Mechanical Analysis Form View -->
+    <record id="view_mechanical_analysis_form" model="ir.ui.view">
+        <field name="name">mechanical.analysis.form</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <form string="Mechanical Analysis">
+                <header>
+                    <button name="action_register_entry" string="SAVE" type="object" class="oe_highlight" invisible="state == 'registered'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,registered"/>
+                </header>
+                <sheet>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3 class="m-0">Mechanical Analysis</h3>
+                    </div>
+                    
+                    <group>
+                        <group>
+                            <field name="from_date" string="From Date"/>
+                            <field name="to_date" string="To Date"/>
+                            <field name="heat_no_id" string="Heat No" options="{'no_create': True, 'no_open': True}"/>
+                        </group>
+                        <group>
+                            <field name="date" string="Production Date" readonly="1" force_save="1"/>
+                            <field name="metal_grade_id" string="Grade" readonly="1" force_save="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Reading" name="reading">
+                            <div class="text-end mb-2">
+                                <button name="action_load_mechanical_properties" string="LoadProperties" type="object" class="btn btn-link fw-bold text-decoration-underline"/>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <h5 class="text-center fw-bold">1st Reading Mechanical</h5>
+                                    <field name="mechanical_reading_1_ids" nolabel="1">
+                                        <list editable="bottom" create="false" delete="false">
+                                            <field name="element_name" string="Mechanical" readonly="1" force_save="1"/>
+                                            <field name="min_val" string="Min" readonly="1" force_save="1"/>
+                                            <field name="max_val" string="Max" readonly="1" force_save="1"/>
+                                            <field name="achieved_val" string="Achieved" decoration-danger="is_below_min" decoration-success="is_above_max" decoration-bf="is_below_min or is_above_max"/>
+                                            <field name="status_arrow" string="" readonly="1" force_save="1" decoration-bf="1"/>
+                                            <field name="is_below_min" column_invisible="True"/>
+                                            <field name="is_above_max" column_invisible="True"/>
+                                        </list>
+                                    </field>
+                                </div>
+                                <div class="col-md-4">
+                                    <h5 class="text-center fw-bold">2nd Reading Mechanical</h5>
+                                    <field name="mechanical_reading_2_ids" nolabel="1">
+                                        <list editable="bottom" create="false" delete="false">
+                                            <field name="element_name" string="Mechanical" readonly="1" force_save="1"/>
+                                            <field name="min_val" string="Min" readonly="1" force_save="1"/>
+                                            <field name="max_val" string="Max" readonly="1" force_save="1"/>
+                                            <field name="achieved_val" string="Achieved" decoration-danger="is_below_min" decoration-success="is_above_max" decoration-bf="is_below_min or is_above_max"/>
+                                            <field name="status_arrow" string="" readonly="1" force_save="1" decoration-bf="1"/>
+                                            <field name="is_below_min" column_invisible="True"/>
+                                            <field name="is_above_max" column_invisible="True"/>
+                                        </list>
+                                    </field>
+                                </div>
+                                <div class="col-md-4">
+                                    <h5 class="text-center fw-bold">3rd Reading Mechanical</h5>
+                                    <field name="mechanical_reading_3_ids" nolabel="1">
+                                        <list editable="bottom" create="false" delete="false">
+                                            <field name="element_name" string="Mechanical" readonly="1" force_save="1"/>
+                                            <field name="min_val" string="Min" readonly="1" force_save="1"/>
+                                            <field name="max_val" string="Max" readonly="1" force_save="1"/>
+                                            <field name="achieved_val" string="Achieved" decoration-danger="is_below_min" decoration-success="is_above_max" decoration-bf="is_below_min or is_above_max"/>
+                                            <field name="status_arrow" string="" readonly="1" force_save="1" decoration-bf="1"/>
+                                            <field name="is_below_min" column_invisible="True"/>
+                                            <field name="is_above_max" column_invisible="True"/>
+                                        </list>
+                                    </field>
+                                </div>
+                            </div>
+                        </page>
+                        <page string="Ref. Doc" name="ref_doc">
+                            <!-- Empty page for reference document -->
+                        </page>
+                    </notebook>
+
+                    <group class="mt-3">
+                        <field name="remark" string="Remarks" placeholder="Enter remarks..."/>
+                    </group>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+    <!-- Micro Analysis List View -->
+    <record id="view_micro_analysis_list" model="ir.ui.view">
+        <field name="name">micro.analysis.list</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <list string="Micro Analysis Entries">
+                <field name="name" string="Entry No"/>
+                <field name="date" string="Production Date"/>
+                <field name="heat_no_id" string="Heat No"/>
+                <field name="metal_grade_id" string="Grade"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Micro Analysis Form View -->
+    <record id="view_micro_analysis_form" model="ir.ui.view">
+        <field name="name">micro.analysis.form</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <form string="Micro Analysis">
+                <header>
+                    <button name="action_register_entry" string="SAVE" type="object" class="oe_highlight" invisible="state == 'registered'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,registered"/>
+                </header>
+                <sheet>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3 class="m-0">Micro Analysis</h3>
+                    </div>
+                    
+                    <group>
+                        <group>
+                            <field name="from_date" string="From Date"/>
+                            <field name="to_date" string="To Date"/>
+                            <field name="heat_no_id" string="Heat No" options="{'no_create': True, 'no_open': True}"/>
+                        </group>
+                        <group>
+                            <field name="date" string="Production Date" readonly="1" force_save="1"/>
+                            <field name="metal_grade_id" string="Grade" readonly="1" force_save="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Reading" name="reading">
+                            <div class="text-end mb-2">
+                                <button name="action_load_micro_properties" string="LoadProperties" type="object" class="btn btn-link fw-bold text-decoration-underline"/>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <h5 class="text-center fw-bold">1st Reading Micro</h5>
+                                    <field name="micro_reading_1_ids" nolabel="1">
+                                        <list editable="bottom" create="false" delete="false">
+                                            <field name="element_name" string="Microstructure" readonly="1" force_save="1"/>
+                                            <field name="min_val" string="Min" readonly="1" force_save="1"/>
+                                            <field name="max_val" string="Max" readonly="1" force_save="1"/>
+                                            <field name="achieved_val" string="Achieved" decoration-danger="is_below_min" decoration-success="is_above_max" decoration-bf="is_below_min or is_above_max"/>
+                                            <field name="status_arrow" string="" readonly="1" force_save="1" decoration-bf="1"/>
+                                            <field name="is_below_min" column_invisible="True"/>
+                                            <field name="is_above_max" column_invisible="True"/>
+                                        </list>
+                                    </field>
+                                </div>
+                                <div class="col-md-4">
+                                    <h5 class="text-center fw-bold">2nd Reading Micro</h5>
+                                    <field name="micro_reading_2_ids" nolabel="1">
+                                        <list editable="bottom" create="false" delete="false">
+                                            <field name="element_name" string="Microstructure" readonly="1" force_save="1"/>
+                                            <field name="min_val" string="Min" readonly="1" force_save="1"/>
+                                            <field name="max_val" string="Max" readonly="1" force_save="1"/>
+                                            <field name="achieved_val" string="Achieved" decoration-danger="is_below_min" decoration-success="is_above_max" decoration-bf="is_below_min or is_above_max"/>
+                                            <field name="status_arrow" string="" readonly="1" force_save="1" decoration-bf="1"/>
+                                            <field name="is_below_min" column_invisible="True"/>
+                                            <field name="is_above_max" column_invisible="True"/>
+                                        </list>
+                                    </field>
+                                </div>
+                                <div class="col-md-4">
+                                    <h5 class="text-center fw-bold">3rd Reading Micro</h5>
+                                    <field name="micro_reading_3_ids" nolabel="1">
+                                        <list editable="bottom" create="false" delete="false">
+                                            <field name="element_name" string="Microstructure" readonly="1" force_save="1"/>
+                                            <field name="min_val" string="Min" readonly="1" force_save="1"/>
+                                            <field name="max_val" string="Max" readonly="1" force_save="1"/>
+                                            <field name="achieved_val" string="Achieved" decoration-danger="is_below_min" decoration-success="is_above_max" decoration-bf="is_below_min or is_above_max"/>
+                                            <field name="status_arrow" string="" readonly="1" force_save="1" decoration-bf="1"/>
+                                            <field name="is_below_min" column_invisible="True"/>
+                                            <field name="is_above_max" column_invisible="True"/>
+                                        </list>
+                                    </field>
+                                </div>
+                            </div>
+                        </page>
+                        <page string="Ref. Doc" name="ref_doc">
+                            <!-- Empty page for reference document -->
+                        </page>
+                    </notebook>
+
+                    <group class="mt-3">
+                        <field name="remark" string="Remarks" placeholder="Enter remarks..."/>
+                    </group>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <!-- Casting Rejection Entry List View -->
+    <record id="view_casting_rejection_entry_list" model="ir.ui.view">
+        <field name="name">casting.rejection.entry.list</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <list string="Casting Rejection Entries">
+                <field name="name" string="Entry No"/>
+                <field name="date" string="Rejection Date"/>
+                <field name="casting_id" string="Casting Name"/>
+                <field name="casting_code_id" string="Casting Code"/>
+                <field name="qty" string="Total Rej Qty"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Casting Rejection Entry Form View -->
+    <record id="view_casting_rejection_entry_form" model="ir.ui.view">
+        <field name="name">casting.rejection.entry.form</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <form string="Rejection Entry">
+                <header>
+                    <button name="action_register_casting_rejection" string="SAVE" type="object" class="oe_highlight" invisible="state == 'registered'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,registered"/>
+                </header>
+                <sheet>
+                    <h3 class="mb-3">Rejection Entry</h3>
+                    
+                    <field name="available_heat_ids" invisible="1"/>
+                    <group string="Filters">
+                        <group>
+                            <field name="casting_id" string="Casting Name" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="filter_heat_no_id" string="Heat No" domain="[('id', 'in', available_heat_ids)]" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="from_date" string="Production Date From"/>
+                        </group>
+                        <group>
+                            <field name="casting_code_id" string="Casting Code" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="filter_process" string="Process Name"/>
+                            <field name="to_date" string="Production Date To"/>
+                        </group>
+                        <group colspan="2">
+                            <div class="d-flex gap-2 justify-content-end">
+                                <button name="action_search_casting_rejection" string="Search" type="object" class="btn btn-primary"/>
+                                <button name="action_clear_casting_filters" string="Clear Filters" type="object" class="btn btn-secondary"/>
+                            </div>
+                        </group>
+                    </group>
+
+                    <div class="mb-3 fs-5">
+                        <strong>Total Stock: <field name="total_stock" readonly="1" force_save="1" class="oe_inline"/></strong>
+                    </div>
+
+                    <group>
+                        <group col="3">
+                            <field name="date" string="Rejection Date"/>
+                        </group>
+                    </group>
+
+                    <field name="casting_rejection_line_ids" nolabel="1">
+                        <list editable="bottom" create="false" delete="false">
+                            <field name="heat_no_id" string="Heat No" readonly="1" force_save="1"/>
+                            <field name="production_date" string="Production Date" readonly="1" force_save="1"/>
+                            <field name="metal_grade_id" string="Metal" readonly="1" force_save="1"/>
+                            <field name="stock_qty" string="Stock in this Grade" readonly="1" force_save="1"/>
+                            <field name="process" string="Process" readonly="1" force_save="1"/>
+                            <field name="rej_qty" string="Poss. Rejection Qty"/>
+                            <field name="reason" string="Reason"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <!-- Upload Spectro Reading Form View -->
+    <record id="view_upload_spectro_reading_form" model="ir.ui.view">
+        <field name="name">casting.production.upload.spectro.reading.form</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <form string="Upload Spectro Reading">
+                <header>
+                    <button name="action_import_spectro_physical" string="Upload" type="object" class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <h3 class="mb-4">Upload Spectro Reading</h3>
+                    <group>
+                        <group>
+                            <field name="spectro_filename" invisible="1"/>
+                            <field name="spectro_file" filename="spectro_filename" string="Upload Spectro Reading"/>
+                            <field name="physical_filename" invisible="1"/>
+                            <field name="physical_file" filename="physical_filename" string="Upload Physical Properties"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="total_records" string="Total Records :" readonly="1"/>
+                            <field name="records_inserted" string="Records Inserted :" readonly="1" class="text-success font-weight-bold"/>
+                            <field name="records_failed" string="Records Failed :" readonly="1" class="text-danger font-weight-bold"/>
+                        </group>
+                        <group>
+                            <field name="upload_log" string="" readonly="1" placeholder="Upload status/log will be shown here..." style="min-height: 120px;"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Upload Spectro Reading List View -->
+    <record id="view_upload_spectro_reading_list" model="ir.ui.view">
+        <field name="name">casting.production.upload.spectro.reading.list</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <list string="Upload Spectro Readings">
+                <field name="name" string="Entry No"/>
+                <field name="date" string="Date"/>
+                <field name="spectro_filename" string="Spectro File"/>
+                <field name="physical_filename" string="Physical File"/>
+                <field name="total_records" string="Total Records"/>
+                <field name="records_inserted" string="Inserted"/>
+                <field name="records_failed" string="Failed"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Power Consumption Entry Form View -->
+    <record id="view_power_consumption_entry_form" model="ir.ui.view">
+        <field name="name">casting.production.power.consumption.form</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <form string="Meter Reading Entry">
+                <header>
+                    <button name="action_register_entry" string="SAVE" type="object" class="oe_highlight" invisible="state == 'registered'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,registered"/>
+                </header>
+                <sheet>
+                    <h3 class="mb-4">Meter Reading Entry</h3>
+                    <group>
+                        <group col="6">
+                            <field name="power_month" string="Month" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="power_year" string="Year" options="{'no_create': True, 'no_open': True}"/>
+                            <button name="action_clear_meter" string="Clear Meter" type="object" class="btn btn-secondary"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="FURNACE METER" name="furnace_meter">
+                            <field name="furnace_line_ids" nolabel="1">
+                                <list editable="bottom" create="false" delete="false">
+                                    <field name="date" string="Days" readonly="1" force_save="1"/>
+                                    <field name="start_unit_kwh" string="StartUnit(KWH)"/>
+                                    <field name="end_unit_kwh" string="EndUnit(KWH)"/>
+                                    <field name="diff_unit_kwh" string="DiffUnit(KWH)" readonly="1" force_save="1"/>
+                                    <field name="starting_kvah" string="Starting KVAH"/>
+                                    <field name="ending_kvah" string="Ending KVAH"/>
+                                    <field name="consumed_kvah" string="Consumed KVAH" readonly="1" force_save="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="AUXILLARY METER" name="auxillary_meter">
+                            <field name="auxillary_line_ids" nolabel="1">
+                                <list editable="bottom" create="false" delete="false">
+                                    <field name="date" string="Days" readonly="1" force_save="1"/>
+                                    <field name="start_unit_kwh" string="StartUnit(KWH)"/>
+                                    <field name="end_unit_kwh" string="EndUnit(KWH)"/>
+                                    <field name="diff_unit_kwh" string="DiffUnit(KWH)" readonly="1" force_save="1"/>
+                                    <field name="starting_kvah" string="Starting KVAH"/>
+                                    <field name="ending_kvah" string="Ending KVAH"/>
+                                    <field name="consumed_kvah" string="Consumed KVAH" readonly="1" force_save="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="VF-1 METER" name="vf1_meter">
+                            <field name="vf1_line_ids" nolabel="1">
+                                <list editable="bottom" create="false" delete="false">
+                                    <field name="date" string="Days" readonly="1" force_save="1"/>
+                                    <field name="start_unit_kwh" string="StartUnit(KWH)"/>
+                                    <field name="end_unit_kwh" string="EndUnit(KWH)"/>
+                                    <field name="diff_unit_kwh" string="DiffUnit(KWH)" readonly="1" force_save="1"/>
+                                    <field name="starting_kvah" string="Starting KVAH"/>
+                                    <field name="ending_kvah" string="Ending KVAH"/>
+                                    <field name="consumed_kvah" string="Consumed KVAH" readonly="1" force_save="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Summary" name="summary">
+                            <group>
+                                <div>
+                                    <table class="table table-bordered text-center col-12">
+                                        <thead>
+                                            <tr>
+                                                <th>Meter</th>
+                                                <th>Consume Unit</th>
+                                                <th>Consumed KVAH</th>
+                                                <th>MultiplicationFactor</th>
+                                                <th>Total Consume Unit</th>
+                                                <th>Unit Cost</th>
+                                                <th>Power Cost</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr style="height: 45px;">
+                                                <td style="vertical-align: middle;"><strong>FURNACE METER</strong></td>
+                                                <td style="vertical-align: middle;"><field name="furnace_consume_unit" readonly="1" force_save="1"/></td>
+                                                <td style="vertical-align: middle;"><field name="furnace_consumed_kvah" readonly="1" force_save="1"/></td>
+                                                <td style="vertical-align: middle;"><field name="furnace_mult_factor"/></td>
+                                                <td style="vertical-align: middle;"><field name="furnace_total_consume" readonly="1" force_save="1"/></td>
+                                                <td style="vertical-align: middle;"><field name="furnace_unit_cost"/></td>
+                                                <td style="vertical-align: middle;"><field name="furnace_power_cost" readonly="1" force_save="1"/></td>
+                                            </tr>
+                                            <tr style="height: 45px;">
+                                                <td style="vertical-align: middle;"><strong>AUXILLARY METER</strong></td>
+                                                <td style="vertical-align: middle;"><field name="auxillary_consume_unit" readonly="1" force_save="1"/></td>
+                                                <td style="vertical-align: middle;"><field name="auxillary_consumed_kvah" readonly="1" force_save="1"/></td>
+                                                <td style="vertical-align: middle;"><field name="auxillary_mult_factor"/></td>
+                                                <td style="vertical-align: middle;"><field name="auxillary_total_consume" readonly="1" force_save="1"/></td>
+                                                <td style="vertical-align: middle;"><field name="auxillary_unit_cost"/></td>
+                                                <td style="vertical-align: middle;"><field name="auxillary_power_cost" readonly="1" force_save="1"/></td>
+                                            </tr>
+                                            <tr style="height: 45px;">
+                                                <td style="vertical-align: middle;"><strong>VF-1 METER</strong></td>
+                                                <td style="vertical-align: middle;"><field name="vf1_consume_unit" readonly="1" force_save="1"/></td>
+                                                <td style="vertical-align: middle;"><field name="vf1_consumed_kvah" readonly="1" force_save="1"/></td>
+                                                <td style="vertical-align: middle;"><field name="vf1_mult_factor"/></td>
+                                                <td style="vertical-align: middle;"><field name="vf1_total_consume" readonly="1" force_save="1"/></td>
+                                                <td style="vertical-align: middle;"><field name="vf1_unit_cost"/></td>
+                                                <td style="vertical-align: middle;"><field name="vf1_power_cost" readonly="1" force_save="1"/></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Power Consumption Entry List View -->
+    <record id="view_power_consumption_entry_list" model="ir.ui.view">
+        <field name="name">casting.production.power.consumption.list</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <list string="Power Consumption Entries">
+                <field name="name" string="Entry No"/>
+                <field name="power_month" string="Month"/>
+                <field name="power_year" string="Year"/>
+                <field name="furnace_power_cost" string="Furnace Cost"/>
+                <field name="auxillary_power_cost" string="Auxillary Cost"/>
+                <field name="vf1_power_cost" string="VF-1 Cost"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Heat Reason Entry Form View -->
+    <record id="view_heat_reason_entry_form" model="ir.ui.view">
+        <field name="name">casting.production.heat.reason.form</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <form string="Heat Reason">
+                <header>
+                    <button name="action_register_entry" string="SAVE" type="object" class="oe_highlight" invisible="state == 'registered'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,registered"/>
+                </header>
+                <sheet>
+                    <h3 class="mb-4">Heat Reason</h3>
+                    <group>
+                        <group col="6">
+                            <field name="heat_reason_month" string="Month" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="heat_reason_year" string="Year" options="{'no_create': True, 'no_open': True}"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Heat Detail" name="heat_detail">
+                            <field name="heat_reason_line_ids" nolabel="1">
+                                <list editable="bottom" create="false" delete="false">
+                                    <field name="date" string="Production Date" readonly="1" force_save="1"/>
+                                    <field name="total_heat" string="Total Heat (Minutes)"/>
+                                    <field name="reason" string="Reason"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Heat Reason Entry List View -->
+    <record id="view_heat_reason_entry_list" model="ir.ui.view">
+        <field name="name">casting.production.heat.reason.list</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <list string="Heat Reasons">
+                <field name="name" string="Entry No"/>
+                <field name="heat_reason_month" string="Month"/>
+                <field name="heat_reason_year" string="Year"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- First Stage Inspection Form View -->
+    <record id="view_first_stage_inspection_entry_form" model="ir.ui.view">
+        <field name="name">casting.production.first.stage.inspection.form</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <form string="First Stage Inspection Entry">
+                <header>
+                    <button name="action_register_entry" string="SAVE" type="object" class="oe_highlight" invisible="state == 'registered'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,registered"/>
+                </header>
+                <sheet>
+                    <h3 class="mb-4">FIRST STAGE INSPECTION</h3>
+                    
+                    <notebook>
+                        <!-- Tab 1: Process Perform -->
+                        <page string="Process Perform" name="process_perform">
+                            <group>
+                                <group>
+                                    <field name="casting_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="metal_grade_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <div class="o_td_label">
+                                        <label for="available_stock_display" string="Available stock"/>
+                                    </div>
+                                    <field name="available_stock_display" nolabel="1" readonly="1" class="font-weight-bold text-success"/>
+                                </group>
+                                <group>
+                                    <field name="casting_code_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="prev_process" readonly="1"/>
+                                </group>
+                            </group>
+                            
+                            <group>
+                                <group col="4">
+                                    <field name="qty" string="Qty"/>
+                                    <field name="rej_qty" string="Rej Qty" readonly="1" force_save="1"/>
+                                </group>
+                            </group>
+
+                            <h4 class="o_horizontal_separator mt-4 mb-3">Rejection Details</h4>
+                            <div class="w-100 table-responsive">
+                                <table class="table table-bordered text-center w-100" style="table-layout: fixed;">
+                                    <thead>
+                                        <tr>
+                                            <th>BC</th>
+                                            <th>BH</th>
+                                            <th>BI</th>
+                                            <th>BM</th>
+                                            <th>CD</th>
+                                            <th>CHEM</th>
+                                            <th>CRK</th>
+                                            <th>CS</th>
+                                            <th>EM</th>
+                                            <th>EXMC</th>
+                                            <th>FD</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><field name="rej_bc" nolabel="1"/></td>
+                                            <td><field name="rej_bh" nolabel="1"/></td>
+                                            <td><field name="rej_bi" nolabel="1"/></td>
+                                            <td><field name="rej_bm" nolabel="1"/></td>
+                                            <td><field name="rej_cd" nolabel="1"/></td>
+                                            <td><field name="rej_chem" nolabel="1"/></td>
+                                            <td><field name="rej_crk" nolabel="1"/></td>
+                                            <td><field name="rej_cs" nolabel="1"/></td>
+                                            <td><field name="rej_em" nolabel="1"/></td>
+                                            <td><field name="rej_exmc" nolabel="1"/></td>
+                                            <td><field name="rej_fd" nolabel="1"/></td>
+                                        </tr>
+                                    </tbody>
+                                    <thead>
+                                        <tr>
+                                            <th>HH</th>
+                                            <th>INC</th>
+                                            <th>KD</th>
+                                            <th>LH</th>
+                                            <th>MB</th>
+                                            <th>ML</th>
+                                            <th>MR</th>
+                                            <th>O/US</th>
+                                            <th>OUT</th>
+                                            <th>SCAR</th>
+                                            <th>SD</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><field name="rej_hh" nolabel="1"/></td>
+                                            <td><field name="rej_inc" nolabel="1"/></td>
+                                            <td><field name="rej_kd" nolabel="1"/></td>
+                                            <td><field name="rej_lh" nolabel="1"/></td>
+                                            <td><field name="rej_mb" nolabel="1"/></td>
+                                            <td><field name="rej_ml" nolabel="1"/></td>
+                                            <td><field name="rej_mr" nolabel="1"/></td>
+                                            <td><field name="rej_ous" nolabel="1"/></td>
+                                            <td><field name="rej_out" nolabel="1"/></td>
+                                            <td><field name="rej_scar" nolabel="1"/></td>
+                                            <td><field name="rej_sd" nolabel="1"/></td>
+                                        </tr>
+                                    </tbody>
+                                    <thead>
+                                        <tr>
+                                            <th>SDC</th>
+                                            <th>SHR</th>
+                                            <th>SLDR</th>
+                                            <th>SP</th>
+                                            <th>SWE</th>
+                                            <th>UCD</th>
+                                            <th>W/OC</th>
+                                            <th colspan="4" style="background-color: #f8f9fa;"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><field name="rej_sdc" nolabel="1"/></td>
+                                            <td><field name="rej_shr" nolabel="1"/></td>
+                                            <td><field name="rej_sldr" nolabel="1"/></td>
+                                            <td><field name="rej_sp" nolabel="1"/></td>
+                                            <td><field name="rej_swe" nolabel="1"/></td>
+                                            <td><field name="rej_ucd" nolabel="1"/></td>
+                                            <td><field name="rej_woc" nolabel="1"/></td>
+                                            <td colspan="4" style="background-color: #f8f9fa;"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </page>
+
+                        <!-- Tab 2: Item Details -->
+                        <page string="Item Details" name="item_details">
+                            <field name="item_line_ids" nolabel="1">
+                                <list editable="bottom">
+                                    <field name="item_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="item_code_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="available_stock" string="Available Stock"/>
+                                    <field name="qty" string="Qty"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <!-- Tab 3: Time Details -->
+                        <page string="Time Details" name="time_details">
+                            <group>
+                                <group>
+                                    <field name="shift_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="date"/>
+                                    <field name="end_date"/>
+                                </group>
+                                <group>
+                                    <field name="start_time"/>
+                                    <field name="end_time"/>
+                                    <field name="time_duration"/>
+                                </group>
+                            </group>
+                            
+                            <group string="Load/Unload (Per Casting)">
+                                <group>
+                                    <field name="ideal_time"/>
+                                    <field name="act_time"/>
+                                    <field name="time_diff" style="color: red; font-weight: bold;"/>
+                                </group>
+                                <group>
+                                    <field name="casting_should_be_produced"/>
+                                    <field name="actual_production"/>
+                                    <field name="difference"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+
+                    <!-- Bottom Panel (Other Detail) -->
+                    <group string="Other Detail">
+                        <group>
+                            <field name="employee_id" string="Contractor/Emp Name" options="{'no_create': True, 'no_open': True}"/>
+                        </group>
+                        <group>
+                            <field name="remark" placeholder="Enter remarks..."/>
+                        </group>
+                    </group>
+                    <footer class="mt-4">
+                        <button string="Save" class="btn btn-primary" special="save"/>
+                        <button string="Close" class="btn btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- First Stage Inspection List View -->
+    <record id="view_first_stage_inspection_entry_list" model="ir.ui.view">
+        <field name="name">casting.production.first.stage.inspection.list</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <list string="First Stage Inspections">
+                <field name="name" string="Entry No"/>
+                <field name="date" string="Date"/>
+                <field name="casting_id" string="Casting"/>
+                <field name="qty" string="Qty"/>
+                <field name="rej_qty" string="Rej Qty"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Second Stage Inspection Form View -->
+    <record id="view_second_stage_inspection_entry_form" model="ir.ui.view">
+        <field name="name">casting.production.second.stage.inspection.form</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <form string="Second Stage Inspection Entry">
+                <header>
+                    <button name="action_register_entry" string="SAVE" type="object" class="oe_highlight" invisible="state == 'registered'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,registered"/>
+                </header>
+                <sheet>
+                    <h3 class="mb-4">SECOND STAGE INSPECTION</h3>
+                    
+                    <notebook>
+                        <!-- Tab 1: Process Perform -->
+                        <page string="Process Perform" name="process_perform">
+                            <group>
+                                <group>
+                                    <field name="casting_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="metal_grade_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <div class="o_td_label">
+                                        <label for="available_stock_display" string="Available stock"/>
+                                    </div>
+                                    <field name="available_stock_display" nolabel="1" readonly="1" class="font-weight-bold text-success"/>
+                                </group>
+                                <group>
+                                    <field name="casting_code_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="prev_process" readonly="1"/>
+                                </group>
+                            </group>
+                            
+                            <group>
+                                <group col="4">
+                                    <field name="qty" string="Qty"/>
+                                    <field name="rej_qty" string="Rej Qty" readonly="1" force_save="1"/>
+                                </group>
+                            </group>
+
+                            <h4 class="o_horizontal_separator mt-4 mb-3">Rejection Details</h4>
+                            <div class="w-100 table-responsive">
+                                <table class="table table-bordered text-center w-100" style="table-layout: fixed;">
+                                    <thead>
+                                        <tr>
+                                            <th>BC</th>
+                                            <th>BH</th>
+                                            <th>BI</th>
+                                            <th>BM</th>
+                                            <th>CD</th>
+                                            <th>CHEM</th>
+                                            <th>CRK</th>
+                                            <th>CS</th>
+                                            <th>EM</th>
+                                            <th>EXMC</th>
+                                            <th>FD</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><field name="rej_bc" nolabel="1"/></td>
+                                            <td><field name="rej_bh" nolabel="1"/></td>
+                                            <td><field name="rej_bi" nolabel="1"/></td>
+                                            <td><field name="rej_bm" nolabel="1"/></td>
+                                            <td><field name="rej_cd" nolabel="1"/></td>
+                                            <td><field name="rej_chem" nolabel="1"/></td>
+                                            <td><field name="rej_crk" nolabel="1"/></td>
+                                            <td><field name="rej_cs" nolabel="1"/></td>
+                                            <td><field name="rej_em" nolabel="1"/></td>
+                                            <td><field name="rej_exmc" nolabel="1"/></td>
+                                            <td><field name="rej_fd" nolabel="1"/></td>
+                                        </tr>
+                                    </tbody>
+                                    <thead>
+                                        <tr>
+                                            <th>HH</th>
+                                            <th>INC</th>
+                                            <th>KD</th>
+                                            <th>LH</th>
+                                            <th>MB</th>
+                                            <th>ML</th>
+                                            <th>MR</th>
+                                            <th>O/US</th>
+                                            <th>OUT</th>
+                                            <th>SCAR</th>
+                                            <th>SD</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><field name="rej_hh" nolabel="1"/></td>
+                                            <td><field name="rej_inc" nolabel="1"/></td>
+                                            <td><field name="rej_kd" nolabel="1"/></td>
+                                            <td><field name="rej_lh" nolabel="1"/></td>
+                                            <td><field name="rej_mb" nolabel="1"/></td>
+                                            <td><field name="rej_ml" nolabel="1"/></td>
+                                            <td><field name="rej_mr" nolabel="1"/></td>
+                                            <td><field name="rej_ous" nolabel="1"/></td>
+                                            <td><field name="rej_out" nolabel="1"/></td>
+                                            <td><field name="rej_scar" nolabel="1"/></td>
+                                            <td><field name="rej_sd" nolabel="1"/></td>
+                                        </tr>
+                                    </tbody>
+                                    <thead>
+                                        <tr>
+                                            <th>SDC</th>
+                                            <th>SHR</th>
+                                            <th>SLDR</th>
+                                            <th>SP</th>
+                                            <th>SWE</th>
+                                            <th>UCD</th>
+                                            <th>W/OC</th>
+                                            <th colspan="4" style="background-color: #f8f9fa;"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><field name="rej_sdc" nolabel="1"/></td>
+                                            <td><field name="rej_shr" nolabel="1"/></td>
+                                            <td><field name="rej_sldr" nolabel="1"/></td>
+                                            <td><field name="rej_sp" nolabel="1"/></td>
+                                            <td><field name="rej_swe" nolabel="1"/></td>
+                                            <td><field name="rej_ucd" nolabel="1"/></td>
+                                            <td><field name="rej_woc" nolabel="1"/></td>
+                                            <td colspan="4" style="background-color: #f8f9fa;"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </page>
+
+                        <!-- Tab 2: Item Details -->
+                        <page string="Item Details" name="item_details">
+                            <field name="item_line_ids" nolabel="1">
+                                <list editable="bottom">
+                                    <field name="item_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="item_code_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="available_stock" string="Available Stock"/>
+                                    <field name="qty" string="Qty"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <!-- Tab 3: Time Details -->
+                        <page string="Time Details" name="time_details">
+                            <group>
+                                <group>
+                                    <field name="shift_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="date"/>
+                                    <field name="end_date"/>
+                                </group>
+                                <group>
+                                    <field name="start_time"/>
+                                    <field name="end_time"/>
+                                    <field name="time_duration"/>
+                                </group>
+                            </group>
+                            
+                            <group string="Load/Unload (Per Casting)">
+                                <group>
+                                    <field name="ideal_time"/>
+                                    <field name="act_time"/>
+                                    <field name="time_diff" style="color: red; font-weight: bold;"/>
+                                </group>
+                                <group>
+                                    <field name="casting_should_be_produced"/>
+                                    <field name="actual_production"/>
+                                    <field name="difference"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+
+                    <!-- Bottom Panel (Other Detail) -->
+                    <group string="Other Detail">
+                        <group>
+                            <field name="employee_id" string="Contractor/Emp Name" options="{'no_create': True, 'no_open': True}"/>
+                        </group>
+                        <group>
+                            <field name="remark" placeholder="Enter remarks..."/>
+                        </group>
+                    </group>
+                    <footer class="mt-4">
+                        <button string="Save" class="btn btn-primary" special="save"/>
+                        <button string="Close" class="btn btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Second Stage Inspection List View -->
+    <record id="view_second_stage_inspection_entry_list" model="ir.ui.view">
+        <field name="name">casting.production.second.stage.inspection.list</field>
+        <field name="model">casting.production.entry</field>
+        <field name="arch" type="xml">
+            <list string="Second Stage Inspections">
+                <field name="name" string="Entry No"/>
+                <field name="date" string="Date"/>
+                <field name="casting_id" string="Casting"/>
+                <field name="qty" string="Qty"/>
+                <field name="rej_qty" string="Rej Qty"/>
+            </list>
+        </field>
+    </record>
+</odoo>
+

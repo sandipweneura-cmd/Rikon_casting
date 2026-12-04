@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Core Master List View -->
+    <record id="view_product_template_core_list" model="ir.ui.view">
+        <field name="name">product.template.core.list</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <list string="Core Master">
+                <field name="name" string="CoreBox Name"/>
+                <field name="casting_code_id"/>
+                <field name="casting_id"/>
+                <field name="pattern_id" string="Pattern Code"/>
+                <field name="sand_type_id" string="Sand Type"/>
+                <field name="no_of_core_box" string="No of Core Box"/>
+                <field name="no_of_cavity_per_box" string="No of Cavity/Box"/>
+                <field name="core_production_type" string="Production Type"/>
+                <field name="active" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Core Master Dedicated Form View -->
+    <record id="view_product_template_core_form" model="ir.ui.view">
+        <field name="name">product.template.core.form</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <form string="Core Master">
+                <sheet>
+                    <field name="core_ok" invisible="1"/>
+                    <field name="purchase_ok" invisible="1"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_core_history_cards" type="object" class="oe_stat_button" icon="fa-history">
+                            <field name="core_history_card_count" widget="statinfo" string="History Cards"/>
+                        </button>
+                    </div>
+                    <h2 class="fw-bold">Core Master</h2>
+                    <notebook>
+                        <page string="Core Details" name="core_details">
+                            <div class="row">
+                                <!-- Left Column -->
+                                <div class="col-md-6">
+                                    <group>
+                                        <field name="name" string="CoreBox Name" required="1"/>
+                                        <field name="casting_code_id" options="{'no_create': True, 'no_open': True}"/>
+                                        <field name="casting_id" options="{'no_create': True, 'no_open': True}"/>
+                                        <field name="pattern_id" string="Pattern Code" options="{'no_create': True, 'no_open': True}"/>
+                                        <field name="sand_type_id" string="Sand Type"/>
+                                        <field name="no_of_core_box" string="No of Core Box"/>
+                                        <field name="no_of_cavity_per_box" string="No of Cavity per Core Box"/>
+                                        <field name="core_production_type" widget="radio" options="{'horizontal': true}"/>
+                                        <field name="machine_name"/>
+                                        <field name="core_box_material"/>
+                                        <label for="core_production_qty" string="Core Production"/>
+                                        <div class="o_row">
+                                            <field name="core_production_qty" class="oe_inline"/>
+                                            <span class="o_form_label oe_inline">Per</span>
+                                            <field name="core_production_hour" class="oe_inline" style="width: 50px;"/>
+                                            <span class="o_form_label oe_inline">Hr</span>
+                                        </div>
+                                    </group>
+                                </div>
+                                <!-- Right Column -->
+                                <div class="col-md-6">
+                                    <group>
+                                        <field name="loose_pcs_per_box"/>
+                                        <field name="core_box_life"/>
+                                        <field name="loose_piece_material"/>
+                                        <field name="loose_piece_type"/>
+                                        <field name="remarks" string="Remarks" style="height: 100px;"/>
+                                    </group>
+                                </div>
+                            </div>
+                            <separator string="Core Details Lines"/>
+                            <field name="core_line_ids" nolabel="1">
+                                <list editable="bottom">
+                                    <field name="name" string="Core Name"/>
+                                    <field name="no_of_core_box" string="No of Core Box"/>
+                                    <field name="per_casting" string="Core per Casting"/>
+                                    <field name="weight" string="Weight of Core"/>
+                                    <field name="no_of_cavity_per_box" string="No of Cavity per Core Box"/>
+                                    <field name="core_value" string="Core Value"/>
+                                    <field name="used_for_production" string="Used For Production"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Ref. Doc" name="core_ref_doc">
+                            <group string="Attach Documents">
+                                <field name="attachment_ids" widget="many2many_binary" string="Upload Files"/>
+                            </group>
+                            <field name="attachment_ids" readonly="1">
+                                <list>
+                                    <field name="name" string="File Name"/>
+                                    <field name="create_uid" string="Uploaded By"/>
+                                    <field name="create_date" string="Date"/>
+                                    <button name="action_preview_attachment" string="Open" type="object" icon="fa-eye" class="btn-primary"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <!-- Core Master Search View -->
+    <record id="view_product_template_core_search" model="ir.ui.view">
+        <field name="name">product.template.core.search</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <search string="Search Core Items">
+                <field name="name" string="Core Name"/>
+                <field name="sand_type_id" string="Sand Type"/>
+                <filter string="Auto" name="core_auto" domain="[('core_production_type', '=', 'auto')]"/>
+                <filter string="Manual" name="core_manual" domain="[('core_production_type', '=', 'manual')]"/>
+                <group>
+                    <filter string="Production Type" name="group_by_core_type" context="{'group_by': 'core_production_type'}"/>
+                    <filter string="Sand Type" name="group_by_sand_type" context="{'group_by': 'sand_type_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Core Master Action -->
+    <record id="action_casting_core_form_view" model="ir.actions.act_window">
+        <field name="name">Core Master</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('core_ok', '=', True)]</field>
+        <field name="context">{'default_core_ok': True, 'default_type': 'consu'}</field>
+        <field name="search_view_id" ref="view_product_template_core_search"/>
+    </record>
+
+    <record id="action_casting_core_form_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_product_template_core_list"/>
+        <field name="act_window_id" ref="action_casting_core_form_view"/>
+    </record>
+
+    <record id="action_casting_core_form_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_product_template_core_form"/>
+        <field name="act_window_id" ref="action_casting_core_form_view"/>
+    </record>
+
+    <!-- ==================== STANDARD PRODUCT FORM INHERITANCE ==================== -->
+    <!-- Adds core_ok checkbox + "Core Details" notebook tab in standard Inventory product form -->
+
+    <record id="product_template_only_form_view_inherit_casting_core" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.casting.core</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <!-- Add core_ok checkbox to options row -->
+            <xpath expr="//div[@name='options']" position="inside">
+                <span class="d-inline-flex" invisible="type == 'combo'">
+                    <field name="core_ok"/>
+                    <label for="core_ok"/>
+                </span>
+            </xpath>
+
+            <!-- Add Core Details tab to notebook, visible only when core_ok is checked -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Core Details" name="core_details" invisible="not core_ok">
+                            <div class="row">
+                                <!-- Left Column -->
+                                <div class="col-md-6">
+                                    <group>
+                                        <field name="name" string="CoreBox Name" required="1"/>
+                                        <field name="casting_code_id" options="{'no_create': True, 'no_open': True}"/>
+                                        <field name="casting_id" options="{'no_create': True, 'no_open': True}"/>
+                                        <field name="pattern_id" string="Pattern Code" options="{'no_create': True, 'no_open': True}"/>
+                                        <field name="sand_type_id" string="Sand Type"/>
+                                        <field name="no_of_core_box" string="No of Core Box"/>
+                                        <field name="no_of_cavity_per_box" string="No of Cavity per Core Box"/>
+                                        <field name="core_production_type" widget="radio" options="{'horizontal': true}"/>
+                                        <field name="machine_name"/>
+                                        <field name="core_box_material"/>
+                                        <label for="core_production_qty" string="Core Production"/>
+                                        <div class="o_row">
+                                            <field name="core_production_qty" class="oe_inline"/>
+                                            <span class="o_form_label oe_inline">Per</span>
+                                            <field name="core_production_hour" class="oe_inline" style="width: 50px;"/>
+                                            <span class="o_form_label oe_inline">Hr</span>
+                                        </div>
+                                    </group>
+                                </div>
+                                <!-- Right Column -->
+                                <div class="col-md-6">
+                                    <group>
+                                        <field name="loose_pcs_per_box"/>
+                                        <field name="core_box_life"/>
+                                        <field name="loose_piece_material"/>
+                                        <field name="loose_piece_type"/>
+                                        <field name="remarks" string="Remarks" style="height: 100px;"/>
+                                    </group>
+                                </div>
+                            </div>
+                            <separator string="Core Details Lines"/>
+                            <field name="core_line_ids" nolabel="1">
+                                <list editable="bottom">
+                                    <field name="name" string="Core Name"/>
+                                    <field name="no_of_core_box" string="No of Core Box"/>
+                                    <field name="per_casting" string="Core per Casting"/>
+                                    <field name="weight" string="Weight of Core"/>
+                                    <field name="no_of_cavity_per_box" string="No of Cavity per Core Box"/>
+                                    <field name="core_value" string="Core Value"/>
+                                    <field name="used_for_production" string="Used For Production"/>
+                                </list>
+                            </field>
+                            <group string="Attach Documents">
+                                <field name="attachment_ids" widget="many2many_binary" string="Upload Files"/>
+                            </group>
+                            <field name="attachment_ids" readonly="1">
+                                <list>
+                                    <field name="name" string="File Name"/>
+                                    <field name="create_uid" string="Uploaded By"/>
+                                    <field name="create_date" string="Date"/>
+                                    <button name="action_preview_attachment" string="Open" type="object" icon="fa-eye" class="btn-primary"/>
+                                </list>
+                            </field>
+                        </page>
+                </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Export Summary Report List View -->
+    <record id="view_casting_export_summary_list" model="ir.ui.view">
+        <field name="name">casting.export.summary.list</field>
+        <field name="model">casting.export.summary</field>
+        <field name="arch" type="xml">
+            <list string="Export Summary" create="0" edit="0" delete="0">
+                <field name="sr_no" string="Sr No"/>
+                <field name="invoice_no" string="Invoice No"/>
+                <field name="customer_name" string="Customer Name"/>
+                <field name="year" string="Year"/>
+                <field name="export_date" string="Export Date"/>
+                <field name="currency_amount" string="Currency Amount" sum="Total Currency Amount"/>
+                <field name="ex_rate" string="Ex. Rate"/>
+                <field name="export_no" string="Export No"/>
+                <field name="dispatch_date" string="Dispatch Date"/>
+                <field name="qty" string="Qty" sum="Total Qty"/>
+                <field name="igst" string="IGST" sum="Total IGST"/>
+                <field name="total_amount" string="Total Amount" sum="Total Amount"/>
+                <field name="sales_against_form_export" string="Sales Against Form Export" optional="show"/>
+                <field name="country_of_final_destination" string="Country of Final Destination" optional="show"/>
+                <field name="container_no" string="Container No" optional="show"/>
+                <field name="seal_no" string="Seal No" optional="show"/>
+                <field name="net_weight" string="Net Weight" sum="Total Net Weight" optional="show"/>
+                <field name="gross_weight" string="Gross Weight" sum="Total Gross Weight" optional="show"/>
+                <field name="drawback_duty_per" string="Drawback Duty Per" optional="show"/>
+                <field name="drawback_duty_amount" string="Drawback Duty Amount" sum="Total Drawback Duty Amount" optional="show"/>
+                <field name="port_of_loading" string="Port Of Loading" optional="show"/>
+                <field name="self_seal_no" string="Self Seal No" optional="show"/>
+                <field name="size" string="Size" optional="show"/>
+                <field name="place_of_pre_carriage" string="Place Of Pre Carriage" optional="show"/>
+                <field name="waybill_no" string="WAY BILL NO." optional="show"/>
+                <field name="bank_details" string="BANK DETAILS" optional="hide"/>
+                <field name="bank_routing_details" string="BANK ROUTING DETAILS" optional="hide"/>
+                <field name="port_of_discharge" string="Port of Discharge" optional="show"/>
+                <field name="inco_terms" string="Inco Terms" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Export Summary Report Pivot View -->
+    <record id="view_casting_export_summary_pivot" model="ir.ui.view">
+        <field name="name">casting.export.summary.pivot</field>
+        <field name="model">casting.export.summary</field>
+        <field name="arch" type="xml">
+            <pivot string="Export Summary">
+                <field name="customer_name" type="row"/>
+                <field name="total_amount" type="measure"/>
+                <field name="qty" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Export Summary Report Graph View -->
+    <record id="view_casting_export_summary_graph" model="ir.ui.view">
+        <field name="name">casting.export.summary.graph</field>
+        <field name="model">casting.export.summary</field>
+        <field name="arch" type="xml">
+            <graph string="Export Summary" type="bar">
+                <field name="customer_name"/>
+                <field name="total_amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Export Summary Report Search View -->
+    <record id="view_casting_export_summary_search" model="ir.ui.view">
+        <field name="name">casting.export.summary.search</field>
+        <field name="model">casting.export.summary</field>
+        <field name="arch" type="xml">
+            <search string="Search Export Summary">
+                <field name="invoice_no"/>
+                <field name="customer_name"/>
+                <field name="export_no"/>
+                <field name="container_no"/>
+                <field name="seal_no"/>
+                <filter string="Customer" name="group_by_customer" context="{'group_by': 'customer_name'}"/>
+                <filter string="Year" name="group_by_year" context="{'group_by': 'year'}"/>
+                <filter string="Destination Country" name="group_by_country" context="{'group_by': 'country_of_final_destination'}"/>
+            </search>
+        </field>
+    </record>
+</odoo>

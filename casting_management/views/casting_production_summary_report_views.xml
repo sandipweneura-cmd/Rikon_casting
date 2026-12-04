@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Production Summary List View -->
+    <record id="view_casting_production_summary_report_list" model="ir.ui.view">
+        <field name="name">casting.production.summary.report.list</field>
+        <field name="model">casting.production.summary.report</field>
+        <field name="arch" type="xml">
+            <list string="Production Summary" create="false" edit="false" delete="false">
+                <field name="metric" string="Production Summary"/>
+                <field name="fg_200" string="FG 200"/>
+                <field name="fg_250" string="FG 250"/>
+                <field name="fg_260" string="FG 260"/>
+                <field name="sg_400_15" string="SG 400/15"/>
+                <field name="sg_450_10" string="SG 450/10"/>
+                <field name="sg_500_7" string="SG 500/7"/>
+                <field name="total" string="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Production Summary Search View -->
+    <record id="view_casting_production_summary_report_search" model="ir.ui.view">
+        <field name="name">casting.production.summary.report.search</field>
+        <field name="model">casting.production.summary.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Production Summary">
+                <field name="metric"/>
+            </search>
+        </field>
+    </record>
+</odoo>

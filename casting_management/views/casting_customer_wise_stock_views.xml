@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Customer Wise Stock Breakup List View -->
+    <record id="view_casting_customer_wise_stock_list" model="ir.ui.view">
+        <field name="name">casting.customer.wise.stock.list</field>
+        <field name="model">casting.customer.wise.stock</field>
+        <field name="arch" type="xml">
+            <list string="Customer Wise Stock Breakup" create="false" edit="false" delete="false">
+                <field name="partner_id" string="Customer Name"/>
+                <field name="opening_kg" string="Opening Stock (KG)" sum="Total Opening (KG)"/>
+                <field name="prod_kg" string="Production (KG)" sum="Total Production (KG)"/>
+                <field name="rej_kg" string="Inhouse Rejection (KG)" sum="Total Rejection (KG)"/>
+                <field name="rej_percent" string="Inhouse Rejection (%)"/>
+                <field name="party_rej_kg" string="Party Rejection (KG)" sum="Total Party Rejection (KG)"/>
+                <field name="party_rej_percent" string="Party Rejection (%)"/>
+                <field name="transfer_kg" string="Stock Transfer (KG)" sum="Total Stock Transfer (KG)"/>
+                <field name="dispatch_kg" string="Dispatched (KG)" sum="Total Dispatched (KG)"/>
+                <field name="balance_kg" string="Balanced Stock (KG)" sum="Total Balanced Stock (KG)"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Customer Wise Stock Breakup Search View -->
+    <record id="view_casting_customer_wise_stock_search" model="ir.ui.view">
+        <field name="name">casting.customer.wise.stock.search</field>
+        <field name="model">casting.customer.wise.stock</field>
+        <field name="arch" type="xml">
+            <search string="Search Customer Stock">
+                <field name="partner_id" string="Customer Name"/>
+            </search>
+        </field>
+    </record>
+</odoo>

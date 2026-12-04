@@ -1,0 +1,680 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ==================== SUPPORTING MASTERS VIEWS ==================== -->
+
+    <!-- Purchase Store Views -->
+    <record id="view_casting_purchase_store_tree" model="ir.ui.view">
+        <field name="name">casting.purchase.store.list</field>
+        <field name="model">casting.purchase.store</field>
+        <field name="arch" type="xml">
+            <list string="Stores">
+                <field name="name" string="Store Name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_casting_purchase_store_form" model="ir.ui.view">
+        <field name="name">casting.purchase.store.form</field>
+        <field name="model">casting.purchase.store</field>
+        <field name="arch" type="xml">
+            <form string="Store">
+                <sheet>
+                    <group>
+                        <field name="name" string="Store Name" required="1"/>
+                    </group>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <!-- Department Config Wizard (Furnace-style: input + list) -->
+    <record id="view_casting_department_config_form" model="ir.ui.view">
+        <field name="name">casting.department.config.form</field>
+        <field name="model">casting.department.config</field>
+        <field name="arch" type="xml">
+            <form string="Department Master" edit="1" create="0" delete="0">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Department Master</h1>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <group>
+                                <field name="tmp_dept_name" string="Department Name"/>
+                                <field name="selected_dept_id" invisible="1"/>
+                                <field name="product_tmpl_id" invisible="1"/>
+                            </group>
+                        </div>
+                    </div>
+                    <div class="text-center my-2">
+                        <button name="action_save_dept" type="object" string="Save" class="btn btn-primary mx-1"/>
+                        <button name="action_cancel_dept" type="object" string="Cancel" class="btn btn-secondary mx-1"/>
+                    </div>
+
+                    <separator string="Departments"/>
+                    <field name="department_ids" readonly="1" nolabel="1">
+                        <list create="false" edit="false" delete="false">
+                            <field name="name" string="Department Name"/>
+                            <button name="action_select_for_edit" type="object" string="EDIT" class="btn btn-link"/>
+                            <button name="action_delete_record" type="object" string="DELETE" class="btn btn-link text-danger"
+                                    confirm="Are you sure you want to delete this department?"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_casting_department_config" model="ir.actions.act_window">
+        <field name="name">Department Master</field>
+        <field name="res_model">casting.department.config</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Supplier Config Wizard Form View -->
+    <record id="view_casting_supplier_config_wizard_form" model="ir.ui.view">
+        <field name="name">casting.supplier.config.wizard.form</field>
+        <field name="model">casting.supplier.config.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Create Supplier">
+                <sheet>
+                    <group>
+                        <field name="name" string="Supplier Name" required="1"/>
+                        <field name="product_tmpl_id" invisible="1"/>
+                    </group>
+                    <footer>
+                        <button name="action_save_supplier" type="object" string="Save" class="btn btn-primary"/>
+                        <button string="Cancel" class="btn btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Product Template (Purchase Item) List View -->
+    <record id="view_product_template_purchase_item_list" model="ir.ui.view">
+        <field name="name">product.template.purchase.item.list</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <list string="Purchase Items">
+                <field name="code" string="Item Code"/>
+                <field name="name" string="Item Name"/>
+                <field name="item_type_id" string="Item Type"/>
+                <field name="item_group_id" string="Item Group"/>
+                <field name="item_subgroup_id" string="Item Subgroup"/>
+                <field name="casting_uom_id" string="Unit of Measure"/>
+                <field name="hsn_code" string="HSN Code"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Custom Form View for Purchase Item Master (No Standard Product Tabs) -->
+    <record id="view_product_template_purchase_item_form" model="ir.ui.view">
+        <field name="name">product.template.purchase.item.form</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <form string="Purchase Item Master">
+                <style>
+                    .o_kanban_inline {
+                        display: inline-flex !important;
+                        flex-wrap: wrap !important;
+                        background: transparent !important;
+                        border: none !important;
+                        padding: 0 !important;
+                        margin: 0 !important;
+                        box-shadow: none !important;
+                    }
+                    .o_kanban_inline .o_kanban_record {
+                        display: inline-flex !important;
+                        align-items: center !important;
+                        background: transparent !important;
+                        border: none !important;
+                        padding: 0 !important;
+                        margin: 0 !important;
+                        box-shadow: none !important;
+                        width: auto !important;
+                        min-width: 0 !important;
+                    }
+                    div[name="item_parameter_ids"].oe_inline {
+                        display: inline-flex !important;
+                        align-items: center !important;
+                        vertical-align: middle !important;
+                        width: auto !important;
+                        min-width: 0 !important;
+                    }
+                </style>
+                <sheet>
+                    <field name="purchase_ok" invisible="1"/>
+                    <field name="msds_required" invisible="1"/>
+<!--                    <div class="oe_button_box" name="button_box">-->
+<!--                        <button name="action_view_registers" type="object" class="oe_stat_button" icon="fa-list-alt" string="Register"/>-->
+<!--                    </div>-->
+                    <h2 class="fw-bold">Purchase Item Master</h2>
+                    <notebook>
+                        <page string="Purchase Item Details">
+                            <!-- Rows 1 to 3: Header details -->
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <group>
+                                        <field name="name" string="Item Name" required="1"/>
+                                        <field name="item_group_id" string="Item Group" options="{'no_create': True}"/>
+                                        <field name="casting_uom_id" string="Unit of Measure" required="1"/>
+                                    </group>
+                                </div>
+                                <div class="col-md-4">
+                                    <group>
+                                        <field name="code" string="Item Code" required="1"/>
+                                        <field name="item_subgroup_id" string="Item Subgroup" options="{'no_create': True}"/>
+                                        <field name="sec_uom_id" string="Secondary Unit of Measure"/>
+                                    </group>
+                                </div>
+                                <div class="col-md-4">
+                                    <group>
+                                        <field name="item_type_id" string="Item Type" options="{'no_create': True}"/>
+                                        <field name="short_code" string="Short Code"/>
+                                        <field name="conversion_ratio" string="Conversion Ratio"/>
+                                    </group>
+                                </div>
+                            </div>
+
+                            <!-- Checkboxes and Item Parameter Button -->
+                            <div class="o_row my-3 p-2 bg-light border rounded">
+                                <field name="charging_material" class="oe_inline"/>
+                                <span class="o_form_label oe_inline mr-4 font-weight-bold">Charging Material</span>
+                                <field name="bought_out_item" class="oe_inline"/>
+                                <span class="o_form_label oe_inline mr-4 font-weight-bold">Bought Out Item</span>
+                                <field name="molding_material" class="oe_inline"/>
+                                <span class="o_form_label oe_inline mr-4 font-weight-bold">Molding Material</span>
+                                <field name="issue_as_consumed" class="oe_inline"/>
+                                <span class="o_form_label oe_inline mr-4 font-weight-bold">Issue as Consumed</span>
+                                <field name="item_parameter_ids" mode="kanban" class="oe_inline" readonly="0">
+                                    <kanban create="0" delete="0" edit="0" class="o_kanban_inline bg-transparent border-0 p-0 shadow-none">
+                                        <field name="name"/>
+                                        <field name="selected"/>
+                                        <templates>
+                                            <t t-name="card">
+                                                <div t-if="record.name.raw_value" class="d-inline-flex align-items-center p-0 m-0 border-0 bg-transparent">
+                                                    <button name="action_toggle_selected" type="object" class="btn p-0 border-0 bg-transparent d-flex align-items-center me-4 mr-4" style="box-shadow: none; outline: none;">
+                                                        <div class="form-check d-flex align-items-center m-0 p-0">
+                                                            <input type="checkbox" class="form-check-input m-0" t-att-checked="record.selected.raw_value" style="pointer-events: none; cursor: pointer;"/>
+                                                            <span class="o_form_label font-weight-bold text-dark ms-2 ml-2" style="font-size: 13.5px; cursor: pointer; line-height: 1; margin: 0;"><t t-esc="record.name.value"/></span>
+                                                        </div>
+                                                    </button>
+                                                </div>
+                                            </t>
+                                        </templates>
+                                    </kanban>
+                                </field>
+                                <button name="action_add_item_parameter" string="Item Parameter" type="object" class="btn btn-secondary oe_inline ml-3"/>
+                            </div>
+
+                            <!-- Parameters List -->
+                            <div class="my-3" invisible="not has_parameters">
+                                <span class="o_form_label font-weight-bold d-block mb-2">Item Parameters</span>
+                                <field name="item_parameter_ids" nolabel="1">
+                                    <list editable="bottom" create="0">
+                                        <field name="selected" string=""/>
+                                        <field name="name" string="Parameter Name"/>
+                                    </list>
+                                </field>
+                            </div>
+
+                            <!-- Rest of the details (3 columns layout) -->
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <group>
+                                        <field name="min_stock_level" string="Min Stock Level"/>
+                                        <field name="order_lead_time" string="Order Lead Time (Days)"/>
+                                        <field name="store_id" string="Store"/>
+                                        <field name="std_packing" string="Std Packing"/>
+                                        <field name="shelf_life" string="Shelf Life(In Days)"/>
+                                    </group>
+                                </div>
+                                <div class="col-md-4">
+                                    <group>
+                                        <field name="max_stock_level" string="Max Stock Level"/>
+                                        <field name="min_order_qty" string="Min Order Qty"/>
+                                        <field name="location" string="Location"/>
+                                        <label for="tolerance_type" string="Tolerance"/>
+                                        <div class="o_row">
+                                            <field name="tolerance_type" class="oe_inline"/>
+                                            <field name="tolerance_value" class="oe_inline"/>
+                                            <field name="tolerance_unit" widget="radio" options="{'horizontal': true}" class="oe_inline"/>
+                                        </div>
+                                        <field name="l10n_in_hsn_code" widget="l10n_in_hsn_autocomplete" invisible="'IN' not in fiscal_country_codes or not l10n_in_is_gst_registered_enabled"/>                                    </group>
+                                </div>
+                                <div class="col-md-4">
+                                    <group>
+                                        <field name="non_consumable" string="Non Consumable"/>
+                                        <field name="remarks" string="Remarks" placeholder="Enter remarks..."/>
+                                        <field name="msds_required" string="MSDS Required"/>
+                                    </group>
+                                </div>
+                            </div>
+
+                            <!-- Bottom panel: Suppliers & Departments Selection -->
+                            <hr style="border-top: 2px solid #ddd; margin-top: 25px; margin-bottom: 25px;"/>
+                            <div class="row">
+                                <!-- Left Column: Supplier Selection -->
+                                <div class="col-md-6">
+                                    <h4 style="margin-bottom: 12px; font-weight: bold; color: #495057;">Supplier Selection</h4>
+                                    <div style="max-height: 220px; overflow-y: auto; border: 1px solid #ced4da; padding: 10px; background-color: #fff; border-radius: 4px; margin-bottom: 10px;">
+                                        <field name="supplier_ids" widget="many2many_checkboxes" nolabel="1"/>
+                                    </div>
+                                    <div class="mt-2">
+                                        <button name="action_add_supplier" type="object" string="Add Supplier" class="btn btn-secondary"/>
+                                    </div>
+                                </div>
+
+                                <!-- Right Column: Department Selection -->
+                                <div class="col-md-6">
+                                    <h4 style="margin-bottom: 12px; font-weight: bold; color: #495057;">Department Selection</h4>
+                                    <div style="max-height: 220px; overflow-y: auto; border: 1px solid #ced4da; padding: 10px; background-color: #fff; border-radius: 4px; margin-bottom: 10px;">
+                                        <field name="department_ids" widget="many2many_checkboxes" nolabel="1"/>
+                                    </div>
+                                    <div class="mt-2">
+                                        <button name="action_add_department" type="object" string="Add Dept" class="btn btn-secondary"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </page>
+
+                        <!-- Tab: Dim. Details -->
+                        <page string="Dim. Details">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <group string="Dimensional Details (MM)">
+                                        <field name="length" string="Length"/>
+                                        <field name="width" string="Width"/>
+                                        <field name="height" string="Height"/>
+                                        <field name="od" string="OD(Outer Dimension)"/>
+                                        <field name="id_dim" string="ID(Inner Dimension)"/>
+                                    </group>
+                                </div>
+                            </div>
+                        </page>
+
+                        <!-- Tab: Ref. Doc -->
+                        <page string="Ref. Doc">
+                            <group string="Attach Documents">
+                                <field name="attachment_ids" widget="many2many_binary" string="Upload Files"/>
+                            </group>
+                            <field name="attachment_ids" readonly="1">
+                                <list>
+                                    <field name="name" string="File Name"/>
+                                    <field name="create_uid" string="Uploaded By"/>
+                                    <field name="create_date" string="Date"/>
+                                    <button name="action_preview_attachment" string="Open" type="object" icon="fa-eye" class="btn-primary"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <!-- Tab: Safety & MSDS -->
+                        <page string="Safety &amp; MSDS" invisible="not msds_required">
+                            <group string="Material Safety Data Sheet (MSDS)">
+                                <field name="msds_attachment_ids" widget="many2many_binary" string="Upload MSDS File"/>
+                            </group>
+                            <field name="msds_attachment_ids" readonly="1">
+                                <list>
+                                    <field name="name" string="File Name"/>
+                                    <field name="create_uid" string="Uploaded By"/>
+                                    <field name="create_date" string="Date"/>
+                                    <button name="action_preview_attachment" string="Open" type="object" icon="fa-eye" class="btn-primary"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <!-- Hide the standard Odoo "Purchase" tab in Inventory product form for all casting-type products.
+         Casting products can still be placed on Odoo purchase orders.
+         Their details are captured in their own dedicated master forms (Chill/Sand/Core/Pattern Master).
+         They must NOT appear in mCast's Purchase Item Master. -->
+
+
+    <record id="product_template_only_form_view_inherit_casting" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.casting</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='seller_ids']" position="before">
+                <style>
+                    .o_kanban_inline {
+                        display: inline-flex !important;
+                        flex-wrap: wrap !important;
+                        background: transparent !important;
+                        border: none !important;
+                        padding: 0 !important;
+                        margin: 0 !important;
+                        box-shadow: none !important;
+                    }
+                    .o_kanban_inline .o_kanban_record {
+                        display: inline-flex !important;
+                        align-items: center !important;
+                        background: transparent !important;
+                        border: none !important;
+                        padding: 0 !important;
+                        margin: 0 !important;
+                        box-shadow: none !important;
+                        width: auto !important;
+                        min-width: 0 !important;
+                    }
+                    div[name="item_parameter_ids"].oe_inline {
+                        display: inline-flex !important;
+                        align-items: center !important;
+                        vertical-align: middle !important;
+                        width: auto !important;
+                        min-width: 0 !important;
+                    }
+                </style>
+                <field name="msds_required" invisible="1"/>
+                <div invisible="not purchase_ok or casting_ok or chill_ok or sand_ok or core_ok or pattern_ok" class="mt-4">
+                    <h3 class="fw-bold" style="border-bottom: 2px solid #7c5b9e; padding-bottom: 8px; margin-bottom: 20px;">Purchase Item Specifications</h3>
+                    
+                    <!-- Rows 1 to 3: Header details -->
+                    <div class="row">
+                        <div class="col-md-4">
+                            <group>
+                                <field name="item_name" readonly="1"/>
+                                <field name="item_group_id" string="Item Group" options="{'no_create': True}"/>
+                                <field name="casting_uom_id" string="Unit of Measure" required="purchase_ok and not casting_ok and not chill_ok and not sand_ok and not core_ok and not pattern_ok"/>
+                            </group>
+                        </div>
+                        <div class="col-md-4">
+                            <group>
+                                <field name="code" string="Item Code" required="purchase_ok and not casting_ok and not chill_ok and not sand_ok and not core_ok and not pattern_ok"/>
+                                <field name="item_subgroup_id" string="Item Subgroup" options="{'no_create': True}"/>
+                                <field name="sec_uom_id" string="Secondary Unit of Measure"/>
+                            </group>
+                        </div>
+                        <div class="col-md-4">
+                            <group>
+                                <field name="item_type_id" string="Item Type" options="{'no_create': True}"/>
+                                <field name="short_code" string="Short Code"/>
+                                <field name="conversion_ratio" string="Conversion Ratio"/>
+                            </group>
+                        </div>
+                    </div>
+
+                    <!-- Checkboxes and Item Parameter Button -->
+                    <div class="o_row my-3 p-2 bg-light border rounded">
+                        <field name="charging_material" class="oe_inline"/>
+                        <span class="o_form_label oe_inline mr-4 font-weight-bold">Charging Material</span>
+                        <field name="bought_out_item" class="oe_inline"/>
+                        <span class="o_form_label oe_inline mr-4 font-weight-bold">Bought Out Item</span>
+                        <field name="molding_material" class="oe_inline"/>
+                        <span class="o_form_label oe_inline mr-4 font-weight-bold">Molding Material</span>
+                        <field name="issue_as_consumed" class="oe_inline"/>
+                        <span class="o_form_label oe_inline mr-4 font-weight-bold">Issue as Consumed</span>
+                        <field name="item_parameter_ids" mode="kanban" class="oe_inline" readonly="0">
+                            <kanban create="0" delete="0" edit="0" class="o_kanban_inline bg-transparent border-0 p-0 shadow-none">
+                                <field name="name"/>
+                                <field name="selected"/>
+                                <templates>
+                                    <t t-name="card">
+                                        <div t-if="record.name.raw_value" class="d-inline-flex align-items-center p-0 m-0 border-0 bg-transparent">
+                                            <button name="action_toggle_selected" type="object" class="btn p-0 border-0 bg-transparent d-flex align-items-center me-4 mr-4" style="box-shadow: none; outline: none;">
+                                                <div class="form-check d-flex align-items-center m-0 p-0">
+                                                    <input type="checkbox" class="form-check-input m-0" t-att-checked="record.selected.raw_value" style="pointer-events: none; cursor: pointer;"/>
+                                                    <span class="o_form_label font-weight-bold text-dark ms-2 ml-2" style="font-size: 13.5px; cursor: pointer; line-height: 1; margin: 0;"><t t-esc="record.name.value"/></span>
+                                                </div>
+                                            </button>
+                                        </div>
+                                    </t>
+                                </templates>
+                            </kanban>
+                        </field>
+                        <button name="action_add_item_parameter" string="Item Parameter" type="object" class="btn btn-secondary oe_inline ml-3"/>
+                    </div>
+
+                    <!-- Parameters List -->
+                    <div class="my-3" invisible="not has_parameters">
+                        <span class="o_form_label font-weight-bold d-block mb-2">Item Parameters</span>
+                        <field name="item_parameter_ids" nolabel="1">
+                            <list editable="bottom" create="0">
+                                <field name="selected" string=""/>
+                                <field name="name" string="Parameter Name"/>
+                            </list>
+                        </field>
+                    </div>
+
+                    <!-- Rest of the details -->
+                    <div class="row">
+                        <div class="col-md-4">
+                            <group>
+                                <field name="min_stock_level" string="Min Stock Level"/>
+                                <field name="order_lead_time" string="Order Lead Time (Days)"/>
+                                <field name="store_id" string="Store"/>
+                                <field name="std_packing" string="Std Packing"/>
+                                <field name="shelf_life" string="Shelf Life(In Days)"/>
+                            </group>
+                        </div>
+                        <div class="col-md-4">
+                            <group>
+                                <field name="max_stock_level" string="Max Stock Level"/>
+                                <field name="min_order_qty" string="Min Order Qty"/>
+                                <field name="location" string="Location"/>
+                                <label for="tolerance_type" string="Tolerance"/>
+                                <div class="o_row">
+                                    <field name="tolerance_type" class="oe_inline"/>
+                                    <field name="tolerance_value" class="oe_inline"/>
+                                    <field name="tolerance_unit" widget="radio" options="{'horizontal': true}" class="oe_inline"/>
+                                </div>
+                                <field name="l10n_in_hsn_code" widget="l10n_in_hsn_autocomplete" invisible="'IN' not in fiscal_country_codes or not l10n_in_is_gst_registered_enabled"/>
+                            </group>
+                        </div>
+                        <div class="col-md-4">
+                            <group>
+                                <field name="non_consumable" string="Non Consumable"/>
+                                <field name="remarks" string="Remarks" placeholder="Enter remarks..."/>
+                                <field name="msds_required" string="MSDS Required"/>
+                            </group>
+                        </div>
+                    </div>
+
+                    <!-- Dimensional and Reference Document details side-by-side -->
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <group string="Dimensional Details (MM)">
+                                <field name="length" string="Length"/>
+                                <field name="width" string="Width"/>
+                                <field name="height" string="Height"/>
+                                <field name="od" string="OD(Outer Dimension)"/>
+                                <field name="id_dim" string="ID(Inner Dimension)"/>
+                            </group>
+                        </div>
+                        <div class="col-md-6">
+                            <group string="Attach Documents">
+                                <field name="attachment_ids" widget="many2many_binary" string="Upload Files"/>
+                            </group>
+                            <field name="attachment_ids" readonly="1">
+                                <list>
+                                    <field name="name" string="File Name"/>
+                                    <button name="action_preview_attachment" string="Open" type="object" icon="fa-eye" class="btn-primary"/>
+                                </list>
+                            </field>
+                        </div>
+                    </div>
+
+                    <!-- MSDS Details -->
+                    <div class="row mt-3" invisible="not msds_required">
+                        <div class="col-md-12">
+                            <group string="Safety &amp; MSDS Document">
+                                <field name="msds_attachment_ids" widget="many2many_binary" string="Upload MSDS File"/>
+                            </group>
+                            <field name="msds_attachment_ids" readonly="1">
+                                <list>
+                                    <field name="name" string="File Name"/>
+                                    <button name="action_preview_attachment" string="Open" type="object" icon="fa-eye" class="btn-primary"/>
+                                </list>
+                            </field>
+                        </div>
+                    </div>
+
+                    <!-- Bottom panel: Suppliers & Departments Selection -->
+                    <hr style="border-top: 2px solid #ddd; margin-top: 25px; margin-bottom: 25px;"/>
+                    <div class="row">
+                        <!-- Left Column: Supplier Selection -->
+                        <div class="col-md-6">
+                            <h4 style="margin-bottom: 12px; font-weight: bold; color: #495057;">Supplier Selection</h4>
+                            <div style="max-height: 220px; overflow-y: auto; border: 1px solid #ced4da; padding: 10px; background-color: #fff; border-radius: 4px; margin-bottom: 10px;">
+                                <field name="supplier_ids" widget="many2many_checkboxes" nolabel="1"/>
+                            </div>
+                            <div class="mt-2">
+                                <button name="action_add_supplier" type="object" string="Add Supplier" class="btn btn-secondary"/>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Department Selection -->
+                        <div class="col-md-6">
+                            <h4 style="margin-bottom: 12px; font-weight: bold; color: #495057;">Department Selection</h4>
+                            <div style="max-height: 220px; overflow-y: auto; border: 1px solid #ced4da; padding: 10px; background-color: #fff; border-radius: 4px; margin-bottom: 10px;">
+                                <field name="department_ids" widget="many2many_checkboxes" nolabel="1"/>
+                            </div>
+                            <div class="mt-2">
+                                <button name="action_add_department" type="object" string="Add Dept" class="btn btn-secondary"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Product Template Search View -->
+    <record id="view_product_template_purchase_item_search" model="ir.ui.view">
+        <field name="name">product.template.purchase.item.search</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <search string="Search Purchase Items">
+                <field name="name" string="Item Name"/>
+                <field name="code" string="Item Code"/>
+                <field name="item_type_id" string="Item Type"/>
+                <field name="item_group_id" string="Item Group"/>
+                <filter string="Charging Material" name="charging_material" domain="[('charging_material', '=', True)]"/>
+                <filter string="Bought Out Item" name="bought_out_item" domain="[('bought_out_item', '=', True)]"/>
+                <group>
+                    <filter string="Item Group" name="group_by_item_group" context="{'group_by': 'item_group_id'}"/>
+                    <filter string="Item Type" name="group_by_item_type" context="{'group_by': 'item_type_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+
+    <!-- Actions -->
+    <record id="action_casting_purchase_item_form_view" model="ir.actions.act_window">
+        <field name="name">Purchase Item Master</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('purchase_ok', '=', True), ('casting_ok', '=', False), ('chill_ok', '=', False), ('sand_ok', '=', False), ('core_ok', '=', False), ('pattern_ok', '=', False)]</field>
+        <field name="context">{'default_purchase_ok': True, 'default_casting_ok': False}</field>
+        <field name="search_view_id" ref="view_product_template_purchase_item_search"/>
+    </record>
+
+    <!-- Action view bindings to load our custom list view instead of the default product list view -->
+    <record id="action_casting_purchase_item_form_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_product_template_purchase_item_list"/>
+        <field name="act_window_id" ref="action_casting_purchase_item_form_view"/>
+    </record>
+
+    <!-- Action view bindings to load our custom form view instead of the default product form view -->
+    <record id="action_casting_purchase_item_form_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_product_template_purchase_item_form"/>
+        <field name="act_window_id" ref="action_casting_purchase_item_form_view"/>
+    </record>
+
+    <record id="action_casting_purchase_item_register_view" model="ir.actions.act_window">
+        <field name="name">Purchase Item Register</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('purchase_ok', '=', True), ('casting_ok', '=', False), ('chill_ok', '=', False), ('sand_ok', '=', False), ('core_ok', '=', False), ('pattern_ok', '=', False)]</field>
+        <field name="context">{'default_purchase_ok': True, 'default_casting_ok': False}</field>
+        <field name="search_view_id" ref="view_product_template_purchase_item_search"/>
+    </record>
+
+    <record id="action_casting_purchase_item_register_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_product_template_purchase_item_list"/>
+        <field name="act_window_id" ref="action_casting_purchase_item_register_view"/>
+    </record>
+
+    <!-- Action view bindings to load our custom form view instead of the default product form view -->
+    <record id="action_casting_purchase_item_register_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_product_template_purchase_item_form"/>
+        <field name="act_window_id" ref="action_casting_purchase_item_register_view"/>
+    </record>
+
+    <!-- ==================== DEFAULT DATA INITIALIZATION ==================== -->
+    <data noupdate="1">
+        <!-- Prepopulated Stores -->
+        <record id="store_foundry_1" model="casting.purchase.store">
+            <field name="name">Foundry Material Store-1</field>
+        </record>
+        <record id="store_foundry_2" model="casting.purchase.store">
+            <field name="name">Foundry Material Store-2</field>
+        </record>
+    </data>
+
+    <!-- Inherited mrp.production views -->
+    <record id="view_mrp_production_form_inherit_casting" model="ir.ui.view">
+        <field name="name">mrp.production.form.inherit.casting</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='group_extra_info']/field[@name='user_id']" position="after">
+                <field name="department_id" string="Department" options="{'no_create': True, 'no_edit': True}"/>
+                <field name="employee_id" string="Employee" domain="[('department_id', '=', department_id)]" options="{'no_create': True, 'no_edit': True}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_mrp_production_tree_inherit_casting" model="ir.ui.view">
+        <field name="name">mrp.production.list.inherit.casting</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="department_id" string="Department" optional="show"/>
+                <field name="employee_id" string="Employee" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_mrp_production_search_inherit_casting" model="ir.ui.view">
+        <field name="name">mrp.production.search.inherit.casting</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.view_mrp_production_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="department_id" string="Department"/>
+                <field name="employee_id" string="Employee"/>
+            </xpath>
+            <xpath expr="//group/filter[@name='date']" position="after">
+                <filter string="Department" name="group_by_department" domain="[]" context="{'group_by': 'department_id'}"/>
+                <filter string="Employee" name="group_by_employee" domain="[]" context="{'group_by': 'employee_id'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

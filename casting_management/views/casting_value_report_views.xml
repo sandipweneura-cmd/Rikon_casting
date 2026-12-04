@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Casting Value Report List View -->
+    <record id="view_casting_value_report_list" model="ir.ui.view">
+        <field name="name">casting.value.report.list</field>
+        <field name="model">casting.value.report</field>
+        <field name="arch" type="xml">
+            <list string="Casting Value Report" create="false" edit="false" delete="false">
+                <field name="product_tmpl_id" string="Casting Name"/>
+                <field name="item_code" string="Casting Code"/>
+                <field name="pattern_code" string="Pattern Code"/>
+                <field name="opening_kg" string="Opening Stock (KG)" sum="Total Opening (KG)"/>
+                <field name="opening_qty" string="Opening Stock Qty" sum="Total Opening Qty"/>
+                <field name="prod_kg" string="Production (KG)" sum="Total Production (KG)"/>
+                <field name="rate" string="Rate"/>
+                <field name="prod_qty" string="Production Qty" sum="Total Production Qty"/>
+                <field name="prod_value" string="Production Value" sum="Total Production Value"/>
+                <field name="inward_kg" string="Casting Inward (KG)" sum="Total Inward (KG)"/>
+                <field name="inward_qty" string="Casting Inward Qty" sum="Total Inward Qty"/>
+                <field name="inward_value" string="Casting Inward Value" sum="Total Inward Value"/>
+                <field name="rej_kg" string="Rejection (KG)" sum="Total Rejection (KG)"/>
+                <field name="rej_qty" string="Rejection Qty" sum="Total Rejection Qty"/>
+                <field name="rej_value" string="Rejection Value" sum="Total Rejection Value"/>
+                <field name="rej_percent" string="Rejection (%)"/>
+                <field name="party_rej_kg" string="Party Rejection (KG)" sum="Total Party Rejection (KG)"/>
+                <field name="party_rej_qty" string="Party Rejection Qty" sum="Total Party Rejection Qty"/>
+                <field name="party_rej_value" string="Party Rejection Value" sum="Total Party Rejection Value"/>
+                <field name="party_rej_percent" string="Party Rejection (%)"/>
+                <field name="transfer_kg" string="Stock Transfer (KG)" sum="Total Transfer (KG)"/>
+                <field name="transfer_qty" string="Stock Transfer Qty" sum="Total Transfer Qty"/>
+                <field name="transfer_value" string="Stock Transfer Value" sum="Total Transfer Value"/>
+                <field name="dispatch_kg" string="Dispatched (KG)" sum="Total Dispatch (KG)"/>
+                <field name="dispatch_qty" string="Dispatched Qty" sum="Total Dispatch Qty"/>
+                <field name="dispatch_value" string="Dispatched Value" sum="Total Dispatch Value"/>
+                <field name="balance_kg" string="Balanced Stock (KG)" sum="Total Balance (KG)"/>
+                <field name="balance_qty" string="Balanced Stock Qty" sum="Total Balance Qty"/>
+                <field name="balance_value" string="Balanced Stock Value" sum="Total Balance Value"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Casting Wise Stock Breakup List View -->
+    <record id="view_casting_wise_stock_breakup_list" model="ir.ui.view">
+        <field name="name">casting.value.report.breakup.list</field>
+        <field name="model">casting.value.report</field>
+        <field name="arch" type="xml">
+            <list string="Casting Wise Stock Breakup" create="false" edit="false" delete="false">
+                <field name="product_tmpl_id" string="Casting Name"/>
+                <field name="item_code" string="Casting Code"/>
+                <field name="pattern_code" string="Pattern Code"/>
+                <field name="opening_kg" string="Opening Stock (KG)" sum="Total Opening (KG)"/>
+                <field name="opening_qty" string="Opening Stock Qty" sum="Total Opening Qty"/>
+                <field name="prod_kg" string="Production (KG)" sum="Total Production (KG)"/>
+                <field name="prod_qty" string="Production Qty" sum="Total Production Qty"/>
+                <field name="inward_kg" string="Casting Inward (KG)" sum="Total Inward (KG)"/>
+                <field name="inward_qty" string="Casting Inward Qty" sum="Total Inward Qty"/>
+                <field name="rej_kg" string="Rejection (KG)" sum="Total Rejection (KG)"/>
+                <field name="rej_qty" string="Rejection Qty" sum="Total Rejection Qty"/>
+                <field name="rej_percent" string="Rejection (%)"/>
+                <field name="party_rej_kg" string="Party Rejection (KG)" sum="Total Party Rejection (KG)"/>
+                <field name="party_rej_qty" string="Party Rejection Qty" sum="Total Party Rejection Qty"/>
+                <field name="party_rej_percent" string="Party Rejection (%)"/>
+                <field name="transfer_kg" string="Stock Transfer (KG)" sum="Total Transfer (KG)"/>
+                <field name="transfer_qty" string="Stock Transfer Qty" sum="Total Transfer Qty"/>
+                <field name="dispatch_kg" string="Dispatched (KG)" sum="Total Dispatch (KG)"/>
+                <field name="dispatch_qty" string="Dispatched Qty" sum="Total Dispatch Qty"/>
+                <field name="balance_kg" string="Balanced Stock (KG)" sum="Total Balance (KG)"/>
+                <field name="balance_qty" string="Balanced Stock Qty" sum="Total Balance Qty"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Casting Value Report Search View -->
+    <record id="view_casting_value_report_search" model="ir.ui.view">
+        <field name="name">casting.value.report.search</field>
+        <field name="model">casting.value.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Casting Value Report">
+                <field name="product_tmpl_id" string="Casting Name"/>
+                <field name="item_code" string="Casting Code"/>
+                <field name="pattern_code" string="Pattern Code"/>
+                <group>
+                    <filter string="Pattern Code" name="group_by_pattern" context="{'group_by': 'pattern_code'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>
