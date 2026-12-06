@@ -25,19 +25,64 @@
                 <attribute name="domain">[('casting_ok', '=', True), '|', ('customer_ids', 'in', parent.partner_id), ('customer_ids', 'in', parent.commercial_partner_id)]</attribute>
             </xpath>
 
+            <!-- Manual description / specification columns after Product -->
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_template_id']" position="after">
+                <field name="part_no" string="Part No."/>
+                <field name="casting_drawing_no" string="Casting Drawing No."/>
+                <field name="machine_drawing_no" string="Machining Drawing No."/>
+                <field name="grade" string="Grade"/>
+                <field name="standard" string="Standard"/>
+            </xpath>
+
+            <!-- Rename Quantity and Unit Price labels; make Unit, Taxes, and Amount optional -->
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_uom_qty']" position="attributes">
+                <attribute name="string">Approx Wt / Pc in Kgs</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_uom_id'][1]" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='price_unit']" position="attributes">
+                <attribute name="string">Rate / Kg in RS.</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='tax_ids'][1]" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='price_subtotal'][1]" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+
             <!-- Order Lines Grid (List View) Inheritance -->
             <xpath expr="//field[@name='order_line']/list/field[@name='price_unit']" position="after">
-                <field name="cond_of_supply" optional="show"/>
-                <field name="rough_machining_rate" optional="show"/>
-                <field name="fully_machined_rate" optional="show"/>
-                <field name="internal_commit_date" optional="show"/>
-                <field name="delivery_date" optional="show"/>
-                <field name="short_close_qty" optional="show"/>
-                <field name="schedule_qty" optional="show"/>
+                <field name="casting_price_pc" string="Casting Price / PC in RS." readonly="1"/>
+                <field name="machining_rate_pc" string="Machining Rate / Pc in RS."/>
+                <field name="pf_charges_pc" string="P &amp; F Charges / Pc in RS."/>
+                <field name="total_cost_pc" string="Total Cost / Pc in RS." readonly="1"/>
+                <field name="fixture_cost" string="Fixture Cost in 'RS.'"/>
+                <field name="gauge_cost" string="Gauge Cost in RS."/>
+                <field name="pattern_development_cost" string="Pattern Development Cost in RS."/>
+                <field name="cond_of_supply" optional="hide"/>
+                <field name="rough_machining_rate" optional="hide"/>
+                <field name="fully_machined_rate" optional="hide"/>
+                <field name="internal_commit_date" optional="hide"/>
+                <field name="delivery_date" optional="hide"/>
+                <field name="short_close_qty" optional="hide"/>
+                <field name="schedule_qty" optional="hide"/>
             </xpath>
 
             <!-- Order Lines Form View Inheritance -->
             <xpath expr="//field[@name='order_line']/form//field[@name='price_unit']" position="after">
+                <field name="part_no" string="Part No."/>
+                <field name="casting_drawing_no" string="Casting Drawing No."/>
+                <field name="machine_drawing_no" string="Machining Drawing No."/>
+                <field name="grade" string="Grade"/>
+                <field name="standard" string="Standard"/>
+                <field name="casting_price_pc" string="Casting Price / PC in RS." readonly="1"/>
+                <field name="machining_rate_pc" string="Machining Rate / Pc in RS."/>
+                <field name="pf_charges_pc" string="P &amp; F Charges / Pc in RS."/>
+                <field name="total_cost_pc" string="Total Cost / Pc in RS." readonly="1"/>
+                <field name="fixture_cost" string="Fixture Cost in 'RS.'"/>
+                <field name="gauge_cost" string="Gauge Cost in RS."/>
+                <field name="pattern_development_cost" string="Pattern Development Cost in RS."/>
                 <field name="cond_of_supply"/>
                 <field name="rough_machining_rate"/>
                 <field name="fully_machined_rate"/>

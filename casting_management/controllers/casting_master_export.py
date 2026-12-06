@@ -28,6 +28,7 @@ COLUMNS = [
     ('paint_color', 'Paint Colour', 16, 'text'),
     ('paint_supplier_id', 'Paint Supplier', 18, 'm2o'),
     ('dft_requirement', 'DFT Requirement', 16, 'text'),
+    ('other_test_requirement', 'Other Test Requirements', 20, 'text'),
     ('rough_machining_drawing', 'Rough Machining Drawing No.', 20, 'text'),
     ('full_machining_drawing', 'Fully Machining Drawing No.', 20, 'text'),
     ('rough_machining_weight', 'Rough Machining Weight', 16, 'float'),
@@ -131,15 +132,16 @@ def _build_casting_master_xlsx(env, domain=None, ids=None):
         worksheet.set_column(col_idx, col_idx, width)
 
     # Top header rows matching Excel template:
-    # A1:B2 -> Logo, C1:S1 -> Company Name, C2:S2 -> Casting Master, T1:U2 -> Docs No.
+    # A1:B2 -> Logo, C1:(N-2)1 -> Company Name, C2:(N-2)2 -> Casting Master, (N-1)1:N2 -> Docs No.
+    last_col = len(COLUMNS) - 1
     worksheet.set_row(0, 30)
     worksheet.set_row(1, 26)
     worksheet.set_row(2, 32)
 
     worksheet.merge_range(0, 0, 1, 1, '', logo_box_fmt)
-    worksheet.merge_range(0, 2, 0, 18, company.name or 'Raikon metal cast', company_fmt)
-    worksheet.merge_range(1, 2, 1, 18, 'Casting Master', title_fmt)
-    worksheet.merge_range(0, 19, 1, 20, 'Docs No.', docs_fmt)
+    worksheet.merge_range(0, 2, 0, last_col - 2, company.name or 'Raikon metal cast', company_fmt)
+    worksheet.merge_range(1, 2, 1, last_col - 2, 'Casting Master', title_fmt)
+    worksheet.merge_range(0, last_col - 1, 1, last_col, 'Docs No.', docs_fmt)
 
     # Embed company logo into A1:B2 if available
     if company.logo:

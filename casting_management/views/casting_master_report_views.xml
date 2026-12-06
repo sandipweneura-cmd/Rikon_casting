@@ -20,6 +20,7 @@
                 <field name="paint_color" string="Paint Colour" width="125px"/>
                 <field name="paint_supplier_id" string="Paint Supplier" width="130px"/>
                 <field name="dft_requirement" string="DFT Requirement" width="130px"/>
+                <field name="other_test_requirement" string="Other Test Requirements" width="150px"/>
                 <field name="rough_machining_drawing" string="Rough Machining Drawing No." width="160px"/>
                 <field name="full_machining_drawing" string="Fully Machining Drawing No." width="160px"/>
                 <field name="rough_machining_weight" string="Rough Machining Weight" width="145px"/>
@@ -43,6 +44,7 @@
                 <field name="casting_code" string="Casting Code"/>
                 <field name="material_grade" string="Material Grade"/>
                 <field name="paint_supplier_id" string="Paint Supplier"/>
+                <field name="other_test_requirement" string="Other Test Requirements"/>
                 <field name="casting_hsn_code" string="Casting HSN Code"/>
                 <field name="mc_hsn_code" string="M/C HSN Code"/>
                 <separator/>

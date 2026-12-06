@@ -7,10 +7,16 @@ class ProductTemplate(models.Model):
     sand_ok = fields.Boolean(string='Sand Product')
     sand_category = fields.Selection([
         ('molding', 'Molding Sand'),
-        ('core', 'Core Sand')
+        ('core', 'Coal Core Sand'),
+        ('shell_core', 'Shell Core Sand'),
     ], string='Sand Category', default='molding')
+    sand_supplier_id = fields.Many2one(
+        'res.partner',
+        string='Sand Supplier',
+        domain="[('supplier_ok', '=', True)]",
+    )
     density = fields.Float(string='Density', default=2.50)
-    gread = fields.Float(string='Gread', default=0.00)
+    gread = fields.Char(string='Grain Fineness Number (GFN)')
     status_sand = fields.Selection([
         ('block', 'Block'),
         ('unblock', 'UnBlock')
@@ -43,7 +49,11 @@ class CastingSandTypeLegacy(models.Model):
     _name = 'casting.sand.type'
     _description = 'Legacy Sand Type Master'
     name = fields.Char(string='Name')
-    sand_category = fields.Selection([('molding', 'Molding'), ('core', 'Core')], string='Category')
+    sand_category = fields.Selection([
+        ('molding', 'Molding'),
+        ('core', 'Coal Core'),
+        ('shell_core', 'Shell Core'),
+    ], string='Category')
     density = fields.Float(string='Density')
     status = fields.Selection([('block', 'Block'), ('unblock', 'Unblock')], string='Status')
 

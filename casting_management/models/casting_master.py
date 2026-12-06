@@ -559,6 +559,7 @@ class ProductTemplate(models.Model):
         string='Machining Details',
         copy=True,
     )
+    other_test_requirement = fields.Char(string='Other Test Requirements')
     paint_requirement = fields.Selection([
         ('yes', 'Yes'),
         ('no', 'No'),

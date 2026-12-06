@@ -10,6 +10,7 @@
             <list string="Sand Type Master">
                 <field name="name" string="Sand Name"/>
                 <field name="sand_category" string="Sand Category"/>
+                <field name="sand_supplier_id" string="Sand Supplier"/>
                 <field name="density" string="Density (g/cm³)"/>
                 <field name="gread" string="Grain Fineness Number (GFN)"/>
                 <field name="status_sand" string="Status"/>
@@ -35,6 +36,7 @@
                                     <group>
                                         <field name="name" string="Sand Name" required="1"/>
                                         <field name="sand_category" widget="radio" options="{'horizontal': true}"/>
+                                        <field name="sand_supplier_id" string="Sand Supplier"/>
                                     </group>
                                 </div>
                                 <div class="col-md-6">
@@ -44,7 +46,7 @@
                                             <field name="density" class="oe_inline"/>
                                             <span class="o_form_label oe_inline">g/cm3</span>
                                         </div>
-                                        <field name="gread" string="Grain Fineness Number (GFN)"/>
+                                        <field name="gread" string="Grain Fineness Number (GFN)" placeholder="e.g. 50-65"/>
 
                                     </group>
                                 </div>
@@ -108,11 +110,14 @@
             <search string="Search Sand Types">
                 <field name="name" string="Sand Name"/>
                 <field name="sand_category" string="Sand Category"/>
+                <field name="sand_supplier_id" string="Sand Supplier"/>
                 <filter string="Molding Sand" name="molding_sand" domain="[('sand_category', '=', 'molding')]"/>
-                <filter string="Core Sand" name="core_sand" domain="[('sand_category', '=', 'core')]"/>
+                <filter string="Coal Core Sand" name="core_sand" domain="[('sand_category', '=', 'core')]"/>
+                <filter string="Shell Core Sand" name="shell_core_sand" domain="[('sand_category', '=', 'shell_core')]"/>
                 <filter string="Unblocked" name="sand_unblock" domain="[('status_sand', '=', 'unblock')]"/>
                 <group>
                     <filter string="Sand Category" name="group_by_sand_category" context="{'group_by': 'sand_category'}"/>
+                    <filter string="Sand Supplier" name="group_by_sand_supplier" context="{'group_by': 'sand_supplier_id'}"/>
                 </group>
             </search>
         </field>
@@ -165,7 +170,7 @@
                         <div class="col-md-6">
                             <group>
                                 <field name="sand_category" widget="radio" options="{'horizontal': true}"/>
-
+                                <field name="sand_supplier_id" string="Sand Supplier"/>
                             </group>
                         </div>
                         <div class="col-md-6">

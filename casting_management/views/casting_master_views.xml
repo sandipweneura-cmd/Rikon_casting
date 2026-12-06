@@ -81,6 +81,7 @@
                                         <field name="part_before_fettling_weight"/>
                                         <field name="part_after_fettling_weight"/>
                                         <field name="spec_yield" string="Yield"/>
+                                        <field name="other_test_requirement" string="Other Test Requirements "/>
                                         <field name="paint_requirement" widget="radio" options="{'horizontal': true}"/>
                                         <field name="paint_color" invisible="paint_requirement != 'yes'"/>
                                         <field name="paint_supplier_id" invisible="paint_requirement != 'yes'"/>
@@ -106,25 +107,27 @@
 <!--                                        </table>-->
 <!--                                    </div>-->
                             </div>
-                            <div class="row mt-2" invisible="not pattern_id">
+
+                            <separator string="Machining Details"/>
+                            <field name="machining_line_ids" nolabel="1">
+                                <list editable="bottom">
+                                    <field name="rough_machining_drawing" width="180px"/>
+                                    <field name="full_machining_drawing" width="175px"/>
+                                    <field name="rough_machining_weight" width="185px"/>
+                                    <field name="after_machining_weight" width="180px"/>
+                                    <field name="rough_machining_cost" width="165px"/>
+                                    <field name="fully_machined_cost" width="155px"/>
+                                    <field name="after_machining_hsn_code" width="185px"/>
+                                </list>
+                            </field>
+
+                              <div class="row mt-2" invisible="not pattern_id">
                                 <div class="col-md-6">
                                     <group string="Pattern Image">
                                         <field name="pattern_image_display" widget="image" options="{'size': [280, 200], 'zoom': true}" style="width: 280px; height: 200px; object-fit: contain; border: 1px solid #ccc; border-radius: 6px; padding: 4px; background-color: #fafafa;" readonly="1" nolabel="1"/>
                                     </group>
                                 </div>
                             </div>
-                            <separator string="Machining Details"/>
-                            <field name="machining_line_ids" nolabel="1">
-                                <list editable="bottom">
-                                    <field name="rough_machining_drawing"/>
-                                    <field name="full_machining_drawing"/>
-                                    <field name="rough_machining_weight"/>
-                                    <field name="after_machining_weight"/>
-                                    <field name="rough_machining_cost"/>
-                                    <field name="fully_machined_cost"/>
-                                    <field name="after_machining_hsn_code"/>
-                                </list>
-                            </field>
                         </page>
 <!--                        <page string="Specification">-->
 <!--                            <div class="row">-->
@@ -262,13 +265,13 @@
                     <separator string="Machining Details"/>
                     <field name="machining_line_ids" nolabel="1">
                         <list editable="bottom">
-                            <field name="rough_machining_drawing"/>
-                            <field name="full_machining_drawing"/>
-                            <field name="rough_machining_weight"/>
-                            <field name="after_machining_weight"/>
-                            <field name="rough_machining_cost"/>
-                            <field name="fully_machined_cost"/>
-                            <field name="after_machining_hsn_code"/>
+                            <field name="rough_machining_drawing" width="180px"/>
+                            <field name="full_machining_drawing" width="175px"/>
+                            <field name="rough_machining_weight" width="185px"/>
+                            <field name="after_machining_weight" width="180px"/>
+                            <field name="rough_machining_cost" width="165px"/>
+                            <field name="fully_machined_cost" width="155px"/>
+                            <field name="after_machining_hsn_code" width="185px"/>
                         </list>
                     </field>
 

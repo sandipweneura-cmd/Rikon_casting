@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Casting Management',
-    'version': '19.0.1.0.2',
+    'version': '19.0.1.0.3',
     'category': 'Manufacturing/Casting',
     'summary': 'Manage casting masters and registers',
     'author': 'Custom',
@@ -85,6 +85,7 @@
         'views/casting_heat_properties_report_views.xml',
         'views/marketing_report_views.xml',
         'views/casting_sale_views.xml',
+        'views/casting_quotation_report.xml',
         'views/casting_stock_views.xml',
         'views/purchase_and_stores_report_views.xml',
         'views/casting_production_month_wise_detail_report_views.xml',

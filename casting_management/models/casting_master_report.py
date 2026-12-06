@@ -28,6 +28,7 @@ class CastingMasterReport(models.Model):
     paint_color = fields.Char(string='Paint Colour', readonly=True)
     paint_supplier_id = fields.Many2one('res.partner', string='Paint Supplier', readonly=True)
     dft_requirement = fields.Char(string='DFT Requirement', readonly=True)
+    other_test_requirement = fields.Char(string='Other Test Requirements', readonly=True)
     rough_machining_drawing = fields.Char(string='Rough Machining Drawing No.', readonly=True)
     full_machining_drawing = fields.Char(string='Fully Machining Drawing No.', readonly=True)
     rough_machining_weight = fields.Float(string='Rough Machining Weight', readonly=True)
@@ -61,6 +62,7 @@ class CastingMasterReport(models.Model):
             dft_expr = "'No'::varchar"
 
         hsn_expr = "pt.l10n_in_hsn_code" if 'l10n_in_hsn_code' in pt_cols else "NULL::varchar"
+        other_test_expr = "COALESCE(pt.other_test_requirement, '')" if 'other_test_requirement' in pt_cols else "''::varchar"
         remarks_expr = "pt.remarks" if 'remarks' in pt_cols else "NULL::text"
 
         if has_machining_lines:
@@ -101,6 +103,7 @@ class CastingMasterReport(models.Model):
                     {paint_color_expr} AS paint_color,
                     {paint_supplier_expr} AS paint_supplier_id,
                     {dft_expr} AS dft_requirement,
+                    {other_test_expr} AS other_test_requirement,
                     {rough_dwg_expr} AS rough_machining_drawing,
                     {full_dwg_expr} AS full_machining_drawing,
                     {rough_wt_expr} AS rough_machining_weight,

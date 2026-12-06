@@ -82,7 +82,17 @@ class ProductTemplate(models.Model):
         return res
 
     molding_process_id = fields.Many2one('casting.molding.process', string='Molding Process')
+    is_shell_molding = fields.Boolean(string='Is Shell Molding', compute='_compute_is_shell_molding')
+    shell_box = fields.Integer(string='Shell Box')
+    pattern = fields.Integer(string='Pattern')
+    core_box = fields.Integer(string='Core Box')
     mold_line_id = fields.Many2one('casting.mold.line', string='Mold Line', domain="[('status', '=', 'unblock')]")
+
+    @api.depends('molding_process_id', 'molding_process_id.name')
+    def _compute_is_shell_molding(self):
+        for record in self:
+            proc_name = (record.molding_process_id.name or '').strip().lower()
+            record.is_shell_molding = 'shell' in proc_name
     sand_type_id = fields.Many2one('product.template', string='Sand Type', domain="[('sand_ok', '=', True)]")
     mold_production = fields.Float(string='Mold Production')
     mold_production_hour = fields.Float(string='Molding Per Hours', default=1.0)

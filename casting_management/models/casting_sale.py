@@ -11,6 +11,27 @@ class SaleOrder(models.Model):
     order_sr_no = fields.Char(string='Order Sr. No.')
     commercial_partner_id = fields.Many2one(related='partner_id.commercial_partner_id', string='Commercial Entity')
 
+    def _get_partner_pan(self, partner):
+        if not partner:
+            return ''
+        pan = getattr(partner, 'l10n_in_pan', False) or getattr(partner, 'pan_no', False)
+        if pan:
+            return pan
+        vat = partner.vat or getattr(partner, 'gst_no', False) or ''
+        if len(vat) >= 12:
+            return vat[2:12]
+        return ''
+
+    def _get_partner_gst(self, partner):
+        if not partner:
+            return ''
+        return partner.vat or getattr(partner, 'gst_no', False) or ''
+
+    def _get_state_code(self, state):
+        if not state:
+            return ''
+        return getattr(state, 'l10n_in_tin', False) or state.code or ''
+
 
 class SaleOrderLine(models.Model):
     _inherit = 'sale.order.line'
@@ -31,6 +52,28 @@ class SaleOrderLine(models.Model):
         precompute=True
     )
     casting_code = fields.Char(string='Casting Code', compute='_compute_casting_code', store=True, readonly=False, precompute=True)
+    part_no = fields.Char(string='Part No.')
+    casting_drawing_no = fields.Char(string='Casting Drawing No.')
+    machine_drawing_no = fields.Char(string='Machining Drawing No.')
+    grade = fields.Char(string='Grade')
+    standard = fields.Char(string='Standard')
+    casting_price_pc = fields.Float(
+        string='Casting Price / PC in RS.',
+        compute='_compute_casting_price_pc',
+        store=True,
+        digits=(16, 2),
+    )
+    machining_rate_pc = fields.Float(string='Machining Rate / Pc in RS.', digits=(16, 2))
+    pf_charges_pc = fields.Float(string='P & F Charges / Pc in RS.', digits=(16, 2))
+    total_cost_pc = fields.Float(
+        string='Total Cost / Pc in RS.',
+        compute='_compute_total_cost_pc',
+        store=True,
+        digits=(16, 2),
+    )
+    fixture_cost = fields.Float(string="Fixture Cost in 'RS.'", digits=(16, 2))
+    gauge_cost = fields.Float(string='Gauge Cost in RS.', digits=(16, 2))
+    pattern_development_cost = fields.Float(string='Pattern Development Cost in RS.', digits=(16, 2))
 
     @api.depends('product_id', 'product_id.default_code', 'product_id.product_tmpl_id.default_code', 'product_id.display_name')
     def _compute_casting_code(self):
@@ -125,11 +168,35 @@ class SaleOrderLine(models.Model):
             except ValueError:
                 rec.sr_no = 0
 
+    @api.depends('product_uom_qty', 'price_unit')
+    def _compute_casting_price_pc(self):
+        for line in self:
+            line.casting_price_pc = (line.product_uom_qty or 0.0) * (line.price_unit or 0.0)
+
+    @api.depends('casting_price_pc', 'machining_rate_pc', 'pf_charges_pc')
+    def _compute_total_cost_pc(self):
+        for line in self:
+            line.total_cost_pc = (
+                (line.casting_price_pc or 0.0)
+                + (line.machining_rate_pc or 0.0)
+                + (line.pf_charges_pc or 0.0)
+            )
+
+    @api.depends('order_id.order_line', 'order_id.order_line.sequence', 'order_id.order_line.display_type')
     def _compute_line_no(self):
         for order in self.mapped('order_id'):
-            lines = order.order_line.sorted(key=lambda l: (l.sequence, l.id))
-            for idx, line in enumerate(lines):
-                line.line_no = idx + 1
+            product_lines = order.order_line.filtered(lambda l: not l.display_type).sorted(
+                key=lambda l: (
+                    l.sequence or 0,
+                    l.id.origin if hasattr(l.id, 'origin') and l.id.origin else (l.id if isinstance(l.id, int) else 0),
+                )
+            )
+            for line in order.order_line.filtered('display_type'):
+                line.line_no = 0
+            for idx, line in enumerate(product_lines, start=1):
+                line.line_no = idx
+        for line in self.filtered(lambda l: not l.order_id):
+            line.line_no = 0
 
     @api.depends('product_uom_qty', 'discount', 'price_unit', 'tax_ids', 'rough_machining_rate', 'fully_machined_rate')
     def _compute_amount(self):
